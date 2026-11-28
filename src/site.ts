@@ -23,6 +23,9 @@ export const ORG = {
 export interface EventT { name: string; location: string; description?: string; sponsors?: string[]; regulations?: string; schedule?: string }
 export interface Event { id: string; date: string; date_end?: string; google_form_url?: string; translations: Partial<Record<Lang, EventT>> }
 
+export const PURCHASE_URL = 'https://2mmedia.gumroad.com/l/rsm-200-license';
+export const DOWNLOADS_URL = 'https://github.com/2MMisha/rising-star-manager-releases/releases/latest';
+
 export const EVENTS: Event[] = Object.values(import.meta.glob<Event>('./data/events/*.json', { eager: true, import: 'default' }))
   .sort((a, b) => a.date.localeCompare(b.date));
 
@@ -36,7 +39,7 @@ export const homes = Object.fromEntries(LANGS.map((l) => [l, `/${l}/`])) as Reco
 
 export function pagesFor(lang: Lang) {
   const all = (rest: string) => ({ path: `/${lang}/${rest}`, alternates: Object.fromEntries(LANGS.map((l) => [l, `/${l}/${rest}`])), xDefault: rest ? `/${DEFAULT_LANG}/${rest}` : '/' });
-  const pages = ['', 'about/', 'contact/', 'events/'].map(all);
+  const pages = ['', 'software/', 'about/', 'contact/', 'events/'].map(all);
   for (const e of EVENTS.filter((x) => x.translations[lang])) {
     const has = LANGS.filter((l) => e.translations[l]);
     for (const tab of TABS) {

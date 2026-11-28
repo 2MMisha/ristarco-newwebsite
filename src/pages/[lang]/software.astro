@@ -1,0 +1,60 @@
+---
+import Base from '../../layouts/Base.astro';
+import { LANGS, ORG, ui, url, langPath, PURCHASE_URL, DOWNLOADS_URL, type Lang } from '../../site';
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
+const lang = Astro.params.lang as Lang;
+const t = ui[lang];
+const features = [1, 2, 3, 4, 5, 6].map((i) => [t[`sw_f${i}_title`], t[`sw_f${i}_body`]]);
+const jsonLd = [{
+  '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: ORG.name, applicationCategory: 'BusinessApplication',
+  operatingSystem: 'macOS, Windows, Android', description: t.sw_description, url: url(langPath(lang, 'software/')), inLanguage: lang,
+  downloadUrl: DOWNLOADS_URL, publisher: { '@type': 'Organization', name: ORG.name, url: url('/') },
+}];
+---
+<Base lang={lang} title={`${t.sw_title} · ${ORG.short}`} description={t.sw_description} path={langPath(lang, 'software/')} jsonLd={jsonLd}>
+  <section class="hero">
+    <div class="wrap hero__inner">
+      <h1 class="hero__title">{ORG.name}</h1>
+      <p class="hero__subtitle">{t.sw_lead}</p>
+      <div class="hero__ctas">
+        <a class="btn btn--accent" href={DOWNLOADS_URL} rel="noopener">{t.sw_download}</a>
+        <a class="btn btn--ghost" href={PURCHASE_URL} target="_blank" rel="noopener">{t.sw_buy}</a>
+      </div>
+      <p class="hero__subtitle" dir="auto">{t.sw_platforms}</p>
+    </div>
+  </section>
+  <section class="teaser reveal">
+    <div class="wrap teaser__inner">
+      <h2>{t.sw_demo_title}</h2>
+      <ol>{[1, 2, 3].map((i) => <li>{t[`sw_demo_${i}`]}</li>)}</ol>
+    </div>
+  </section>
+  <section class="features">
+    <div class="wrap">
+      <div class="features__intro reveal"><h2>{t.sw_features_title}</h2></div>
+      <div class="feature-grid">
+        {features.map(([title, body]) => <div class="feature-card reveal"><h3>{title}</h3><p>{body}</p></div>)}
+      </div>
+    </div>
+  </section>
+  <section class="teaser teaser--accent reveal">
+    <div class="wrap teaser__inner">
+      <h2>{t.sw_companion_title}</h2>
+      <p>{t.sw_companion_body}</p>
+      <a class="link-arrow" href={DOWNLOADS_URL} rel="noopener">{t.sw_companion_cta} →</a>
+    </div>
+  </section>
+  <section class="teaser reveal">
+    <div class="wrap teaser__inner">
+      <h2>{t.sw_req_title}</h2>
+      <ul>{[1, 2, 3].map((i) => <li>{t[`sw_req_${i}`]}</li>)}</ul>
+    </div>
+  </section>
+  <section class="quote-cta reveal">
+    <div class="wrap quote-cta__inner">
+      <h2>{t.quote_title}</h2>
+      <p>{t.quote_body}</p>
+      <a class="btn btn--accent" href={PURCHASE_URL} target="_blank" rel="noopener">{t.sw_buy}</a>
+    </div>
+  </section>
+</Base>
