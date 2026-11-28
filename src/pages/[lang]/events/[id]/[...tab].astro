@@ -1,0 +1,63 @@
+---
+import Base from '../../../../layouts/Base.astro';
+import { LANGS, EVENTS, TABS, ORG, ui, url, langPath, type Lang, type Tab } from '../../../../site';
+export const getStaticPaths = () => EVENTS.flatMap((event) => LANGS.filter((lang) => event.translations[lang]).flatMap((lang) =>
+  TABS.map((tab) => ({ params: { lang, id: event.id, tab: tab === 'overview' ? undefined : tab }, props: { event, tab } }))));
+const lang = Astro.params.lang as Lang;
+const { event, tab } = Astro.props as { event: (typeof EVENTS)[number]; tab: Tab };
+const t = ui[lang];
+const e = event.translations[lang]!;
+const base = langPath(lang, `events/${event.id}/`);
+const sub = (l: Lang) => `/${l}/events/${event.id}/${tab === 'overview' ? '' : `${tab}/`}`;
+const alternates = Object.fromEntries(LANGS.filter((l) => event.translations[l]).map((l) => [l, sub(l)]));
+const label: Record<Tab, string> = { overview: t.nav_events, registration: t.register, schedule: t.schedule, results: t.results };
+const dates = `${event.date}${event.date_end && event.date_end !== event.date ? `–${event.date_end}` : ''}`;
+const title = tab === 'overview' ? `${e.name} · ${ORG.short}` : `${label[tab]} — ${e.name} · ${ORG.short}`;
+const description = tab === 'overview' && e.description ? (e.description.length < 80 ? `${e.description} — ${e.location}, ${dates}.` : e.description) : `${label[tab]} — ${e.name}, ${e.location}, ${dates}.`;
+const crumbs = [[t.nav_home, langPath(lang)], [t.nav_events, langPath(lang, 'events/')], [e.name, base], ...(tab === 'overview' ? [] : [[label[tab], sub(lang)]])];
+const jsonLd: object[] = [{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbs.map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: url(path) })) }];
+if (tab === 'overview') jsonLd.push({
+  '@context': 'https://schema.org', '@type': 'Event', name: e.name, description: e.description, url: url(base), inLanguage: lang,
+  startDate: event.date, endDate: event.date_end || event.date,
+  eventStatus: 'https://schema.org/EventScheduled', eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+  location: { '@type': 'Place', name: e.location, address: e.location },
+  organizer: { '@type': 'Organization', name: ORG.name, url: url('/') },
+  ...(e.sponsors && e.sponsors.length ? { sponsor: e.sponsors.map((name) => ({ '@type': 'Organization', name })) } : {}),
+});
+const form = event.google_form_url;
+---
+<Base lang={lang} title={title} description={description} path={sub(lang)} alternates={alternates} jsonLd={jsonLd}>
+  <article class="wrap event-page reveal">
+    <p class="event-page__crumb"><a href={langPath(lang, 'events/')}>{t.nav_events}</a></p>
+    <h1>{e.name}</h1>
+    <div class="event-page__meta">
+      <span><strong>{t.date}:</strong> <time datetime={event.date}>{dates}</time></span>
+      <span><strong>{t.location}:</strong> {e.location}</span>
+    </div>
+    <nav class="event-page__tabs">
+      {TABS.map((x) => <a href={x === 'overview' ? base : `${base}${x}/`} class={x === tab ? 'is-active' : undefined} aria-current={x === tab ? 'page' : undefined}>{label[x]}</a>)}
+    </nav>
+    {tab === 'overview' && (
+      <>
+        <p class="event-page__description">{e.description}</p>
+        {e.sponsors && e.sponsors.length > 0 && (<><h2>{t.sponsors}</h2><ul class="event-page__sponsors">{e.sponsors.map((s) => <li>{s}</li>)}</ul></>)}
+        {e.regulations && (<><h2>{t.regulations}</h2><p>{e.regulations}</p></>)}
+        <a class="btn btn--accent" href={`${base}registration/`}>{t.register_cta}</a>
+      </>
+    )}
+    {tab === 'registration' && (form ? (
+      <>
+        <div class="form-embed"><iframe src={form} width="100%" height="900" frameborder="0" title={`${t.register} — ${e.name}`} loading="lazy">Loading form…</iframe></div>
+        <p><a class="btn" href={form} target="_blank" rel="noopener">{t.register_cta} ↗</a></p>
+        <p><a href={`mailto:${ORG.registrationEmail}`}>{ORG.registrationEmail}</a></p>
+      </>
+    ) : <p>{t.register} — {t.results_pending}</p>)}
+    {tab === 'schedule' && (e.schedule ? <div set:html={e.schedule} /> : <p class="empty-state">{t.schedule_pending}</p>)}
+    {tab === 'results' && (
+      <>
+        <p class="empty-state">{t.results_folder_note}</p>
+        <p><a class="btn btn--accent" href={`/results/${event.id}/`}>{t.results} ↗</a></p>
+      </>
+    )}
+  </article>
+</Base>

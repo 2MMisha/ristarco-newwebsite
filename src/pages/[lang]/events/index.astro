@@ -1,0 +1,41 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { LANGS, EVENTS, ORG, ui, langPath, type Lang } from '../../../site';
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
+const lang = Astro.params.lang as Lang;
+const t = ui[lang];
+const today = new Date().toISOString().slice(0, 10);
+const events = EVENTS.filter((e) => e.translations[lang]);
+const groups = [
+  { title: t.upcoming, empty: t.no_upcoming, list: events.filter((e) => e.date >= today), past: false },
+  { title: t.past, empty: t.no_past, list: events.filter((e) => e.date < today), past: true },
+];
+---
+<Base lang={lang} title={`${t.nav_events} · ${ORG.short}`} description={t.gallery_meta_description} path={langPath(lang, 'events/')}>
+  <div class="wrap events-index">
+    <h1>{t.nav_events}</h1>
+    {groups.map((g) => (
+      <>
+        <h2>{g.title}</h2>
+        {g.list.length ? (
+          <div class="event-cards">
+            {g.list.map((e) => (
+              <a class={`event-card${g.past ? ' event-card--past' : ''} reveal`} href={langPath(lang, `events/${e.id}/`)}>
+                <span class="event-card__date">{e.date}</span>
+                <span class="event-card__name">{e.translations[lang]!.name}</span>
+                <span class="event-card__location">{e.translations[lang]!.location}</span>
+              </a>
+            ))}
+          </div>
+        ) : <p class="empty-state">{g.empty}</p>}
+      </>
+    ))}
+  </div>
+  <section class="quote-cta reveal">
+    <div class="wrap quote-cta__inner">
+      <h2>{t.gallery_cta_title}</h2>
+      <p>{t.gallery_cta_body}</p>
+      <a class="btn btn--accent" href={langPath(lang, 'contact/')}>{t.gallery_cta_button}</a>
+    </div>
+  </section>
+</Base>

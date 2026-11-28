@@ -1,0 +1,22 @@
+---
+import { ORG, ui, type Lang } from '../site';
+import ContactLinks from './ContactLinks.astro';
+interface Props { lang: Lang; year: number }
+const { lang, year } = Astro.props;
+const t = ui[lang];
+---
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <div class="site-footer__brand">{ORG.short} — {ORG.name}</div>
+    <div class="site-footer__contact"><ContactLinks lang={lang} /></div>
+    <nav class="site-footer__legal-links" aria-label="Legal">
+      <a href="https://law.ristar.co/#privacy" target="_blank" rel="noopener">{t.footer_privacy}</a>
+      <a href="https://law.ristar.co/#terms" target="_blank" rel="noopener">{t.footer_terms}</a>
+      <a href="https://law.ristar.co/#accessibility" target="_blank" rel="noopener">{t.footer_accessibility}</a>
+    </nav>
+    <div class="site-footer__legal"><span>© {year} {ORG.short}. {t.footer_rights}</span></div>
+    <a class="site-footer__by2m" href="https://2mmedia.co" target="_blank" rel="noopener" aria-label="2M Media">
+      <img src="/assets/img/by2m.svg" alt="2M Media" height="16">
+    </a>
+  </div>
+</footer>

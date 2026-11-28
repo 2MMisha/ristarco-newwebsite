@@ -1,0 +1,63 @@
+---
+import { LANGS, DIR, OG_LOCALE, ORG, DEFAULT_LANG, url, type Lang } from '../site';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  path: string;
+  alternates?: Partial<Record<Lang, string>>;
+  jsonLd?: object[];
+  bare?: boolean;
+  xDefault?: string;
+  noindex?: boolean;
+}
+const { lang, title, description, path, jsonLd = [], bare = false, noindex = false } = Astro.props;
+const alternates = Astro.props.alternates || Object.fromEntries(LANGS.map((l) => [l, path.replace(/^\/[a-z]{2}\//, `/${l}/`)]));
+const xDefault = Astro.props.xDefault || alternates[DEFAULT_LANG] || Object.values(alternates)[0];
+const fonts = lang === 'he' ? 'family=Rubik:wght@400;500;600;700' : 'family=Montserrat:wght@600;700;800&family=Arimo:wght@400;500;600';
+const tnvLang = lang === 'en' ? 'us-en' : lang;
+const year = new Date().getFullYear();
+---
+<!doctype html>
+<html lang={lang} dir={DIR[lang]}>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{title}</title>
+  <meta name="description" content={description}>
+  {noindex ? <meta name="robots" content="noindex"> : (
+    <>
+      <link rel="canonical" href={url(path)}>
+      {Object.entries(alternates).map(([l, p]) => <link rel="alternate" hreflang={l} href={url(p)}>)}
+      <link rel="alternate" hreflang="x-default" href={url(xDefault)}>
+    </>
+  )}
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content={ORG.name}>
+  <meta property="og:title" content={title}>
+  <meta property="og:description" content={description}>
+  <meta property="og:url" content={url(path)}>
+  <meta property="og:locale" content={OG_LOCALE[lang]}>
+  {Object.keys(alternates).filter((l) => l !== lang).map((l) => <meta property="og:locale:alternate" content={OG_LOCALE[l as Lang]}>)}
+  <meta name="twitter:card" content="summary">
+  {jsonLd.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d)} />)}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href={`https://fonts.googleapis.com/css2?${fonts}&display=swap`} rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="icon" href="/assets/img/icon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/assets/img/icon.ico">
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+</head>
+<body class={`lang-${lang} dir-${DIR[lang]}`}>
+  {!bare && <Header lang={lang} alternates={alternates} />}
+  <main><slot /></main>
+  {!bare && <Footer lang={lang} year={year} />}
+  <script is:inline src="/assets/js/animations.js" defer></script>
+  {!bare && <script is:inline src="https://widget.tabnav.com/limited-widget.min.js.gz?req=qpW9foMfxTXWGKBm8tUELM3lhjYtKw" tnv-data-config={JSON.stringify({ language: tnvLang, color: '#0d57ab', buttonColor: '#0d57ab', buttonSize: 'small', widgetSize: 'small', widgetLocation: lang === 'he' ? 'left' : 'right', buttonLocation: 'bottom' })} defer></script>}
+  {!bare && <noscript>JavaScript is required for <a href="https://tabnav.com/accessibility-widget">tabnav web accessibility widget</a> to work properly.</noscript>}
+</body>
+</html>

@@ -1,0 +1,20 @@
+---
+import Base from '../../layouts/Base.astro';
+import ContactLinks from '../../components/ContactLinks.astro';
+import { ORG, langPath, type Lang } from '../../site';
+export const getStaticPaths = () => Object.entries(import.meta.glob<any>('../../content/*/*.md', { eager: true })).map(([file, md]) => {
+  const [, lang, page] = file.match(/content\/(\w+)\/(\w+)\.md$/)!;
+  return { params: { lang, page }, props: { md } };
+});
+const lang = Astro.params.lang as Lang;
+const page = Astro.params.page as string;
+const { md } = Astro.props;
+const { title, description } = md.frontmatter;
+---
+<Base lang={lang} title={`${title} · ${ORG.short}`} description={description} path={langPath(lang, `${page}/`)}>
+  <article class="wrap prose-page reveal">
+    <h1>{title}</h1>
+    <md.Content />
+    {page === 'contact' && <ContactLinks lang={lang} registration />}
+  </article>
+</Base>

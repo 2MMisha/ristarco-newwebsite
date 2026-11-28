@@ -1,0 +1,27 @@
+---
+import { LANGS, LANG_NAMES, DIR, ui, langPath, type Lang } from '../site';
+interface Props { lang: Lang; alternates: Partial<Record<Lang, string>> }
+const { lang, alternates } = Astro.props;
+const t = ui[lang];
+---
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href={langPath(lang)}>
+      <img class="brand__logo" src={DIR[lang] === 'rtl' ? '/assets/img/logo-RTL.svg' : '/assets/img/logo-LTR.svg'} alt="RSM" height="34">
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu" onclick="document.getElementById('site-nav').classList.toggle('is-open'); this.setAttribute('aria-expanded', this.getAttribute('aria-expanded') !== 'true');">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="site-nav" class="site-nav">
+      <a href={langPath(lang)}>{t.nav_home}</a>
+      <a href={langPath(lang, 'about/')}>{t.nav_about}</a>
+      <a href={langPath(lang, 'events/')}>{t.nav_events}</a>
+      <a href={langPath(lang, 'contact/')}>{t.nav_contact}</a>
+      <div class="lang-switcher">
+        {LANGS.map((l) => (
+          <a href={alternates[l] || langPath(l)} hreflang={l} lang={l} class={`lang-switcher__link${l === lang ? ' is-active' : ''}`} onclick={`try{localStorage.setItem('rsm-lang','${l}')}catch(e){}`}>{LANG_NAMES[l]}</a>
+        ))}
+      </div>
+    </nav>
+  </div>
+</header>

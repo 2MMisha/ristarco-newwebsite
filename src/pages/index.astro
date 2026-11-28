@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import { LANGS, LANG_NAMES, ORG, homes, ui } from '../site';
+const description = LANGS.map((l) => ui[l].home_description).join(' / ');
+---
+<Base lang="en" title={ORG.name} description={description} path="/" alternates={homes} xDefault="/" bare>
+  <script is:inline>
+    (function () {
+      var supported = ['en', 'he', 'ru'], target = null;
+      try { target = localStorage.getItem('rsm-lang'); } catch (e) {}
+      if (supported.indexOf(target) === -1) {
+        target = 'en';
+        var langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'en'];
+        for (var i = 0; i < langs.length; i++) { var c = (langs[i] || '').slice(0, 2).toLowerCase(); if (supported.indexOf(c) !== -1) { target = c; break; } }
+      }
+      location.replace('/' + target + '/');
+    })();
+  </script>
+  <section class="hero">
+    <div class="wrap hero__inner">
+      <h1 class="hero__title">{ORG.name}</h1>
+      <div class="hero__ctas">
+        {LANGS.map((l) => <a class="btn btn--accent" href={homes[l]} hreflang={l} lang={l}>{LANG_NAMES[l]}</a>)}
+      </div>
+    </div>
+  </section>
+</Base>
