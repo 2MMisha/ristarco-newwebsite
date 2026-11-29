@@ -113,8 +113,8 @@
 </div>
 
 <script>
-  const SUPABASE_URL = 'https://SUPABASE_PROJECT.supabase.co';
-  const SUPABASE_ANON_KEY = 'SUPABASE_ANON_KEY';
+  const SUPABASE_URL = 'https://llbpbucytteoxvxatqfe.supabase.co';
+  const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxsYnBidWN5dHRlb3h2eGF0cWZlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU5NjYyNDIsImV4cCI6MjExMTU0MjI0Mn0.00uRI3emEnU2lJJ7m5kRKmsH4Pj4eNvZy-kvfWoN0Gk';
   const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
