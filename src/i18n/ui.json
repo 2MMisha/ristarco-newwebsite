@@ -64,7 +64,7 @@
     "sw_description": "Software for dance competitions: registration, judging on tablets, WDSF Skating System scoring, results and stage screens. Free demo for Mac and Windows.",
     "sw_lead": "Run a dance competition from one laptop: check-in, judging on phones and tablets, scoring, results and the stage screens. No internet needed at the venue.",
     "sw_download": "Download the free demo",
-    "sw_buy": "Buy a license",
+    "sw_buy": "Contact the developer",
     "sw_platforms": "Mac (Apple Silicon and Intel) · Windows 10/11",
     "sw_demo_title": "How the demo works",
     "sw_demo_1": "Install and open the app: a complete demo competition is already inside.",
@@ -89,7 +89,7 @@
     "sw_req_title": "Requirements",
     "sw_req_1": "Organizer: a Mac (Apple Silicon or Intel) or a Windows 10/11 PC.",
     "sw_req_2": "Judges and staff: any phone or tablet with a browser on the same WiFi, or the Android app (Android 7 or later).",
-    "sw_req_3": "One license key works on two computers."
+    "sw_req_3": "One license key works on two computers. To get a license, contact us."
   },
   "he": {
     "nav_home": "בית",
@@ -156,7 +156,7 @@
     "sw_description": "תוכנה לתחרויות ריקוד: הרשמה, שיפוט בטאבלטים, ניקוד בשיטת Skating של WDSF, תוצאות ומסכי במה. דמו חינמי ל-Mac ול-Windows.",
     "sw_lead": "מנהלים תחרות ריקוד ממחשב נייד אחד: צ'ק אין, שיפוט בטלפונים ובטאבלטים, ניקוד, תוצאות ומסכי הבמה. אין צורך באינטרנט באולם.",
     "sw_download": "להורדת הדמו החינמי",
-    "sw_buy": "לרכישת רישיון",
+    "sw_buy": "יצירת קשר עם המפתח",
     "sw_platforms": "Mac (Apple Silicon ו-Intel) · Windows 10/11",
     "sw_demo_title": "איך הדמו עובד",
     "sw_demo_1": "מתקינים ופותחים את התוכנה: תחרות דמו מלאה כבר נמצאת בפנים.",
@@ -181,7 +181,7 @@
     "sw_req_title": "דרישות",
     "sw_req_1": "מארגן: מחשב Mac (Apple Silicon או Intel) או PC עם Windows 10/11.",
     "sw_req_2": "שופטים וצוות: כל טלפון או טאבלט עם דפדפן באותה רשת WiFi, או אפליקציית Android (גרסה 7 ומעלה).",
-    "sw_req_3": "מפתח רישיון אחד עובד בשני מחשבים."
+    "sw_req_3": "מפתח רישיון אחד עובד בשני מחשבים. לקבלת רישיון — צרו איתנו קשר."
   },
   "ru": {
     "nav_home": "Главная",
@@ -248,7 +248,7 @@
     "sw_description": "Программа для танцевальных соревнований: регистрация, судейство на планшетах, подсчёт по системе Skating WDSF, результаты и экраны на сцене. Бесплатная демоверсия для Mac и Windows.",
     "sw_lead": "Проводите танцевальное соревнование с одного ноутбука: чек-ин, судейство на телефонах и планшетах, подсчёт, результаты и экраны на сцене. Интернет в зале не нужен.",
     "sw_download": "Скачать бесплатную демоверсию",
-    "sw_buy": "Купить лицензию",
+    "sw_buy": "Связаться с разработчиком",
     "sw_platforms": "Mac (Apple Silicon и Intel) · Windows 10/11",
     "sw_demo_title": "Как работает демоверсия",
     "sw_demo_1": "Установите и откройте программу: внутри уже есть готовое демо-соревнование.",
@@ -273,6 +273,6 @@
     "sw_req_title": "Требования",
     "sw_req_1": "Организатор: Mac (Apple Silicon или Intel) или ПК с Windows 10/11.",
     "sw_req_2": "Судьи и персонал: любой телефон или планшет с браузером в той же сети Wi-Fi или Android-приложение (Android 7 и новее).",
-    "sw_req_3": "Один ключ лицензии работает на двух компьютерах."
+    "sw_req_3": "Один ключ лицензии работает на двух компьютерах. Чтобы получить лицензию, свяжитесь с нами."
   }
 }

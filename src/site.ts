@@ -23,7 +23,6 @@ export const ORG = {
 export interface EventT { name: string; location: string; description?: string; sponsors?: string[]; regulations?: string; schedule?: string }
 export interface Event { id: string; date: string; date_end?: string; google_form_url?: string; translations: Partial<Record<Lang, EventT>> }
 
-export const PURCHASE_URL = 'https://2mmedia.gumroad.com/l/rsm-200-license';
 export const DOWNLOADS_URL = 'https://github.com/2MMisha/rising-star-manager-releases/releases/latest';
 
 export const EVENTS: Event[] = Object.values(import.meta.glob<Event>('./data/events/*.json', { eager: true, import: 'default' }))
