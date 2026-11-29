@@ -5,11 +5,18 @@ export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
 const lang = Astro.params.lang as Lang;
 const t = ui[lang];
 const features = [1, 2, 3, 4, 5, 6].map((i) => [t[`sw_f${i}_title`], t[`sw_f${i}_body`]]);
+const apps = [
+  { name: 'RSM Companion', os: 'Android · Windows · Mac', body: t.sw_comp_body, free: true },
+  { name: 'RSM Screen', os: 'Windows · Mac', body: t.sw_screen_body, free: false },
+];
 const jsonLd = [{
   '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: ORG.name, applicationCategory: 'BusinessApplication',
   operatingSystem: 'macOS, Windows, Android', description: t.sw_description, url: url(langPath(lang, 'software/')), inLanguage: lang,
   downloadUrl: DOWNLOADS_URL, publisher: { '@type': 'Organization', name: ORG.name, url: url('/') },
-}];
+}, ...[['RSM Companion', 'Android, Windows, macOS', 'sw_comp_body'], ['RSM Screen', 'Windows, macOS', 'sw_screen_body']].map(([name, os, key]) => ({
+  '@context': 'https://schema.org', '@type': 'SoftwareApplication', name, applicationCategory: 'BusinessApplication', operatingSystem: os,
+  description: t[key], downloadUrl: DOWNLOADS_URL, inLanguage: lang, publisher: { '@type': 'Organization', name: ORG.name, url: url('/') },
+}))];
 ---
 <Base lang={lang} title={`${t.sw_title} · ${ORG.short}`} description={t.sw_description} path={langPath(lang, 'software/')} jsonLd={jsonLd}>
   <section class="hero">
@@ -37,11 +44,19 @@ const jsonLd = [{
       </div>
     </div>
   </section>
-  <section class="teaser teaser--accent reveal">
-    <div class="wrap teaser__inner">
-      <h2>{t.sw_companion_title}</h2>
-      <p>{t.sw_companion_body}</p>
-      <a class="link-arrow" href={DOWNLOADS_URL} rel="noopener">{t.sw_companion_cta} →</a>
+  <section class="features">
+    <div class="wrap">
+      <div class="features__intro reveal"><h2>{t.sw_apps_title}</h2></div>
+      <div class="feature-grid app-grid">
+        {apps.map((x) => (
+          <div class="feature-card app-card reveal">
+            <h3>{x.name}{x.free && <span class="app-card__badge">{t.sw_free}</span>}</h3>
+            <p class="app-card__os">{x.os}</p>
+            <p>{x.body}</p>
+            <a class="link-arrow" href={DOWNLOADS_URL} rel="noopener">{t.sw_get} →</a>
+          </div>
+        ))}
+      </div>
     </div>
   </section>
   <section class="teaser reveal">

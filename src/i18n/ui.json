@@ -82,12 +82,9 @@
     "sw_f5_body": "TV and video-panel screens with WDSF broadcast graphics, revealed place by place.",
     "sw_f6_title": "Results everywhere",
     "sw_f6_body": "PDF protocols, a results website and one-click publishing to the event page on ristar.co.",
-    "sw_companion_title": "Free Android app for judges",
-    "sw_companion_body": "RSM Companion finds the competition on the WiFi by itself, locks the tablet to judging and keeps the screen on. Free; judges can also use any browser.",
-    "sw_companion_cta": "Download for Android",
     "sw_req_title": "Requirements",
     "sw_req_1": "Organizer: a Mac (Apple Silicon or Intel) or a Windows 10/11 PC.",
-    "sw_req_2": "Judges and staff: any phone or tablet with a browser on the same WiFi, or the Android app (Android 7 or later).",
+    "sw_req_2": "Judges and staff: any phone or tablet with a browser on the same WiFi, or RSM Companion for Android (7 or later), Windows or Mac.",
     "sw_req_3": "One license key works on two computers. To get a license, contact us.",
     "reg_deadline": "Registration closes",
     "reg_closed": "Registration for this competition is closed.",
@@ -100,7 +97,12 @@
     "res_recalled": "Recalled",
     "res_marks": "Judges' marks",
     "res_updated": "Updated",
-    "res_all": "All results"
+    "res_all": "All results",
+    "sw_apps_title": "Apps for the team",
+    "sw_comp_body": "For judges, the chairman, check-in and the presenter. Finds the competition on the WiFi by itself, prints number cards at check-in and goes straight back to the list, locks the device to its job and keeps the screen on.",
+    "sw_screen_body": "For the big screen or projector. The controls stay on the laptop and the picture goes full screen on the second screen: heats, start lists and results place by place, with a live preview and smooth animations.",
+    "sw_get": "Download",
+    "sw_free": "Free"
   },
   "he": {
     "nav_home": "בית",
@@ -185,12 +187,9 @@
     "sw_f5_body": "מסכי טלוויזיה ופאנל וידאו עם גרפיקת השידור של WDSF, חשיפה מקום אחרי מקום.",
     "sw_f6_title": "תוצאות בכל מקום",
     "sw_f6_body": "פרוטוקולי PDF, אתר תוצאות ופרסום בלחיצה לעמוד האירוע ב-ristar.co.",
-    "sw_companion_title": "אפליקציית Android חינמית לשופטים",
-    "sw_companion_body": "RSM Companion מוצאת את התחרות ב-WiFi לבד, נועלת את הטאבלט על השיפוט ושומרת על המסך דלוק. חינם; שופטים יכולים להשתמש גם בכל דפדפן.",
-    "sw_companion_cta": "הורדה ל-Android",
     "sw_req_title": "דרישות",
     "sw_req_1": "מארגן: מחשב Mac (Apple Silicon או Intel) או PC עם Windows 10/11.",
-    "sw_req_2": "שופטים וצוות: כל טלפון או טאבלט עם דפדפן באותה רשת WiFi, או אפליקציית Android (גרסה 7 ומעלה).",
+    "sw_req_2": "שופטים וצוות: כל טלפון או טאבלט עם דפדפן באותה רשת WiFi, או RSM Companion לאנדרואיד (7 ומעלה), Windows או Mac.",
     "sw_req_3": "מפתח רישיון אחד עובד בשני מחשבים. לקבלת רישיון — צרו איתנו קשר.",
     "reg_deadline": "ההרשמה נסגרת",
     "reg_closed": "ההרשמה לתחרות זו נסגרה.",
@@ -203,7 +202,12 @@
     "res_recalled": "עלה לשלב הבא",
     "res_marks": "ציוני השופטים",
     "res_updated": "עודכן",
-    "res_all": "כל התוצאות"
+    "res_all": "כל התוצאות",
+    "sw_apps_title": "אפליקציות לצוות",
+    "sw_comp_body": "לשופטים, ליו״ר, לצ׳ק-אין ולקריין. מוצאת את התחרות ברשת ה-WiFi בעצמה, מדפיסה מספרים בצ׳ק-אין וחוזרת מיד לרשימה, נועלת את המכשיר על המשימה ושומרת על המסך דולק.",
+    "sw_screen_body": "למסך הגדול או למקרן. השליטה נשארת במחשב הנייד והתמונה עוברת למסך מלא במסך השני: מקצים, רשימות זינוק ותוצאות מקום אחר מקום, עם תצוגה מקדימה חיה ואנימציות חלקות.",
+    "sw_get": "הורדה",
+    "sw_free": "חינם"
   },
   "ru": {
     "nav_home": "Главная",
@@ -288,12 +292,9 @@
     "sw_f5_body": "ТВ и видеопанель с графикой трансляций WDSF, объявление мест по одному.",
     "sw_f6_title": "Результаты везде",
     "sw_f6_body": "PDF-протоколы, сайт результатов и публикация одной кнопкой на страницу события на ristar.co.",
-    "sw_companion_title": "Бесплатное Android-приложение для судей",
-    "sw_companion_body": "RSM Companion сам находит соревнование в Wi-Fi, закрепляет планшет на судействе и не даёт экрану погаснуть. Бесплатно; судьи могут пользоваться и любым браузером.",
-    "sw_companion_cta": "Скачать для Android",
     "sw_req_title": "Требования",
     "sw_req_1": "Организатор: Mac (Apple Silicon или Intel) или ПК с Windows 10/11.",
-    "sw_req_2": "Судьи и персонал: любой телефон или планшет с браузером в той же сети Wi-Fi или Android-приложение (Android 7 и новее).",
+    "sw_req_2": "Судьи и персонал: любой телефон или планшет с браузером в той же сети Wi-Fi или RSM Companion для Android (7 и новее), Windows или Mac.",
     "sw_req_3": "Один ключ лицензии работает на двух компьютерах. Чтобы получить лицензию, свяжитесь с нами.",
     "reg_deadline": "Регистрация до",
     "reg_closed": "Регистрация на это соревнование закрыта.",
@@ -306,6 +307,11 @@
     "res_recalled": "Прошёл дальше",
     "res_marks": "Оценки судей",
     "res_updated": "Обновлено",
-    "res_all": "Все результаты"
+    "res_all": "Все результаты",
+    "sw_apps_title": "Приложения для команды",
+    "sw_comp_body": "Для судей, председателя, чек-ина и ведущего. Сама находит соревнование в Wi-Fi, печатает номера на чек-ине и сразу возвращается к списку, закрепляет устройство на одной задаче и не даёт экрану погаснуть.",
+    "sw_screen_body": "Для большого экрана или проектора. Управление остаётся на ноутбуке, а картинка идёт на весь второй экран: заходы, стартовые списки и результаты по одному месту, с живым превью и плавной анимацией.",
+    "sw_get": "Скачать",
+    "sw_free": "Бесплатно"
   }
 }

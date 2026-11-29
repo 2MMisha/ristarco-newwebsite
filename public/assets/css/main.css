@@ -601,3 +601,11 @@ body.js-anim-ready .reveal.is-visible {
 .results-detail h3 { font-size: 1rem; margin-top: 18px; }
 .results-detail .section-eyebrow, .results-detail .muted { color: #5b6b82; font-size: 0.85rem; }
 .results-detail .detail-block { background: var(--rsm-paper); border-radius: var(--radius); padding: 10px 14px; }
+
+/* Apps on the Software page */
+.app-grid { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+.app-card { display: flex; flex-direction: column; gap: 6px; }
+.app-card h3 { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.app-card__badge { font-size: 0.75rem; font-weight: 700; color: #0b5d2a; background: #d9f5e3; border-radius: 999px; padding: 2px 10px; }
+.app-card__os { color: #5b6b82; font-size: 0.9rem; margin: 0; }
+.app-card .link-arrow { margin-top: auto; }
