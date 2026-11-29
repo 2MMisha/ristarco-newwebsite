@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Лицензии · RSM</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<style>
+  :root { --bg: #0d1117; --panel: #161b22; --panel2: #1c232d; --line: #2b3340; --text: #e6edf3; --muted: #8b98a9; --accent: #1f6feb; --ok: #2ea043; --bad: #f85149; --warn: #d29922; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 20px 16px 60px; }
+  header { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
+  h1 { font-size: 1.35rem; margin: 0; }
+  h2 { font-size: 1.05rem; margin: 0 0 12px; }
+  .tabs { display: flex; gap: 6px; }
+  .tab { background: transparent; border: 1px solid var(--line); color: var(--muted); }
+  .tab.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 16px; animation: in .25s ease both; }
+  @keyframes in { from { opacity: 0; transform: translateY(6px); } }
+  button { font: inherit; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel2); color: var(--text); cursor: pointer; transition: filter .15s, transform .1s; }
+  button:hover { filter: brightness(1.2); }
+  button:active { transform: scale(.97); }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  button.danger { color: var(--bad); }
+  button:disabled { opacity: .5; cursor: default; }
+  input, select, textarea { font: inherit; width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--text); }
+  textarea { min-height: 60px; }
+  label { display: block; font-size: .8rem; color: var(--muted); margin-bottom: 4px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .checks { display: flex; gap: 14px; padding: 8px 0; }
+  .checks label { display: flex; align-items: center; gap: 6px; color: var(--text); font-size: .95rem; margin: 0; }
+  .checks input { width: auto; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; font-size: .8rem; }
+  tbody tr { cursor: pointer; transition: background .15s; }
+  tbody tr:hover { background: var(--panel2); }
+  .scroll { overflow-x: auto; }
+  .mono { font-family: ui-monospace, Menlo, Consolas, monospace; }
+  .pill { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: .78rem; border: 1px solid var(--line); margin: 1px 2px 1px 0; }
+  .pill.ok { color: var(--ok); border-color: var(--ok); }
+  .pill.bad { color: var(--bad); border-color: var(--bad); }
+  .pill.warn { color: var(--warn); border-color: var(--warn); }
+  .muted { color: var(--muted); }
+  .newkey { font-size: 1.4rem; letter-spacing: .06em; padding: 14px; background: var(--bg); border: 1px dashed var(--accent); border-radius: 10px; text-align: center; margin: 8px 0; }
+  .toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: var(--panel2); border: 1px solid var(--line); padding: 10px 16px; border-radius: 10px; animation: in .2s ease both; z-index: 9; }
+  .login { max-width: 360px; margin: 12vh auto; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="login" class="card login" hidden>
+    <h1 style="margin-bottom:14px">Лицензии RSM</h1>
+    <label>Email</label><input id="email" type="email" autocomplete="username">
+    <label style="margin-top:10px">Пароль</label><input id="password" type="password" autocomplete="current-password">
+    <p id="loginError" style="color:var(--bad);min-height:1.2em"></p>
+    <button class="primary" id="signIn" style="width:100%">Войти</button>
+  </div>
+
+  <div id="app" hidden>
+    <header>
+      <h1>Лицензии RSM</h1>
+      <div class="tabs"><button class="tab on" data-tab="keys">Ключи</button><button class="tab" data-tab="plans">Планы</button></div>
+      <div class="row"><span class="muted" id="who"></span><button id="signOut">Выйти</button></div>
+    </header>
+
+    <section id="tab-keys">
+      <div class="card">
+        <h2>Новый ключ</h2>
+        <div class="grid">
+          <div><label>План</label><select id="kPlan"></select></div>
+          <div><label>Клиент</label><input id="kCustomer" placeholder="Клуб или имя"></div>
+          <div><label>Email</label><input id="kEmail" type="email"></div>
+          <div><label>Действует до (пусто = бессрочно)</label><input id="kExpires" type="date"></div>
+          <div><label>Компьютеров: программа</label><input id="kRsm" type="number" min="0" value="2"></div>
+          <div><label>Компьютеров: экран</label><input id="kScreen" type="number" min="0" value="1"></div>
+        </div>
+        <div class="checks"><label><input type="checkbox" id="kFRsm" checked> Программа RSM</label><label><input type="checkbox" id="kFScreen"> RSM Screen</label></div>
+        <label>Заметки</label><textarea id="kNotes"></textarea>
+        <div class="row" style="margin-top:10px"><button class="primary" id="kCreate">Создать ключ</button></div>
+        <div id="kResult"></div>
+      </div>
+      <div class="card">
+        <div class="row" style="justify-content:space-between;margin-bottom:10px"><h2 style="margin:0">Ключи</h2><input id="search" placeholder="Поиск: ключ, клиент, email" style="max-width:320px"></div>
+        <div class="scroll"><table><thead><tr><th>Ключ</th><th>Клиент</th><th>План</th><th>Открывает</th><th>До</th><th>Компьютеры</th><th>Статус</th></tr></thead><tbody id="keys"></tbody></table></div>
+      </div>
+      <div id="detail"></div>
+    </section>
+
+    <section id="tab-plans" hidden>
+      <div class="card">
+        <h2 id="pTitle">Новый план</h2>
+        <div class="grid">
+          <div><label>Название</label><input id="pName" placeholder="Например: RSM + экран, 1 год"></div>
+          <div><label>Срок, дней (пусто = бессрочно)</label><input id="pDays" type="number" min="1"></div>
+          <div><label>Компьютеров: программа</label><input id="pRsm" type="number" min="0" value="2"></div>
+          <div><label>Компьютеров: экран</label><input id="pScreen" type="number" min="0" value="1"></div>
+          <div><label>Цена (для себя)</label><input id="pPrice"></div>
+        </div>
+        <div class="checks"><label><input type="checkbox" id="pFRsm" checked> Программа RSM</label><label><input type="checkbox" id="pFScreen"> RSM Screen</label></div>
+        <div class="row"><button class="primary" id="pSave">Сохранить план</button><button id="pCancel" hidden>Отмена</button></div>
+      </div>
+      <div class="card">
+        <h2>Планы</h2>
+        <div class="scroll"><table><thead><tr><th>Название</th><th>Открывает</th><th>Срок</th><th>Компьютеры</th><th>Цена</th><th></th></tr></thead><tbody id="plans"></tbody></table></div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<script>
+  const SUPABASE_URL = 'https://SUPABASE_PROJECT.supabase.co';
+  const SUPABASE_ANON_KEY = 'SUPABASE_ANON_KEY';
+  const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const day = (d) => (d ? new Date(d).toLocaleDateString('ru-RU') : '');
+  const NAMES = { rsm: 'Программа', screen: 'Экран' };
+  const featurePills = (f) => (f || []).map((x) => `<span class="pill">${NAMES[x] || esc(x)}</span>`).join('');
+  let plans = [];
+  let licenses = [];
+  let used = {};
+  let editingPlan = null;
+  let openKey = null;
+
+  function toast(text) {
+    const t = document.createElement('div');
+    t.className = 'toast';
+    t.textContent = text;
+    document.body.appendChild(t);
+    setTimeout(() => t.remove(), 2600);
+  }
+  const must = ({ data, error }) => { if (error) { toast(`Ошибка: ${error.message}`); throw error; } return data; };
+
+  function newKey() {
+    const abc = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    const bytes = crypto.getRandomValues(new Uint8Array(16));
+    const s = Array.from(bytes, (b) => abc[b % abc.length]).join('');
+    return `RSM-${s.slice(0, 4)}-${s.slice(4, 8)}-${s.slice(8, 12)}-${s.slice(12, 16)}`;
+  }
+
+  function statusOf(l) {
+    if (l.status === 'blocked') return '<span class="pill bad">Заблокирован</span>';
+    if (l.expires_at && new Date(l.expires_at) < new Date()) return '<span class="pill warn">Истёк</span>';
+    return '<span class="pill ok">Активен</span>';
+  }
+
+  async function load() {
+    plans = must(await sb.from('plans').select('*').order('created_at'));
+    licenses = must(await sb.from('licenses').select('*').order('created_at', { ascending: false }));
+    used = {};
+    must(await sb.from('activations').select('license_id, app').eq('revoked', false)).forEach((a) => {
+      const u = (used[a.license_id] = used[a.license_id] || { rsm: 0, screen: 0 });
+      u[a.app]++;
+    });
+    renderPlans();
+    renderKeys();
+    if (openKey) showDetail(openKey);
+  }
+
+  function renderPlans() {
+    $('kPlan').innerHTML = '<option value="">Без плана</option>' + plans.map((p) => `<option value="${p.id}">${esc(p.name)}</option>`).join('');
+    $('plans').innerHTML = plans.map((p) => `<tr data-plan="${p.id}"><td>${esc(p.name)}</td><td>${featurePills(p.features)}</td><td>${p.days ? `${p.days} дн.` : 'Бессрочно'}</td><td>${p.rsm_devices} / ${p.screen_devices}</td><td>${esc(p.price)}</td><td><button class="danger" data-del-plan="${p.id}">Удалить</button></td></tr>`).join('') || '<tr><td colspan="6" class="muted">Планов пока нет</td></tr>';
+  }
+
+  function renderKeys() {
+    const q = $('search').value.trim().toLowerCase();
+    const planName = (id) => (plans.find((p) => p.id === id) || {}).name || '';
+    const rows = licenses.filter((l) => !q || [l.key, l.customer, l.email].some((v) => String(v || '').toLowerCase().includes(q)));
+    $('keys').innerHTML = rows.map((l) => {
+      const u = used[l.id] || { rsm: 0, screen: 0 };
+      const seats = [l.features.includes('rsm') ? `П ${u.rsm}/${l.rsm_devices}` : '', l.features.includes('screen') ? `Э ${u.screen}/${l.screen_devices}` : ''].filter(Boolean).join(' · ');
+      return `<tr data-key="${l.id}"><td class="mono">${esc(l.key)}</td><td>${esc(l.customer)}<div class="muted">${esc(l.email)}</div></td><td>${esc(planName(l.plan_id))}</td><td>${featurePills(l.features)}</td><td>${l.expires_at ? day(l.expires_at) : 'Бессрочно'}</td><td>${seats}</td><td>${statusOf(l)}</td></tr>`;
+    }).join('') || '<tr><td colspan="7" class="muted">Ключей пока нет</td></tr>';
+  }
+
+  function applyPlan() {
+    const p = plans.find((x) => x.id === $('kPlan').value);
+    if (!p) return;
+    $('kRsm').value = p.rsm_devices;
+    $('kScreen').value = p.screen_devices;
+    $('kFRsm').checked = p.features.includes('rsm');
+    $('kFScreen').checked = p.features.includes('screen');
+    $('kExpires').value = p.days ? new Date(Date.now() + p.days * 86400000).toISOString().slice(0, 10) : '';
+  }
+
+  const featuresFrom = (a, b) => [a.checked && 'rsm', b.checked && 'screen'].filter(Boolean);
+  const endOf = (v) => (v ? new Date(`${v}T23:59:59`).toISOString() : null);
+
+  async function createKey() {
+    const features = featuresFrom($('kFRsm'), $('kFScreen'));
+    if (!features.length) return toast('Отметьте, что открывает ключ');
+    const row = {
+      key: newKey(), plan_id: $('kPlan').value || null, customer: $('kCustomer').value.trim() || null, email: $('kEmail').value.trim() || null,
+      features, expires_at: endOf($('kExpires').value), rsm_devices: Number($('kRsm').value) || 0, screen_devices: Number($('kScreen').value) || 0, notes: $('kNotes').value.trim() || null,
+    };
+    must(await sb.from('licenses').insert(row));
+    $('kResult').innerHTML = `<div class="newkey mono">${row.key}</div><div class="row"><button id="copyNew">Скопировать ключ</button><span class="muted">Отправьте его клиенту. Ключ вводится в программе: Competition Manager → Enter license key.</span></div>`;
+    $('copyNew').addEventListener('click', () => navigator.clipboard.writeText(row.key).then(() => toast('Скопировано')));
+    ['kCustomer', 'kEmail', 'kNotes'].forEach((id) => { $(id).value = ''; });
+    await load();
+  }
+
+  async function showDetail(id) {
+    openKey = id;
+    const l = licenses.find((x) => x.id === id);
+    if (!l) { $('detail').innerHTML = ''; openKey = null; return; }
+    const acts = must(await sb.from('activations').select('*').eq('license_id', id).order('last_seen', { ascending: false }));
+    $('detail').innerHTML = `<div class="card">
+      <div class="row" style="justify-content:space-between"><h2 class="mono" style="margin:0">${esc(l.key)}</h2><div class="row"><button id="dCopy">Скопировать</button><button id="dClose">Закрыть</button></div></div>
+      <div class="grid" style="margin-top:12px">
+        <div><label>Клиент</label><input id="dCustomer" value="${esc(l.customer)}"></div>
+        <div><label>Email</label><input id="dEmail" value="${esc(l.email)}"></div>
+        <div><label>Действует до (пусто = бессрочно)</label><input id="dExpires" type="date" value="${l.expires_at ? l.expires_at.slice(0, 10) : ''}"></div>
+        <div><label>Компьютеров: программа</label><input id="dRsm" type="number" min="0" value="${l.rsm_devices}"></div>
+        <div><label>Компьютеров: экран</label><input id="dScreen" type="number" min="0" value="${l.screen_devices}"></div>
+      </div>
+      <div class="checks"><label><input type="checkbox" id="dFRsm" ${l.features.includes('rsm') ? 'checked' : ''}> Программа RSM</label><label><input type="checkbox" id="dFScreen" ${l.features.includes('screen') ? 'checked' : ''}> RSM Screen</label></div>
+      <label>Заметки</label><textarea id="dNotes">${esc(l.notes)}</textarea>
+      <div class="row" style="margin-top:10px">
+        <button class="primary" id="dSave">Сохранить</button>
+        <button data-extend="30">+30 дней</button><button data-extend="365">+1 год</button>
+        <button id="dBlock" class="${l.status === 'blocked' ? '' : 'danger'}">${l.status === 'blocked' ? 'Разблокировать' : 'Заблокировать'}</button>
+        <button class="danger" id="dDelete">Удалить ключ</button>
+      </div>
+      <h2 style="margin-top:20px">Компьютеры</h2>
+      <div class="scroll"><table><thead><tr><th>Приложение</th><th>Компьютер</th><th>Версия</th><th>Первый раз</th><th>Последний раз</th><th></th></tr></thead><tbody>
+        ${acts.map((a) => `<tr><td>${NAMES[a.app] || esc(a.app)}</td><td>${esc(a.device_name)}<div class="muted mono" style="font-size:.75rem">${esc(a.device_id.slice(0, 12))}</div></td><td>${esc(a.version)}</td><td>${day(a.first_seen)}</td><td>${day(a.last_seen)}</td>
+          <td>${a.revoked ? `<span class="pill bad">Убран</span> <button data-allow="${a.id}">Вернуть</button>` : `<button class="danger" data-revoke="${a.id}">Убрать</button>`}</td></tr>`).join('') || '<tr><td colspan="6" class="muted">Ключ ещё нигде не активирован</td></tr>'}
+      </tbody></table></div>
+      <p class="muted" style="font-size:.85rem">«Убрать» освобождает место и запрещает этому компьютеру работать с ключом. «Вернуть» снимает запрет: компьютер снова займёт место, когда программа проверит ключ.</p>
+    </div>`;
+    const upd = async (patch, text) => { must(await sb.from('licenses').update(patch).eq('id', id)); toast(text); await load(); };
+    $('dClose').addEventListener('click', () => { openKey = null; $('detail').innerHTML = ''; });
+    $('dCopy').addEventListener('click', () => navigator.clipboard.writeText(l.key).then(() => toast('Скопировано')));
+    $('dSave').addEventListener('click', () => {
+      const features = featuresFrom($('dFRsm'), $('dFScreen'));
+      if (!features.length) return toast('Отметьте, что открывает ключ');
+      upd({ customer: $('dCustomer').value.trim() || null, email: $('dEmail').value.trim() || null, expires_at: endOf($('dExpires').value), rsm_devices: Number($('dRsm').value) || 0, screen_devices: Number($('dScreen').value) || 0, features, notes: $('dNotes').value.trim() || null }, 'Сохранено');
+    });
+    document.querySelectorAll('[data-extend]').forEach((b) => b.addEventListener('click', () => {
+      const from = l.expires_at && new Date(l.expires_at) > new Date() ? new Date(l.expires_at) : new Date();
+      upd({ expires_at: new Date(from.getTime() + Number(b.dataset.extend) * 86400000).toISOString() }, 'Продлено');
+    }));
+    $('dBlock').addEventListener('click', () => upd({ status: l.status === 'blocked' ? 'active' : 'blocked' }, l.status === 'blocked' ? 'Разблокирован' : 'Заблокирован'));
+    $('dDelete').addEventListener('click', async () => {
+      if (!confirm(`Удалить ключ ${l.key}? Все компьютеры с ним перестанут работать.`)) return;
+      must(await sb.from('licenses').delete().eq('id', id));
+      openKey = null;
+      $('detail').innerHTML = '';
+      toast('Удалено');
+      await load();
+    });
+    document.querySelectorAll('[data-revoke]').forEach((b) => b.addEventListener('click', async () => { must(await sb.from('activations').update({ revoked: true }).eq('id', b.dataset.revoke)); toast('Компьютер убран'); await load(); }));
+    document.querySelectorAll('[data-allow]').forEach((b) => b.addEventListener('click', async () => { must(await sb.from('activations').delete().eq('id', b.dataset.allow)); toast('Запрет снят'); await load(); }));
+    $('detail').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function editPlan(p) {
+    editingPlan = p ? p.id : null;
+    $('pTitle').textContent = p ? 'Изменить план' : 'Новый план';
+    $('pName').value = p ? p.name : '';
+    $('pDays').value = p && p.days ? p.days : '';
+    $('pRsm').value = p ? p.rsm_devices : 2;
+    $('pScreen').value = p ? p.screen_devices : 1;
+    $('pPrice').value = p ? p.price || '' : '';
+    $('pFRsm').checked = p ? p.features.includes('rsm') : true;
+    $('pFScreen').checked = p ? p.features.includes('screen') : false;
+    $('pCancel').hidden = !p;
+  }
+
+  async function savePlan() {
+    const features = featuresFrom($('pFRsm'), $('pFScreen'));
+    if (!$('pName').value.trim()) return toast('Назовите план');
+    if (!features.length) return toast('Отметьте, что открывает план');
+    const row = { name: $('pName').value.trim(), days: Number($('pDays').value) || null, rsm_devices: Number($('pRsm').value) || 0, screen_devices: Number($('pScreen').value) || 0, price: $('pPrice').value.trim() || null, features };
+    must(await (editingPlan ? sb.from('plans').update(row).eq('id', editingPlan) : sb.from('plans').insert(row)));
+    toast('План сохранён');
+    editPlan(null);
+    await load();
+  }
+
+  async function enter(session) {
+    const isAdmin = must(await sb.from('admins').select('user_id').eq('user_id', session.user.id)).length > 0;
+    if (!isAdmin) {
+      await sb.auth.signOut();
+      $('loginError').textContent = 'У этой учётной записи нет доступа к админке.';
+      return;
+    }
+    $('who').textContent = session.user.email;
+    $('login').hidden = true;
+    $('app').hidden = false;
+    await load();
+  }
+
+  $('signIn').addEventListener('click', async () => {
+    $('loginError').textContent = '';
+    const { data, error } = await sb.auth.signInWithPassword({ email: $('email').value.trim(), password: $('password').value });
+    if (error) { $('loginError').textContent = 'Неверный email или пароль'; return; }
+    enter(data.session);
+  });
+  $('password').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('signIn').click(); });
+  $('signOut').addEventListener('click', async () => { await sb.auth.signOut(); location.reload(); });
+  document.querySelectorAll('[data-tab]').forEach((b) => b.addEventListener('click', () => {
+    document.querySelectorAll('[data-tab]').forEach((x) => x.classList.toggle('on', x === b));
+    $('tab-keys').hidden = b.dataset.tab !== 'keys';
+    $('tab-plans').hidden = b.dataset.tab !== 'plans';
+  }));
+  $('kPlan').addEventListener('change', applyPlan);
+  $('kCreate').addEventListener('click', createKey);
+  $('search').addEventListener('input', renderKeys);
+  $('keys').addEventListener('click', (e) => { const tr = e.target.closest('tr[data-key]'); if (tr) showDetail(tr.dataset.key); });
+  $('plans').addEventListener('click', async (e) => {
+    const del = e.target.closest('[data-del-plan]');
+    if (del) {
+      if (!confirm('Удалить план? Уже выданные ключи останутся.')) return;
+      must(await sb.from('plans').delete().eq('id', del.dataset.delPlan));
+      return load();
+    }
+    const tr = e.target.closest('tr[data-plan]');
+    if (tr) editPlan(plans.find((p) => p.id === tr.dataset.plan));
+  });
+  $('pSave').addEventListener('click', savePlan);
+  $('pCancel').addEventListener('click', () => editPlan(null));
+
+  sb.auth.getSession().then(({ data }) => (data.session ? enter(data.session) : ($('login').hidden = false)));
+</script>
+</body>
+</html>
