@@ -574,3 +574,30 @@ body.js-anim-ready .reveal.is-visible {
 .site-footer__by2m:hover,
 .site-footer__by2m:focus-visible { opacity: 1; }
 .site-footer__by2m img { display: block; }
+
+/* ==========================================================================
+   Results published from Rising Star Manager
+   ========================================================================== */
+.event-page__schedule { white-space: pre-line; }
+.results-cats { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+.results-cats .event-card { display: flex; flex-direction: column; gap: 6px; text-decoration: none; color: inherit; }
+.podium { list-style: none; padding: 0; margin: 6px 0 0; display: grid; gap: 4px; font-size: 0.92rem; }
+.results-updated { color: #5b6b82; font-size: 0.85rem; margin-top: 18px; }
+.results-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+.results-pills a { text-decoration: none; color: var(--rsm-blue-deep); background: var(--rsm-blue-pale); border-radius: 999px; padding: 6px 14px; font-size: 0.88rem; font-weight: 600; }
+.results-pills a.is-active { background: var(--rsm-blue); color: var(--rsm-white); }
+.results-round { margin-block: 28px; }
+.table-scroll { overflow-x: auto; }
+.event-page tr.rank-1 td { background: #fff7e0; }
+.event-page tr.rank-2 td { background: #f3f5f8; }
+.event-page tr.rank-3 td { background: #fbefe6; }
+.place-badge { display: inline-block; min-width: 2em; padding: 2px 8px; border-radius: 999px; text-align: center; font-weight: 700; font-size: 0.85rem; background: var(--rsm-blue-pale); color: var(--rsm-blue-deep); }
+.place-badge.gold { background: #f5c542; color: #3a2a00; }
+.place-badge.silver { background: #c9d1dc; color: #1d2733; }
+.place-badge.bronze { background: #e0a070; color: #3a1c06; }
+.results-detail { margin-top: 12px; }
+.results-detail summary { cursor: pointer; font-weight: 600; color: var(--rsm-blue); }
+.results-detail table { display: block; overflow-x: auto; font-size: 0.85rem; }
+.results-detail h3 { font-size: 1rem; margin-top: 18px; }
+.results-detail .section-eyebrow, .results-detail .muted { color: #5b6b82; font-size: 0.85rem; }
+.results-detail .detail-block { background: var(--rsm-paper); border-radius: var(--radius); padding: 10px 14px; }

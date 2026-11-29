@@ -1,6 +1,9 @@
 ---
+import fs from 'node:fs';
 import Base from '../../../../layouts/Base.astro';
-import { LANGS, EVENTS, TABS, ORG, ui, url, langPath, type Lang, type Tab } from '../../../../site';
+import EventHeader from '../../../../components/EventHeader.astro';
+import Place from '../../../../components/Place.astro';
+import { LANGS, EVENTS, TABS, ORG, RESULTS, resultCategories, ui, url, langPath, type Lang, type Tab } from '../../../../site';
 export const getStaticPaths = () => EVENTS.flatMap((event) => LANGS.filter((lang) => event.translations[lang]).flatMap((lang) =>
   TABS.map((tab) => ({ params: { lang, id: event.id, tab: tab === 'overview' ? undefined : tab }, props: { event, tab } }))));
 const lang = Astro.params.lang as Lang;
@@ -25,18 +28,14 @@ if (tab === 'overview') jsonLd.push({
   ...(e.sponsors && e.sponsors.length ? { sponsor: e.sponsors.map((name) => ({ '@type': 'Organization', name })) } : {}),
 });
 const form = event.google_form_url;
+const today = new Date().toISOString().slice(0, 10);
+const closed = (event.registration_deadline && event.registration_deadline < today) || (event.date_end || event.date) < today;
+const cats = resultCategories(event.id);
+const legacy = fs.existsSync(`public/results/${event.id}/index.html`);
 ---
 <Base lang={lang} title={title} description={description} path={sub(lang)} alternates={alternates} jsonLd={jsonLd}>
   <article class="wrap event-page reveal">
-    <p class="event-page__crumb"><a href={langPath(lang, 'events/')}>{t.nav_events}</a></p>
-    <h1>{e.name}</h1>
-    <div class="event-page__meta">
-      <span><strong>{t.date}:</strong> <time datetime={event.date}>{dates}</time></span>
-      <span><strong>{t.location}:</strong> {e.location}</span>
-    </div>
-    <nav class="event-page__tabs">
-      {TABS.map((x) => <a href={x === 'overview' ? base : `${base}${x}/`} class={x === tab ? 'is-active' : undefined} aria-current={x === tab ? 'page' : undefined}>{label[x]}</a>)}
-    </nav>
+    <EventHeader lang={lang} event={event} tab={tab} />
     {tab === 'overview' && (
       <>
         <p class="event-page__description">{e.description}</p>
@@ -45,19 +44,35 @@ const form = event.google_form_url;
         <a class="btn btn--accent" href={`${base}registration/`}>{t.register_cta}</a>
       </>
     )}
-    {tab === 'registration' && (form ? (
+    {tab === 'registration' && (
       <>
-        <div class="form-embed"><iframe src={form} width="100%" height="900" frameborder="0" title={`${t.register} — ${e.name}`} loading="lazy">Loading form…</iframe></div>
-        <p><a class="btn" href={form} target="_blank" rel="noopener">{t.register_cta} ↗</a></p>
-        <p><a href={`mailto:${ORG.registrationEmail}`}>{ORG.registrationEmail}</a></p>
-      </>
-    ) : <p>{t.register} — {t.results_pending}</p>)}
-    {tab === 'schedule' && (e.schedule ? <div set:html={e.schedule} /> : <p class="empty-state">{t.schedule_pending}</p>)}
-    {tab === 'results' && (
-      <>
-        <p class="empty-state">{t.results_folder_note}</p>
-        <p><a class="btn btn--accent" href={`/results/${event.id}/`}>{t.results} ↗</a></p>
+        {event.registration_deadline && <p><strong>{t.reg_deadline}:</strong> <time datetime={event.registration_deadline}>{event.registration_deadline}</time></p>}
+        {closed ? <p class="empty-state">{t.reg_closed}</p> : form ? (
+          <>
+            <div class="form-embed"><iframe src={form} width="100%" height="900" frameborder="0" title={`${t.register} — ${e.name}`} loading="lazy">Loading form…</iframe></div>
+            <p><a class="btn" href={form} target="_blank" rel="noopener">{t.register_cta} ↗</a></p>
+          </>
+        ) : <p class="empty-state">{t.reg_soon}</p>}
+        {event.categories && event.categories.length > 0 && (<><h2>{t.reg_categories}</h2><ul class="event-page__sponsors">{event.categories.map((c) => <li>{c}</li>)}</ul></>)}
+        <p>{t.registration_email_note}: <a href={`mailto:${ORG.registrationEmail}`}>{ORG.registrationEmail}</a></p>
       </>
     )}
+    {tab === 'schedule' && (e.schedule ? <div class="event-page__schedule" set:html={e.schedule} /> : <p class="empty-state">{t.schedule_pending}</p>)}
+    {tab === 'results' && (cats.length ? (
+      <>
+        <div class="results-cats">
+          {cats.map((c) => (
+            <a class="event-card" href={`${base}results/${c.slug}/`}>
+              <span class="event-card__name">{c.name}</span>
+              <span class="event-card__date">{c.rounds[0].name}</span>
+              {!c.rounds[0].placings.some((p) => p.recalled) && (
+                <ol class="podium">{c.rounds[0].placings.filter((p) => p.rank && p.rank <= 3).map((p) => <li><Place rank={p.rank} place={p.place} /> {p.name}</li>)}</ol>
+              )}
+            </a>
+          ))}
+        </div>
+        <p class="results-updated">{t.res_updated}: <time datetime={RESULTS[event.id].updated}>{RESULTS[event.id].updated.slice(0, 10)}</time></p>
+      </>
+    ) : legacy ? <p><a class="btn btn--accent" href={`/results/${event.id}/`}>{t.results} ↗</a></p> : <p class="empty-state">{t.results_pending}</p>)}
   </article>
 </Base>

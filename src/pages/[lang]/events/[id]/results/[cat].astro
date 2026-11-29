@@ -1,0 +1,48 @@
+---
+import Base from '../../../../../layouts/Base.astro';
+import EventHeader from '../../../../../components/EventHeader.astro';
+import Place from '../../../../../components/Place.astro';
+import { LANGS, EVENTS, ORG, resultCategories, ui, url, langPath, type Lang, type ResultCategory } from '../../../../../site';
+export const getStaticPaths = () => EVENTS.flatMap((event) => LANGS.filter((lang) => event.translations[lang]).flatMap((lang) =>
+  resultCategories(event.id).map((category) => ({ params: { lang, id: event.id, cat: category.slug }, props: { event, category } }))));
+const lang = Astro.params.lang as Lang;
+const { event, category } = Astro.props as { event: (typeof EVENTS)[number]; category: ResultCategory };
+const t = ui[lang];
+const e = event.translations[lang]!;
+const results = langPath(lang, `events/${event.id}/results/`);
+const sub = (l: Lang) => `/${l}/events/${event.id}/results/${category.slug}/`;
+const alternates = Object.fromEntries(LANGS.filter((l) => event.translations[l]).map((l) => [l, sub(l)]));
+const crumbs = [[t.nav_home, langPath(lang)], [t.nav_events, langPath(lang, 'events/')], [e.name, langPath(lang, `events/${event.id}/`)], [t.results, results], [category.name, sub(lang)]];
+const jsonLd = [{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbs.map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: url(path) })) }];
+const winners = category.rounds[0].placings.filter((p) => p.rank === 1).map((p) => p.name).join(', ');
+const description = `${t.results} ${category.name} — ${e.name}, ${e.location}, ${event.date}.${winners && !category.rounds[0].placings.some((p) => p.recalled) ? ` 1: ${winners}.` : ''}`;
+---
+<Base lang={lang} title={`${category.name} — ${t.results} — ${e.name} · ${ORG.short}`} description={description} path={sub(lang)} alternates={alternates} jsonLd={jsonLd}>
+  <article class="wrap event-page reveal">
+    <EventHeader lang={lang} event={event} tab="results" />
+    <nav class="results-pills">
+      {resultCategories(event.id).map((c) => <a href={`${results}${c.slug}/`} class={c.slug === category.slug ? 'is-active' : undefined} aria-current={c.slug === category.slug ? 'page' : undefined}>{c.name}</a>)}
+    </nav>
+    <h2>{category.name}</h2>
+    {category.rounds.map((round) => (
+      <section class="results-round">
+        <h3>{round.name}</h3>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>{t.res_place}</th><th>{t.res_no}</th><th>{t.res_name}</th><th>{t.res_club}</th>{round.placings.some((p) => p.recalled || p.note) && <th></th>}</tr></thead>
+            <tbody>
+              {round.placings.map((p) => (
+                <tr class={p.rank && p.rank <= 3 && !p.recalled ? `rank-${p.rank}` : undefined}>
+                  <td><Place rank={round.placings.some((x) => x.recalled) ? null : p.rank} place={p.place} /></td><td>{p.no}</td><td>{p.name}</td><td>{p.club}</td>
+                  {round.placings.some((x) => x.recalled || x.note) && <td>{p.recalled ? t.res_recalled : p.note}</td>}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <details class="results-detail"><summary>{t.res_marks}</summary><div dir="ltr" set:html={round.detail} /></details>
+      </section>
+    ))}
+    <p><a href={results}>← {t.res_all}</a></p>
+  </article>
+</Base>

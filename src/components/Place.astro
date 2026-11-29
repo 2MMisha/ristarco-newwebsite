@@ -1,0 +1,4 @@
+---
+const { rank, place } = Astro.props as { rank: number | null; place: string };
+---
+<span class={`place-badge ${rank === 1 ? 'gold' : rank === 2 ? 'silver' : rank === 3 ? 'bronze' : 'plain'}`}>{place || '–'}</span>

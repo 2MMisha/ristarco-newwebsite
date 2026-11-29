@@ -1,0 +1,19 @@
+---
+import { TABS, ui, langPath, type Lang, type Tab, type Event } from '../site';
+interface Props { lang: Lang; event: Event; tab: Tab }
+const { lang, event, tab } = Astro.props;
+const t = ui[lang];
+const e = event.translations[lang]!;
+const base = langPath(lang, `events/${event.id}/`);
+const label: Record<Tab, string> = { overview: t.nav_events, registration: t.register, schedule: t.schedule, results: t.results };
+const dates = `${event.date}${event.date_end && event.date_end !== event.date ? `–${event.date_end}` : ''}`;
+---
+<p class="event-page__crumb"><a href={langPath(lang, 'events/')}>{t.nav_events}</a></p>
+<h1>{e.name}</h1>
+<div class="event-page__meta">
+  <span><strong>{t.date}:</strong> <time datetime={event.date}>{dates}</time></span>
+  <span><strong>{t.location}:</strong> {e.location}</span>
+</div>
+<nav class="event-page__tabs">
+  {TABS.map((x) => <a href={x === 'overview' ? base : `${base}${x}/`} class={x === tab ? 'is-active' : undefined} aria-current={x === tab ? 'page' : undefined}>{label[x]}</a>)}
+</nav>

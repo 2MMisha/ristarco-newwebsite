@@ -21,12 +21,19 @@ export const ORG = {
 };
 
 export interface EventT { name: string; location: string; description?: string; sponsors?: string[]; regulations?: string; schedule?: string }
-export interface Event { id: string; date: string; date_end?: string; google_form_url?: string; translations: Partial<Record<Lang, EventT>> }
+export interface Event { id: string; date: string; date_end?: string; google_form_url?: string; registration_deadline?: string; categories?: string[]; translations: Partial<Record<Lang, EventT>> }
+export interface Placing { rank: number | null; place: string; no: number | string; name: string; club: string; recalled?: boolean; note?: string }
+export interface ResultCategory { slug: string; name: string; rounds: { name: string; placings: Placing[]; detail: string }[] }
+export interface Results { competition: string; updated: string; categories: ResultCategory[] }
 
 export const DOWNLOADS_URL = 'https://github.com/2MMisha/rising-star-manager-releases/releases/latest';
 
 export const EVENTS: Event[] = Object.values(import.meta.glob<Event>('./data/events/*.json', { eager: true, import: 'default' }))
   .sort((a, b) => a.date.localeCompare(b.date));
+
+export const RESULTS: Record<string, Results> = Object.fromEntries(Object.entries(import.meta.glob<Results>('./data/results/*.json', { eager: true, import: 'default' }))
+  .map(([file, data]) => [file.split('/').pop()!.replace(/\.json$/, ''), data]));
+export const resultCategories = (id: string) => (RESULTS[id] ? RESULTS[id].categories.filter((c) => c.rounds.length) : []);
 
 export const TABS = ['overview', 'registration', 'schedule', 'results'] as const;
 export type Tab = (typeof TABS)[number];
@@ -41,10 +48,9 @@ export function pagesFor(lang: Lang) {
   const pages = ['', 'software/', 'about/', 'contact/', 'events/'].map(all);
   for (const e of EVENTS.filter((x) => x.translations[lang])) {
     const has = LANGS.filter((l) => e.translations[l]);
-    for (const tab of TABS) {
-      const rest = `events/${e.id}/${tab === 'overview' ? '' : `${tab}/`}`;
-      pages.push({ path: `/${lang}/${rest}`, alternates: Object.fromEntries(has.map((l) => [l, `/${l}/${rest}`])), xDefault: `/${has.includes(DEFAULT_LANG) ? DEFAULT_LANG : has[0]}/${rest}` });
-    }
+    const add = (rest: string) => pages.push({ path: `/${lang}/${rest}`, alternates: Object.fromEntries(has.map((l) => [l, `/${l}/${rest}`])), xDefault: `/${has.includes(DEFAULT_LANG) ? DEFAULT_LANG : has[0]}/${rest}` });
+    TABS.forEach((tab) => add(`events/${e.id}/${tab === 'overview' ? '' : `${tab}/`}`));
+    resultCategories(e.id).forEach((c) => add(`events/${e.id}/results/${c.slug}/`));
   }
   return pages;
 }
