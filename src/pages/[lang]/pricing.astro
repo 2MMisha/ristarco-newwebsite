@@ -58,6 +58,7 @@ const calc = {
           </div>
         ))}
       </div>
+      <p class="price__approx">{p.approx}</p>
       <h3 class="price__included">{p.included_title}</h3>
       <ul class="checks">{p.included.map((x) => <li>{x}</li>)}</ul>
     </div>
@@ -122,6 +123,7 @@ const calc = {
           <tbody>{p.licenses.map(([name, what, price]) => <tr><th scope="row">{name}</th><td>{what}</td><td>{price}</td></tr>)}</tbody>
         </table>
       </div>
+      <p class="price__approx">{p.approx}</p>
       <p class="hero__ctas licenses-cta"><a class="btn" href={langPath(lang, 'contact/')}>{p.licenses_cta}</a><a class="link-arrow" href={langPath(lang, 'software/')}>{t.nav_software}</a></p>
     </div>
   </section>

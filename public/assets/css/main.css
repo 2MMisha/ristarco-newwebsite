@@ -288,6 +288,7 @@ img, svg { max-width: 100%; }
 .price__amount span { font-size: 1rem; font-weight: 400; color: var(--ink-soft); }
 .price__facts { list-style: none; padding: 0; margin: 0; color: var(--ink-soft); font-size: .95rem; }
 .price__included { margin: 48px 0 18px; }
+.price__approx { margin: 24px 0 0; color: var(--ink-soft); font-size: .95rem; }
 .price__extras { margin: 0; padding-inline-start: 20px; color: var(--ink-soft); display: grid; gap: 6px; }
 .price-table { width: 100%; border-collapse: collapse; background: var(--white); border-radius: var(--r); overflow: hidden; }
 .price-table th, .price-table td { padding: 14px 18px; border-bottom: 1px solid var(--line); text-align: start; }

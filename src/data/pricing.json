@@ -23,7 +23,7 @@
   "en": {
     "title": "Prices for competition computerization in Israel",
     "description": "Competition computerization from ₪2,300 a day including VAT. Pay a fixed price per day, per entry or per category; the calculator picks the cheapest option. Software licenses from ₪1,190.",
-    "intro": "All prices include VAT. Pick a fixed price per day, pay per entry or per category, and the calculator below shows which one is cheapest for your competition.",
+    "intro": "All prices include VAT and are approximate: the final price depends on your competition and we confirm it after a short call. Pick a fixed price per day, pay per entry or per category, and the calculator below shows which one is cheapest for you.",
     "from": "from",
     "per_day": "a day",
     "packages_title": "Fixed price per day",
@@ -126,8 +126,8 @@
     "licenses_cta": "Contact the developer",
     "faq": [
       [
-        "Is VAT included?",
-        "Yes. Every price on this page includes VAT."
+        "Are these the final prices?",
+        "No, they are approximate starting prices and include VAT. The final price varies with the competition, and we agree it with you before the event."
       ],
       [
         "Which way to pay is cheapest?",
@@ -138,12 +138,13 @@
         "Up to 40 km from Rishon LeZion, yes. Further away, travel is ₪300 or ₪600 a day depending on the distance."
       ]
     ],
-    "same": "same price"
+    "same": "same price",
+    "approx": "Approximate prices. The final price varies with the competition and is agreed with you before the event."
   },
   "he": {
     "title": "מחירים למחשוב תחרויות בישראל",
     "description": "מחשוב תחרויות החל מ-₪2,300 ליום כולל מע\"מ. מחיר קבוע ליום, לפי משתתף או לפי קטגוריה; המחשבון בוחר את האפשרות הזולה ביותר. רישיונות לתוכנה החל מ-₪1,190.",
-    "intro": "כל המחירים כוללים מע\"מ. בחרו מחיר קבוע ליום, תשלום לפי משתתף או לפי קטגוריה, והמחשבון למטה יראה מה הכי משתלם לתחרות שלכם.",
+    "intro": "כל המחירים כוללים מע\"מ והם משוערים: המחיר הסופי תלוי בתחרות שלכם, ואנחנו מאשרים אותו אחרי שיחה קצרה. בחרו מחיר קבוע ליום, תשלום לפי משתתף או לפי קטגוריה, והמחשבון למטה יראה מה הכי משתלם.",
     "from": "החל מ-",
     "per_day": "ליום",
     "packages_title": "מחיר קבוע ליום",
@@ -246,8 +247,8 @@
     "licenses_cta": "פנייה למפתח",
     "faq": [
       [
-        "המחירים כוללים מע\"מ?",
-        "כן. כל המחירים בעמוד כוללים מע\"מ."
+        "אלה המחירים הסופיים?",
+        "לא, אלה מחירי התחלה משוערים, כולל מע\"מ. המחיר הסופי משתנה לפי התחרות, ואנחנו מסכמים אותו איתכם לפני האירוע."
       ],
       [
         "איזו דרך תשלום הכי משתלמת?",
@@ -258,12 +259,13 @@
         "עד 40 ק\"מ מראשון לציון, כן. רחוק יותר, הנסיעה עולה ₪300 או ₪600 ליום, לפי המרחק."
       ]
     ],
-    "same": "אותו מחיר"
+    "same": "אותו מחיר",
+    "approx": "המחירים משוערים. המחיר הסופי משתנה לפי התחרות ונקבע איתכם לפני האירוע."
   },
   "ru": {
     "title": "Цены на компьютеризацию конкурсов в Израиле",
     "description": "Компьютеризация конкурсов от ₪2,300 в день с НДС. Фиксированная цена за день, оплата за участника или за категорию; калькулятор подберёт самый выгодный вариант. Лицензии на программу от ₪1,190.",
-    "intro": "Все цены указаны с НДС. Выберите фиксированную цену за день, оплату за участника или за категорию, а калькулятор ниже покажет, что выгоднее для вашего конкурса.",
+    "intro": "Все цены указаны с НДС и примерные: окончательная цена зависит от вашего конкурса, мы подтверждаем её после короткого разговора. Выберите фиксированную цену за день, оплату за участника или за категорию, а калькулятор ниже покажет, что выгоднее.",
     "from": "от",
     "per_day": "в день",
     "packages_title": "Фиксированная цена за день",
@@ -366,8 +368,8 @@
     "licenses_cta": "Связаться с разработчиком",
     "faq": [
       [
-        "Цены указаны с НДС?",
-        "Да. Все цены на этой странице с НДС."
+        "Это окончательные цены?",
+        "Нет, это примерные стартовые цены с НДС. Окончательная цена зависит от конкурса, и мы согласуем её с вами до мероприятия."
       ],
       [
         "Какой способ оплаты выгоднее?",
@@ -378,6 +380,7 @@
         "До 40 км от Ришон-ле-Циона — да. Дальше дорога стоит ₪300 или ₪600 в день, в зависимости от расстояния."
       ]
     ],
-    "same": "та же цена"
+    "same": "та же цена",
+    "approx": "Цены примерные. Окончательная цена зависит от конкурса и согласуется с вами до мероприятия."
   }
 }
