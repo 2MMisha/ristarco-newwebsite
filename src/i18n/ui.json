@@ -48,7 +48,7 @@
     "sw_f1_title": "Runs offline at the venue",
     "sw_f1_body": "The laptop is the server. Judges, chairman and staff connect over the venue WiFi with a QR code — nothing to install on their devices.",
     "sw_f2_title": "Real WDSF scoring",
-    "sw_f2_body": "Skating System with all rules 5–11, recalls, AJS 3.0 / JS 2.1, criteria scoring and mass sport, with the WDSF checksum and results API.",
+    "sw_f2_body": "Skating System with all rules 5–11, recalls, AJS 3.0 / JS 2.1, criteria scoring and mass sport, with the WDSF checksum and results API. Rising Star Manager is in the process of WDSF accreditation.",
     "sw_f3_title": "Judging on any device",
     "sw_f3_body": "Tap-to-place finals, recall crosses and score steppers that keep marks safe through WiFi drops, with signatures.",
     "sw_f4_title": "Live control",
@@ -113,7 +113,7 @@
     "faq_1_q": "What does computerizing a competition include?",
     "faq_1_a": "Everything technical: registration and start lists, check-in with number cards, judging on tablets or phones, scoring, the presenter's screen, stage screens, protocols and online results. You run the event; we run the numbers.",
     "faq_2_q": "Which competitions do you work with?",
-    "faq_2_a": "Ballroom and dancesport competitions by WDSF rules (Skating System, AJS 3.0), mass sport with point scales, and talent, singing and other contests judged by criteria.",
+    "faq_2_a": "Ballroom and dancesport competitions by WDSF rules (Skating System, AJS 3.0), mass sport with point scales, and talent, singing and other contests judged by criteria. Rising Star Manager is in the process of WDSF accreditation.",
     "faq_3_q": "Do we need internet at the venue?",
     "faq_3_a": "No. Our laptop runs the competition on its own local network, and the judges' devices connect to it. Internet is only needed to publish results online.",
     "faq_4_q": "How quickly are results ready?",
@@ -139,7 +139,8 @@
     "guide_link": "How to choose a scoring service",
     "copy_questions": "Copy the questions",
     "copied": "Copied",
-    "guides_title": "Guides for organizers"
+    "guides_title": "Guides for organizers",
+    "wdsf_note": "Rising Star Manager is in the process of WDSF accreditation."
   },
   "he": {
     "nav_home": "בית",
@@ -190,7 +191,7 @@
     "sw_f1_title": "עובדת באולם בלי אינטרנט",
     "sw_f1_body": "המחשב הנייד הוא השרת. שופטים, יו\"ר וצוות מתחברים דרך ה-WiFi של האולם עם קוד QR — בלי להתקין כלום במכשירים שלהם.",
     "sw_f2_title": "ניקוד WDSF אמיתי",
-    "sw_f2_body": "שיטת Skating עם כל הכללים 5–11, סבבי הדחה, AJS 3.0 / JS 2.1, שיפוט לפי קריטריונים וספורט עממי, כולל סכום ביקורת ו-API התוצאות של WDSF.",
+    "sw_f2_body": "שיטת Skating עם כל הכללים 5–11, סבבי הדחה, AJS 3.0 / JS 2.1, שיפוט לפי קריטריונים וספורט עממי, כולל סכום ביקורת ו-API התוצאות של WDSF. Rising Star Manager נמצאת בתהליך קבלת הסמכה של WDSF.",
     "sw_f3_title": "שיפוט בכל מכשיר",
     "sw_f3_body": "דירוג גמר בנגיעה, סימוני הדחה וקלט ציונים שמגנים על הציונים גם כשה-WiFi נופל, כולל חתימות.",
     "sw_f4_title": "שליטה בזמן אמת",
@@ -255,7 +256,7 @@
     "faq_1_q": "מה כולל מחשוב תחרות?",
     "faq_1_a": "את כל הצד הטכני: הרשמה ורשימות משתתפים, צ'ק-אין עם מספרים, שיפוט בטאבלטים או בטלפונים, חישוב, מסך למנחה, מסכים על הבמה, פרוטוקולים ותוצאות אונליין. אתם מנהלים את האירוע, אנחנו את המספרים.",
     "faq_2_q": "עם אילו תחרויות אתם עובדים?",
-    "faq_2_a": "תחרויות ריקודים סלוניים וספורטיביים לפי חוקי WDSF (Skating System, AJS 3.0), ספורט עממי עם סולמות ניקוד, ותחרויות כישרונות, שירה ותחרויות אחרות שנשפטות לפי קריטריונים.",
+    "faq_2_a": "תחרויות ריקודים סלוניים וספורטיביים לפי חוקי WDSF (Skating System, AJS 3.0), ספורט עממי עם סולמות ניקוד, ותחרויות כישרונות, שירה ותחרויות אחרות שנשפטות לפי קריטריונים. Rising Star Manager נמצאת בתהליך קבלת הסמכה של WDSF.",
     "faq_3_q": "צריך אינטרנט באולם?",
     "faq_3_a": "לא. המחשב שלנו מנהל את התחרות ברשת מקומית משלו, והמכשירים של השופטים מתחברים אליה. אינטרנט נדרש רק כדי לפרסם תוצאות אונליין.",
     "faq_4_q": "תוך כמה זמן התוצאות מוכנות?",
@@ -281,7 +282,8 @@
     "guide_link": "איך לבחור מחשוב לתחרות",
     "copy_questions": "העתקת השאלות",
     "copied": "הועתק",
-    "guides_title": "מדריכים למארגנים"
+    "guides_title": "מדריכים למארגנים",
+    "wdsf_note": "Rising Star Manager נמצאת בתהליך קבלת הסמכה של WDSF."
   },
   "ru": {
     "nav_home": "Главная",
@@ -332,7 +334,7 @@
     "sw_f1_title": "Работает в зале без интернета",
     "sw_f1_body": "Ноутбук — это сервер. Судьи, главный судья и персонал подключаются через Wi-Fi зала по QR-коду — на их устройства ничего ставить не нужно.",
     "sw_f2_title": "Настоящий подсчёт WDSF",
-    "sw_f2_body": "Система Skating со всеми правилами 5–11, отборочные туры, AJS 3.0 / JS 2.1, оценка по критериям и массовый спорт, контрольная сумма и API результатов WDSF.",
+    "sw_f2_body": "Система Skating со всеми правилами 5–11, отборочные туры, AJS 3.0 / JS 2.1, оценка по критериям и массовый спорт, контрольная сумма и API результатов WDSF. Rising Star Manager находится в процессе получения аккредитации WDSF.",
     "sw_f3_title": "Судейство с любого устройства",
     "sw_f3_body": "Расстановка мест в финале касанием, кресты в отборе и ввод оценок, которые не теряются при обрывах Wi-Fi, с подписью судьи.",
     "sw_f4_title": "Управление в реальном времени",
@@ -397,7 +399,7 @@
     "faq_1_q": "Что входит в компьютеризацию конкурса?",
     "faq_1_a": "Вся техническая часть: регистрация и списки участников, чек-ин с номерами, судейство на планшетах или телефонах, подсчёт, экран ведущего, экраны на сцене, протоколы и результаты онлайн. Вы проводите конкурс, мы отвечаем за цифры.",
     "faq_2_q": "С какими конкурсами вы работаете?",
-    "faq_2_a": "Бальные и спортивные танцы по правилам WDSF (Skating System, AJS 3.0), массовый спорт с балльными шкалами, конкурсы талантов, вокала и другие конкурсы, где судят по критериям.",
+    "faq_2_a": "Бальные и спортивные танцы по правилам WDSF (Skating System, AJS 3.0), массовый спорт с балльными шкалами, конкурсы талантов, вокала и другие конкурсы, где судят по критериям. Rising Star Manager находится в процессе получения аккредитации WDSF.",
     "faq_3_q": "Нужен ли интернет в зале?",
     "faq_3_a": "Нет. Наш ноутбук ведёт конкурс в собственной локальной сети, устройства судей подключаются к ней. Интернет нужен только чтобы опубликовать результаты онлайн.",
     "faq_4_q": "Как быстро готовы результаты?",
@@ -423,6 +425,7 @@
     "guide_link": "Как выбрать компьютеризацию",
     "copy_questions": "Скопировать вопросы",
     "copied": "Скопировано",
-    "guides_title": "Полезное для организаторов"
+    "guides_title": "Полезное для организаторов",
+    "wdsf_note": "Rising Star Manager находится в процессе получения аккредитации WDSF."
   }
 }

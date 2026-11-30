@@ -18,6 +18,7 @@ const jsonLd = [
     description: t.home_description, url: url(langPath(lang)), logo: url(ORG.logo), image: url(ORG.logo), email: ORG.email, telephone: ORG.phone,
     address: { '@type': 'PostalAddress', addressCountry: 'IL' }, areaServed: { '@type': 'Country', name: 'Israel' }, knowsLanguage: ['he', 'ru', 'en'],
     sameAs: [`https://instagram.com/${ORG.instagram}`],
+    parentOrganization: { '@type': 'Organization', name: '2M Media', url: 'https://2mmedia.co', foundingDate: '2022' },
     hasOfferCatalog: { '@type': 'OfferCatalog', name: t.types_title, itemListElement: SERVICES.map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s[lang].title, url: url(langPath(lang, `services/${s.slug}/`)) } })) },
   },
   { '@context': 'https://schema.org', '@type': 'WebSite', name: ORG.name, url: url(langPath(lang)), inLanguage: lang, publisher: { '@id': url('/#org') } },

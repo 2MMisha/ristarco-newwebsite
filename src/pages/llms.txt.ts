@@ -13,6 +13,7 @@ export const GET: APIRoute = () => new Response(`# ${ORG.name}
 Key facts:
 - Main service: on-site competition computerization in Israel, based in Rishon LeZion. Approximate prices including VAT (the final price varies with the competition and is agreed before the event): from ₪${P.compact.toLocaleString('en-US')} a day (up to 6 hours), ₪${P.tournament.toLocaleString('en-US')} for a full tournament day, ₪${P.championship.toLocaleString('en-US')} for a championship day; or ₪${P.per_entry} per entry or ₪${P.per_category} per category (at least ₪${P.usage_min_day.toLocaleString('en-US')} a day). Calculator: ${url('/en/pricing/')}
 - Software licenses (approximate): free demo, one competition from ₪${P.license_event.toLocaleString('en-US')}, annual from ₪${P.license_annual.toLocaleString('en-US')}.
+- The software is in the process of WDSF accreditation (it is not yet on the WDSF list of certified scrutiny software).
 - The competition runs on ${ORG.short}'s own local network from a laptop, so it does not depend on the venue's internet. Judges' marks stay on the device if the WiFi drops.
 - Each round is computed as soon as the last judge submits; results are shown on the stage screen place by place and published as PDF protocols and on ristar.co.
 - Contact: phone and WhatsApp ${ORG.phoneDisplay}, email ${ORG.email}.
