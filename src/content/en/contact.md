@@ -1,6 +1,6 @@
 ---
 title: Contact
-description: "Get in touch with RSM about registration, sponsorship, or ordering our competition-management platform for your own event."
+description: "Contact Rising Star Manager for a quote on running your competition in Israel: phone, WhatsApp or email."
 ---
 
-Reach us directly, or send a message about registration, sponsorship, or ordering our platform for your own competition — we'll get back to you quickly.
+Tell us the date, city, type of competition and roughly how many entries, and we'll reply with a plan and a quote. WhatsApp is the fastest way to reach us.

@@ -1,5 +1,6 @@
 ---
 import Base from '../../../layouts/Base.astro';
+import QuoteCta from '../../../components/QuoteCta.astro';
 import { LANGS, EVENTS, ORG, ui, langPath, type Lang } from '../../../site';
 export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
 const lang = Astro.params.lang as Lang;
@@ -20,7 +21,7 @@ const groups = [
         {g.list.length ? (
           <div class="event-cards">
             {g.list.map((e) => (
-              <a class={`event-card${g.past ? ' event-card--past' : ''} reveal`} href={langPath(lang, `events/${e.id}/`)}>
+              <a class={`event-card${g.past ? ' event-card--past' : ''}`} href={langPath(lang, `events/${e.id}/`)}>
                 <span class="event-card__date">{e.date}</span>
                 <span class="event-card__name">{e.translations[lang]!.name}</span>
                 <span class="event-card__location">{e.translations[lang]!.location}</span>
@@ -31,11 +32,5 @@ const groups = [
       </>
     ))}
   </div>
-  <section class="quote-cta reveal">
-    <div class="wrap quote-cta__inner">
-      <h2>{t.gallery_cta_title}</h2>
-      <p>{t.gallery_cta_body}</p>
-      <a class="btn btn--accent" href={langPath(lang, 'contact/')}>{t.gallery_cta_button}</a>
-    </div>
-  </section>
+  <QuoteCta lang={lang} />
 </Base>

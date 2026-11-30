@@ -1,0 +1,54 @@
+---
+import Base from '../../../layouts/Base.astro';
+import QuoteCta from '../../../components/QuoteCta.astro';
+import { LANGS, ORG, SERVICES, ui, url, langPath, whatsapp, type Lang, type Service } from '../../../site';
+export const getStaticPaths = () => LANGS.flatMap((lang) => SERVICES.map((service) => ({ params: { lang, slug: service.slug }, props: { service } })));
+const lang = Astro.params.lang as Lang;
+const { service } = Astro.props as { service: Service };
+const t = ui[lang];
+const s = service[lang];
+const path = langPath(lang, `services/${service.slug}/`);
+const jsonLd = [
+  {
+    '@context': 'https://schema.org', '@type': 'Service', name: s.title, description: s.description, url: url(path), inLanguage: lang,
+    serviceType: s.name, areaServed: { '@type': 'Country', name: 'Israel' }, provider: { '@id': url('/#org'), '@type': 'ProfessionalService', name: ORG.name, url: url('/') },
+  },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: lang, mainEntity: s.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [[t.nav_home, langPath(lang)], [t.nav_services, `${langPath(lang)}#services`], [s.name, path]].map(([name, p], i) => ({ '@type': 'ListItem', position: i + 1, name, item: url(p) })) },
+];
+---
+<Base lang={lang} title={`${s.title} | ${ORG.name}`} description={s.description} path={path} jsonLd={jsonLd}>
+  <section class="service-hero">
+    <div class="wrap">
+      <p class="crumb"><a href={`${langPath(lang)}#services`}>{t.nav_services}</a></p>
+      <h1>{s.title}</h1>
+      <p class="lead">{s.intro}</p>
+      <div class="hero__ctas">
+        <a class="btn btn--accent" href={whatsapp(lang)} target="_blank" rel="noopener">{t.hero_cta}</a>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <div class="section__head"><h2>{t.service_includes}</h2></div>
+      <ul class="checks">{s.items.map((x) => <li>{x}</li>)}</ul>
+      <p class="callout">{t.day_offline}</p>
+    </div>
+  </section>
+  <section class="section section--floor">
+    <div class="wrap">
+      <div class="section__head"><h2>{t.service_faq}</h2></div>
+      <div class="faq">{s.faq.map(([q, a]) => <details open><summary>{q}</summary><p>{a}</p></details>)}</div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <div class="types">
+        {SERVICES.filter((x) => x.slug !== service.slug).map((x) => (
+          <div class="type"><h3>{x[lang].name}</h3><p>{x[lang].short}</p><a class="link-arrow" href={langPath(lang, `services/${x.slug}/`)}>{t.service_more}</a></div>
+        ))}
+      </div>
+    </div>
+  </section>
+  <QuoteCta lang={lang} />
+</Base>

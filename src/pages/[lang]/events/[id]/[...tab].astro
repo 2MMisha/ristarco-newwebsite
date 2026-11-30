@@ -34,7 +34,7 @@ const cats = resultCategories(event.id);
 const legacy = fs.existsSync(`public/results/${event.id}/index.html`);
 ---
 <Base lang={lang} title={title} description={description} path={sub(lang)} alternates={alternates} jsonLd={jsonLd}>
-  <article class="wrap event-page reveal">
+  <article class="wrap event-page">
     <EventHeader lang={lang} event={event} tab={tab} />
     {tab === 'overview' && (
       <>

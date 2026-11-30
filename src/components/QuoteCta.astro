@@ -1,0 +1,15 @@
+---
+import { ORG, ui, whatsapp, type Lang } from '../site';
+const { lang } = Astro.props as { lang: Lang };
+const t = ui[lang];
+---
+<section class="quote-cta">
+  <div class="wrap quote-cta__inner">
+    <h2>{t.cta_title}</h2>
+    <p>{t.cta_body}</p>
+    <div class="hero__ctas">
+      <a class="btn btn--accent" href={whatsapp(lang)} target="_blank" rel="noopener">{t.hero_cta}</a>
+      <a class="btn btn--ghost" href={`tel:${ORG.phone}`}>{t.cta_call} <span dir="ltr">{ORG.phoneDisplay}</span></a>
+    </div>
+  </div>
+</section>

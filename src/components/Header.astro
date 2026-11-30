@@ -1,5 +1,5 @@
 ---
-import { LANGS, LANG_NAMES, DIR, ui, langPath, type Lang } from '../site';
+import { LANGS, LANG_NAMES, DIR, ui, langPath, whatsapp, type Lang } from '../site';
 interface Props { lang: Lang; alternates: Partial<Record<Lang, string>> }
 const { lang, alternates } = Astro.props;
 const t = ui[lang];
@@ -13,11 +13,12 @@ const t = ui[lang];
       <span></span><span></span><span></span>
     </button>
     <nav id="site-nav" class="site-nav">
-      <a href={langPath(lang)}>{t.nav_home}</a>
+      <a href={`${langPath(lang)}#services`}>{t.nav_services}</a>
+      <a href={langPath(lang, 'events/')}>{t.nav_events}</a>
       <a href={langPath(lang, 'software/')}>{t.nav_software}</a>
       <a href={langPath(lang, 'about/')}>{t.nav_about}</a>
-      <a href={langPath(lang, 'events/')}>{t.nav_events}</a>
       <a href={langPath(lang, 'contact/')}>{t.nav_contact}</a>
+      <a class="btn btn--accent" href={whatsapp(lang)} target="_blank" rel="noopener">{t.header_cta}</a>
       <div class="lang-switcher">
         {LANGS.map((l) => (
           <a href={alternates[l] || langPath(l)} hreflang={l} lang={l} class={`lang-switcher__link${l === lang ? ' is-active' : ''}`} onclick={`try{localStorage.setItem('rsm-lang','${l}')}catch(e){}`}>{LANG_NAMES[l]}</a>

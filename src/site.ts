@@ -1,4 +1,5 @@
 import uiJson from './i18n/ui.json';
+import servicesJson from './data/services.json';
 
 export const SITE = 'https://ristar.co';
 export const LANGS = ['en', 'he', 'ru'] as const;
@@ -26,6 +27,11 @@ export interface Placing { rank: number | null; place: string; no: number | stri
 export interface ResultCategory { slug: string; name: string; rounds: { name: string; placings: Placing[]; detail: string }[] }
 export interface Results { competition: string; updated: string; categories: ResultCategory[] }
 
+export interface ServiceT { name: string; short: string; title: string; description: string; intro: string; items: string[]; faq: [string, string][] }
+export type Service = { slug: string } & Record<Lang, ServiceT>;
+export const SERVICES = servicesJson as Service[];
+export const whatsapp = (lang: Lang) => `https://wa.me/${ORG.phone.replace('+', '')}?text=${encodeURIComponent(ui[lang].wa_text)}`;
+
 export const DOWNLOADS_URL = 'https://github.com/2MMisha/rising-star-manager-releases/releases/latest';
 
 export const EVENTS: Event[] = Object.values(import.meta.glob<Event>('./data/events/*.json', { eager: true, import: 'default' }))
@@ -45,7 +51,7 @@ export const homes = Object.fromEntries(LANGS.map((l) => [l, `/${l}/`])) as Reco
 
 export function pagesFor(lang: Lang) {
   const all = (rest: string) => ({ path: `/${lang}/${rest}`, alternates: Object.fromEntries(LANGS.map((l) => [l, `/${l}/${rest}`])), xDefault: rest ? `/${DEFAULT_LANG}/${rest}` : '/' });
-  const pages = ['', 'software/', 'about/', 'contact/', 'events/'].map(all);
+  const pages = ['', 'software/', 'about/', 'contact/', 'events/', ...SERVICES.map((x) => `services/${x.slug}/`)].map(all);
   for (const e of EVENTS.filter((x) => x.translations[lang])) {
     const has = LANGS.filter((l) => e.translations[l]);
     const add = (rest: string) => pages.push({ path: `/${lang}/${rest}`, alternates: Object.fromEntries(has.map((l) => [l, `/${l}/${rest}`])), xDefault: `/${has.includes(DEFAULT_LANG) ? DEFAULT_LANG : has[0]}/${rest}` });

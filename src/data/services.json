@@ -1,0 +1,119 @@
+[
+  {
+    "slug": "dancesport",
+    "en": {
+      "name": "Dancesport and ballroom",
+      "short": "Couples and solo competitions by WDSF rules: heats, recalls, finals by the Skating System, AJS 3.0 for top events.",
+      "title": "Computerization for dancesport and ballroom competitions",
+      "description": "Scrutineering for ballroom and dancesport competitions in Israel: registration, heats and recalls, Skating System finals, AJS 3.0, stage screens and online results.",
+      "intro": "We do the scrutineering at ballroom and dancesport competitions across Israel. Our team sets up the categories and heats, collects judges' marks on tablets, computes recalls and finals by the Skating System, and publishes the results the same day.",
+      "items": ["Categories by age group, class and discipline: Standard, Latin, solo", "Heats, recalls and finals with judges' crosses and places", "Skating System with rules 5–11, plus AJS 3.0 and JS 2.1 scoring", "Start lists and heat calls for the presenter", "Results revealed place by place on the stage screen", "PDF protocols with every judge's marks, and results online"],
+      "faq": [
+        ["Do you follow WDSF rules?", "Yes. Finals are placed by the Skating System with rules 5 to 11, and AJS 3.0 and JS 2.1 are supported for events that use them."],
+        ["What if the WiFi drops during a round?", "Marks stay on the judge's device and are sent as soon as the connection is back. Nothing is lost and the round carries on."]
+      ]
+    },
+    "he": {
+      "name": "ריקודים סלוניים וספורטיביים",
+      "short": "תחרויות זוגות וסולו לפי חוקי WDSF: מקצים, העפלות, גמרים לפי Skating System ו-AJS 3.0 לאירועים בכירים.",
+      "title": "מחשוב תחרויות ריקודים סלוניים וספורטיביים",
+      "description": "ניהול חישובים בתחרויות ריקודים סלוניים וספורטיביים בישראל: הרשמה, מקצים והעפלות, גמרים לפי Skating System, AJS 3.0, מסכים על הבמה ותוצאות אונליין.",
+      "intro": "אנחנו מנהלים את החישובים בתחרויות ריקודים סלוניים וספורטיביים בכל הארץ. הצוות שלנו מגדיר קטגוריות ומקצים, אוסף את ציוני השופטים בטאבלטים, מחשב העפלות וגמרים לפי Skating System ומפרסם את התוצאות באותו יום.",
+      "items": ["קטגוריות לפי גיל, דרגה וסגנון: סטנדרט, לטיני, סולו", "מקצים, העפלות וגמרים עם הסימונים והמקומות של השופטים", "Skating System עם חוקים 5–11, וגם ניקוד AJS 3.0 ו-JS 2.1", "רשימות עלייה וקריאה למקצים עבור המנחה", "תוצאות על מסך הבמה, מקום אחרי מקום", "פרוטוקולים ב-PDF עם הציונים של כל שופט, ותוצאות אונליין"],
+      "faq": [
+        ["אתם עובדים לפי חוקי WDSF?", "כן. הגמרים מדורגים לפי Skating System עם חוקים 5 עד 11, ויש תמיכה ב-AJS 3.0 וב-JS 2.1 לאירועים שמשתמשים בהם."],
+        ["מה קורה אם ה-WiFi נופל באמצע סבב?", "הציונים נשמרים במכשיר של השופט ונשלחים ברגע שהחיבור חוזר. שום דבר לא הולך לאיבוד והסבב ממשיך."]
+      ]
+    },
+    "ru": {
+      "name": "Бальные и спортивные танцы",
+      "short": "Турниры пар и солистов по правилам WDSF: заходы, отборы, финалы по Skating System, AJS 3.0 для крупных турниров.",
+      "title": "Компьютеризация турниров по бальным и спортивным танцам",
+      "description": "Подсчёт на турнирах по бальным и спортивным танцам в Израиле: регистрация, заходы и отборы, финалы по Skating System, AJS 3.0, экраны на сцене и результаты онлайн.",
+      "intro": "Мы ведём подсчёт на турнирах по бальным и спортивным танцам по всему Израилю. Наша команда настраивает категории и заходы, собирает оценки судей на планшетах, считает отборы и финалы по Skating System и публикует результаты в тот же день.",
+      "items": ["Категории по возрасту, классу и программе: стандарт, латина, соло", "Заходы, отборы и финалы с крестами и местами судей", "Skating System с правилами 5–11, а также AJS 3.0 и JS 2.1", "Составы заходов и вызовы на паркет для ведущего", "Результаты на экране сцены, место за местом", "PDF-протоколы с оценками каждого судьи и результаты онлайн"],
+      "faq": [
+        ["Вы работаете по правилам WDSF?", "Да. Финалы считаются по Skating System с правилами 5–11, поддерживаются AJS 3.0 и JS 2.1 для турниров, где они нужны."],
+        ["Что будет, если во время тура пропадёт WiFi?", "Оценки сохраняются на устройстве судьи и отправляются, как только связь вернётся. Ничего не теряется, тур продолжается."]
+      ]
+    }
+  },
+  {
+    "slug": "mass-sport",
+    "en": {
+      "name": "Mass sport",
+      "short": "Large festivals with many young participants, scored on 1–3 or 1–5 point scales instead of placings.",
+      "title": "Scoring for mass sport dance festivals",
+      "description": "Registration, check-in and judging for mass sport dance festivals in Israel: 1–3 or 1–5 point scales, hundreds of participants, results the same day.",
+      "intro": "Mass sport festivals have hundreds of starts and a different goal: every participant gets a score, not just a place. We run registration, check-in and judging on 1–3 or 1–5 point scales, and the results are ready the same day.",
+      "items": ["Registration of large groups by club and age", "Fast check-in with printed number cards", "Judging on 1–3 or 1–5 point scales", "A result for every participant, not only placings", "Heat lists and running order for the presenter", "Results online on the event page"],
+      "faq": [
+        ["How is mass sport scored?", "Each judge gives points on a 1–3 or 1–5 scale. The system adds them up for each participant, so every dancer gets a result."],
+        ["Can it handle hundreds of participants?", "Yes. Check-in, heats and scoring are built for large festivals, and judges mark on tablets or phones with no paper."]
+      ]
+    },
+    "he": {
+      "name": "ספורט עממי",
+      "short": "פסטיבלים גדולים עם הרבה משתתפים צעירים, עם ניקוד בסולם 1–3 או 1–5 במקום דירוג.",
+      "title": "ניקוד לפסטיבלי ריקוד בספורט עממי",
+      "description": "הרשמה, צ'ק-אין ושיפוט לפסטיבלי ריקוד בספורט עממי בישראל: סולמות ניקוד 1–3 או 1–5, מאות משתתפים, תוצאות באותו יום.",
+      "intro": "בפסטיבלי ספורט עממי יש מאות עליות ומטרה אחרת: כל משתתף מקבל ציון, לא רק מקום. אנחנו מנהלים את ההרשמה, הצ'ק-אין והשיפוט בסולם 1–3 או 1–5, והתוצאות מוכנות באותו יום.",
+      "items": ["הרשמה של קבוצות גדולות לפי מועדון וגיל", "צ'ק-אין מהיר עם מספרים מודפסים", "שיפוט בסולם 1–3 או 1–5", "תוצאה לכל משתתף, לא רק דירוג", "רשימות מקצים וסדר עלייה עבור המנחה", "תוצאות אונליין בעמוד האירוע"],
+      "faq": [
+        ["איך מנקדים בספורט עממי?", "כל שופט נותן נקודות בסולם 1–3 או 1–5. המערכת סוכמת אותן לכל משתתף, כך שכל רקדן מקבל תוצאה."],
+        ["המערכת מתאימה למאות משתתפים?", "כן. הצ'ק-אין, המקצים והניקוד בנויים לפסטיבלים גדולים, והשופטים מסמנים בטאבלט או בטלפון, בלי נייר."]
+      ]
+    },
+    "ru": {
+      "name": "Массовый спорт",
+      "short": "Большие фестивали с множеством юных участников, оценка по шкале 1–3 или 1–5 вместо мест.",
+      "title": "Подсчёт на фестивалях массового спорта",
+      "description": "Регистрация, чек-ин и судейство на танцевальных фестивалях массового спорта в Израиле: шкалы 1–3 или 1–5, сотни участников, результаты в тот же день.",
+      "intro": "На фестивалях массового спорта сотни выходов и другая цель: каждый участник получает оценку, а не только место. Мы ведём регистрацию, чек-ин и судейство по шкале 1–3 или 1–5, и результаты готовы в тот же день.",
+      "items": ["Регистрация больших групп по клубам и возрастам", "Быстрый чек-ин с распечатанными номерами", "Судейство по шкале 1–3 или 1–5", "Результат для каждого участника, а не только места", "Списки заходов и порядок выходов для ведущего", "Результаты онлайн на странице фестиваля"],
+      "faq": [
+        ["Как оценивается массовый спорт?", "Каждый судья ставит баллы по шкале 1–3 или 1–5. Система суммирует их для каждого участника, и каждый танцор получает результат."],
+        ["Справится ли система с сотнями участников?", "Да. Чек-ин, заходы и подсчёт рассчитаны на большие фестивали, судьи ставят оценки на планшетах или телефонах, без бумаги."]
+      ]
+    }
+  },
+  {
+    "slug": "talent-and-vocal",
+    "en": {
+      "name": "Talent and singing contests",
+      "short": "Contests judged by criteria such as technique and stage presence, with rankings per category and a screen for the audience.",
+      "title": "Judging and results for talent and singing contests",
+      "description": "Judging by criteria for talent, singing and creative contests in Israel: judges score on tablets, rankings per category, results on the stage screen.",
+      "intro": "In talent, singing and creative contests, judges score each act on several criteria. We set up the criteria with you, collect the judges' scores on tablets, compute rankings per category and show the results on the stage screen.",
+      "items": ["Criteria and scale agreed with the organizer", "Judges score each act on tablets or phones", "Rankings per category and age group", "Running order for the presenter", "Results on the stage screen", "PDF protocols with each judge's scores"],
+      "faq": [
+        ["Can we choose our own criteria?", "Yes. You decide the criteria and their scale, for example technique, artistry and stage presence, and we set up the scoring before the contest."],
+        ["Who sees the judges' scores?", "The organizer gets full protocols with every judge's scores. What appears on the stage screen is up to you."]
+      ]
+    },
+    "he": {
+      "name": "תחרויות כישרונות ושירה",
+      "short": "תחרויות שנשפטות לפי קריטריונים כמו טכניקה ונוכחות בימתית, עם דירוג לכל קטגוריה ומסך לקהל.",
+      "title": "שיפוט ותוצאות לתחרויות כישרונות ושירה",
+      "description": "שיפוט לפי קריטריונים לתחרויות כישרונות, שירה ויצירה בישראל: השופטים מנקדים בטאבלט, דירוג לכל קטגוריה, תוצאות על מסך הבמה.",
+      "intro": "בתחרויות כישרונות, שירה ויצירה השופטים מנקדים כל הופעה לפי כמה קריטריונים. אנחנו מגדירים איתכם את הקריטריונים, אוספים את ציוני השופטים בטאבלטים, מחשבים דירוג לכל קטגוריה ומציגים את התוצאות על מסך הבמה.",
+      "items": ["קריטריונים וסולם ניקוד שנקבעים עם המארגן", "השופטים מנקדים כל הופעה בטאבלט או בטלפון", "דירוג לכל קטגוריה וקבוצת גיל", "סדר הופעות עבור המנחה", "תוצאות על מסך הבמה", "פרוטוקולים ב-PDF עם הציונים של כל שופט"],
+      "faq": [
+        ["אפשר לבחור קריטריונים משלנו?", "כן. אתם קובעים את הקריטריונים ואת הסולם, למשל טכניקה, אומנותיות ונוכחות בימתית, ואנחנו מגדירים את הניקוד לפני התחרות."],
+        ["מי רואה את ציוני השופטים?", "המארגן מקבל פרוטוקולים מלאים עם הציונים של כל שופט. מה שמוצג על מסך הבמה נתון להחלטתכם."]
+      ]
+    },
+    "ru": {
+      "name": "Конкурсы талантов и вокала",
+      "short": "Конкурсы, где судят по критериям — техника, артистизм, сценичность, — с рейтингом по категориям и экраном для зрителей.",
+      "title": "Судейство и результаты для конкурсов талантов и вокала",
+      "description": "Судейство по критериям на конкурсах талантов, вокала и творчества в Израиле: судьи оценивают на планшетах, рейтинг по категориям, результаты на экране сцены.",
+      "intro": "На конкурсах талантов, вокала и творчества судьи оценивают каждый номер по нескольким критериям. Мы вместе с вами настраиваем критерии, собираем оценки судей на планшетах, считаем рейтинг по категориям и выводим результаты на экран сцены.",
+      "items": ["Критерии и шкала, согласованные с организатором", "Судьи оценивают каждый номер на планшете или телефоне", "Рейтинг по категориям и возрастным группам", "Порядок выступлений для ведущего", "Результаты на экране сцены", "PDF-протоколы с оценками каждого судьи"],
+      "faq": [
+        ["Можно ли задать свои критерии?", "Да. Вы выбираете критерии и шкалу, например технику, артистизм и сценичность, а мы настраиваем подсчёт до начала конкурса."],
+        ["Кто видит оценки судей?", "Организатор получает полные протоколы с оценками каждого судьи. Что показывать на экране сцены, решаете вы."]
+      ]
+    }
+  }
+]

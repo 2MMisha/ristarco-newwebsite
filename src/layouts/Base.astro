@@ -17,7 +17,7 @@ interface Props {
 const { lang, title, description, path, jsonLd = [], bare = false, noindex = false } = Astro.props;
 const alternates = Astro.props.alternates || Object.fromEntries(LANGS.map((l) => [l, path.replace(/^\/[a-z]{2}\//, `/${l}/`)]));
 const xDefault = Astro.props.xDefault || alternates[DEFAULT_LANG] || Object.values(alternates)[0];
-const fonts = lang === 'he' ? 'family=Rubik:wght@400;500;600;700' : 'family=Montserrat:wght@600;700;800&family=Arimo:wght@400;500;600';
+const fonts = lang === 'he' ? 'family=IBM+Plex+Sans+Hebrew:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;600;700' : 'family=IBM+Plex+Sans:wght@400;500;600;700';
 const tnvLang = lang === 'en' ? 'us-en' : lang;
 const year = new Date().getFullYear();
 ---
@@ -56,7 +56,6 @@ const year = new Date().getFullYear();
   {!bare && <Header lang={lang} alternates={alternates} />}
   <main><slot /></main>
   {!bare && <Footer lang={lang} year={year} />}
-  <script is:inline src="/assets/js/animations.js" defer></script>
   {!bare && <script is:inline src="https://widget.tabnav.com/limited-widget.min.js.gz?req=qpW9foMfxTXWGKBm8tUELM3lhjYtKw" tnv-data-config={JSON.stringify({ language: tnvLang, color: '#0d57ab', buttonColor: '#0d57ab', buttonSize: 'small', widgetSize: 'small', widgetLocation: lang === 'he' ? 'left' : 'right', buttonLocation: 'bottom' })} defer></script>}
   {!bare && <noscript>JavaScript is required for <a href="https://tabnav.com/accessibility-widget">tabnav web accessibility widget</a> to work properly.</noscript>}
 </body>

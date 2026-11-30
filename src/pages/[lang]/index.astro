@@ -1,72 +1,111 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { LANGS, ORG, ui, url, langPath, type Lang } from '../../site';
+import QuoteCta from '../../components/QuoteCta.astro';
+import { LANGS, ORG, EVENTS, SERVICES, ui, url, langPath, whatsapp, type Lang } from '../../site';
 export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
 const lang = Astro.params.lang as Lang;
 const t = ui[lang];
+const faq = [1, 2, 3, 4, 5, 6, 7].map((i) => [t[`faq_${i}_q`], t[`faq_${i}_a`]]);
+const today = new Date().toISOString().slice(0, 10);
+const track = EVENTS.filter((e) => e.translations[lang] && e.date < today).reverse().slice(0, 6);
+// Example final, consistent by the Skating System: [number, marks of judges A–E, place]
+const sheet: [number, number[], number][] = [[23, [1, 1, 2, 1, 1], 1], [41, [2, 2, 1, 2, 3], 2], [17, [3, 3, 3, 4, 2], 3], [8, [4, 5, 4, 3, 4], 4], [35, [5, 4, 6, 5, 5], 5], [12, [6, 6, 5, 6, 6], 6]];
 const jsonLd = [
-  { '@context': 'https://schema.org', '@type': 'Organization', '@id': url('/#org'), name: ORG.name, alternateName: ORG.short, url: url('/'), logo: url(ORG.logo), email: ORG.email, telephone: ORG.phone, sameAs: [`https://instagram.com/${ORG.instagram}`] },
+  {
+    '@context': 'https://schema.org', '@type': 'ProfessionalService', '@id': url('/#org'), name: ORG.name, alternateName: ORG.short,
+    description: t.home_description, url: url(langPath(lang)), logo: url(ORG.logo), image: url(ORG.logo), email: ORG.email, telephone: ORG.phone,
+    address: { '@type': 'PostalAddress', addressCountry: 'IL' }, areaServed: { '@type': 'Country', name: 'Israel' }, knowsLanguage: ['he', 'ru', 'en'],
+    sameAs: [`https://instagram.com/${ORG.instagram}`],
+    hasOfferCatalog: { '@type': 'OfferCatalog', name: t.types_title, itemListElement: SERVICES.map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s[lang].title, url: url(langPath(lang, `services/${s.slug}/`)) } })) },
+  },
   { '@context': 'https://schema.org', '@type': 'WebSite', name: ORG.name, url: url(langPath(lang)), inLanguage: lang, publisher: { '@id': url('/#org') } },
-];
-const features = [
-  ['feature_registration', 'M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm1.5 1.5a1 1 0 0 0-1 1V5h9v-.5a1 1 0 0 0-1-1h-7zM7.5 9l1.6 1.6L12.5 7l1 1-4.4 4.4L6.5 10l1-1zm0 6h9v1.5h-9V15z'],
-  ['feature_landing', 'M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5zm2 3.5V19h14V8.5H5zM5 5v1.5h14V5H5zm2 6h5v2H7v-2z'],
-  ['feature_scoring', 'M12 2l2.9 6.3L22 9.2l-5 4.9 1.2 7-6.2-3.4L5.8 21 7 14l-5-4.9 7.1-.9L12 2z'],
-  ['feature_platform', 'M4 4h13a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zm1 2v8h11V6H5zm12.5 3H21a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1h-5a1 1 0 0 1-1-1v-1h1.5v.5h4v-6H18a1 1 0 0 1-.5-.9V9zM2 18h15v1.5a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V18z'],
+  { '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: lang, mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
 ];
 ---
 <Base lang={lang} title={t.home_title} description={t.home_description} path={langPath(lang)} xDefault="/" jsonLd={jsonLd}>
   <section class="hero">
     <div class="wrap hero__inner">
-      <svg class="hero__mark" viewBox="0 0 200 120" aria-hidden="true">
-        <polyline points="4,100 40,80 76,88 112,48 148,58 196,12" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M196 12 L200 22 L210 23 L202 30 L204 40 L196 35 L188 40 L190 30 L182 23 L192 22 Z" fill="currentColor"/>
-      </svg>
-      <h1 class="hero__title">{t.hero_title}</h1>
-      <p class="hero__subtitle">{t.hero_subtitle}</p>
-      <div class="hero__ctas">
-        <a class="btn btn--accent" href={langPath(lang, 'events/')}>{t.hero_cta}</a>
-        <a class="btn btn--ghost" href={langPath(lang, 'contact/')}>{t.hero_cta_secondary}</a>
+      <div>
+        <h1 class="hero__title">{t.hero_title}</h1>
+        <p class="lead">{t.hero_subtitle}</p>
+        <div class="hero__ctas">
+          <a class="btn btn--accent" href={whatsapp(lang)} target="_blank" rel="noopener">{t.hero_cta}</a>
+          <a class="btn" href={langPath(lang, 'events/')}>{t.hero_cta_secondary}</a>
+        </div>
+        <p class="hero__note">{t.hero_note}</p>
       </div>
+      <figure class="sheet" dir="ltr" lang={lang}>
+        <div class="sheet__head" dir="auto">{t.sheet_title}</div>
+        <table>
+          <thead><tr><th>{t.res_no}</th>{['A', 'B', 'C', 'D', 'E'].map((j) => <th>{j}</th>)}<th>{t.res_place}</th></tr></thead>
+          <tbody>
+            {sheet.map(([no, marks, place]) => <tr><td>{no}</td>{marks.map((m) => <td>{m}</td>)}<td><span class="place">{place}</span></td></tr>)}
+          </tbody>
+        </table>
+        <figcaption class="sheet__caption" dir="auto">{t.sheet_caption}</figcaption>
+      </figure>
     </div>
   </section>
-  <section class="teaser reveal">
-    <div class="wrap teaser__inner">
-      <h2>{t.about_teaser_title}</h2>
-      <p>{t.about_teaser_body}</p>
-      <a class="link-arrow" href={langPath(lang, 'about/')}>{t.about_teaser_cta} →</a>
-    </div>
-  </section>
-  <section class="teaser teaser--accent reveal">
-    <div class="wrap teaser__inner">
-      <span class="badge">{t.product_badge}</span>
-      <h2>{t.product_title}</h2>
-      <p>{t.product_body}</p>
-      <a class="link-arrow" href={langPath(lang, 'software/')}>{t.product_cta} →</a>
-    </div>
-  </section>
-  <section class="features">
+
+  <section class="section" id="services">
     <div class="wrap">
-      <div class="features__intro reveal">
-        <h2>{t.features_title}</h2>
-        <p>{t.product_intro}</p>
-      </div>
-      <div class="feature-grid">
-        {features.map(([key, d]) => (
-          <div class="feature-card reveal">
-            <span class="feature-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path fill="currentColor" d={d} /></svg></span>
-            <h3>{t[`${key}_title`]}</h3>
-            <p>{t[`${key}_body`]}</p>
+      <div class="section__head"><h2>{t.types_title}</h2><p>{t.types_intro}</p></div>
+      <div class="types">
+        {SERVICES.map((s) => (
+          <div class="type">
+            <h3>{s[lang].name}</h3>
+            <p>{s[lang].short}</p>
+            <a class="link-arrow" href={langPath(lang, `services/${s.slug}/`)}>{t.service_more}</a>
           </div>
         ))}
       </div>
     </div>
   </section>
-  <section class="quote-cta reveal">
-    <div class="wrap quote-cta__inner">
-      <h2>{t.quote_title}</h2>
-      <p>{t.quote_body}</p>
-      <a class="btn btn--accent" href={langPath(lang, 'contact/')}>{t.quote_cta}</a>
+
+  <section class="section section--floor">
+    <div class="wrap">
+      <div class="section__head"><h2>{t.day_title}</h2><p>{t.day_intro}</p></div>
+      <ol class="day">
+        {[1, 2, 3, 4, 5].map((i) => (
+          <li>
+            <span class="day__when">{t[`day_${i}_when`]}</span>
+            <div><h3>{t[`day_${i}_title`]}</h3><p>{t[`day_${i}_body`]}</p></div>
+          </li>
+        ))}
+      </ol>
+      <p class="callout">{t.day_offline}</p>
     </div>
   </section>
+
+  {track.length > 0 && (
+    <section class="section">
+      <div class="wrap">
+        <div class="section__head"><h2>{t.track_title}</h2></div>
+        <ul class="track">
+          {track.map((e) => (
+            <li><a href={langPath(lang, `events/${e.id}/`)}><strong>{e.translations[lang]!.name}</strong><span>{e.translations[lang]!.location}, <time datetime={e.date}>{e.date.slice(0, 7).split('-').reverse().join('.')}</time></span></a></li>
+          ))}
+        </ul>
+        <p><a class="link-arrow" href={langPath(lang, 'events/')}>{t.track_link}</a></p>
+      </div>
+    </section>
+  )}
+
+  <section class="section section--floor">
+    <div class="wrap split">
+      <div><h2>{t.sw_teaser_title}</h2><p>{t.sw_teaser_body}</p></div>
+      <a class="btn" href={langPath(lang, 'software/')}>{t.sw_teaser_cta}</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section__head"><h2>{t.faq_title}</h2></div>
+      <div class="faq">
+        {faq.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
+      </div>
+    </div>
+  </section>
+
+  <QuoteCta lang={lang} />
 </Base>

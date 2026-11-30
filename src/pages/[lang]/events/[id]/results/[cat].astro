@@ -18,7 +18,7 @@ const winners = category.rounds[0].placings.filter((p) => p.rank === 1).map((p) 
 const description = `${t.results} ${category.name} — ${e.name}, ${e.location}, ${event.date}.${winners && !category.rounds[0].placings.some((p) => p.recalled) ? ` 1: ${winners}.` : ''}`;
 ---
 <Base lang={lang} title={`${category.name} — ${t.results} — ${e.name} · ${ORG.short}`} description={description} path={sub(lang)} alternates={alternates} jsonLd={jsonLd}>
-  <article class="wrap event-page reveal">
+  <article class="wrap event-page">
     <EventHeader lang={lang} event={event} tab="results" />
     <nav class="results-pills">
       {resultCategories(event.id).map((c) => <a href={`${results}${c.slug}/`} class={c.slug === category.slug ? 'is-active' : undefined} aria-current={c.slug === category.slug ? 'page' : undefined}>{c.name}</a>)}
