@@ -130,7 +130,10 @@
     "wa_text": "Hello! I'd like a quote for a competition.",
     "service_includes": "What we do",
     "service_faq": "Questions",
-    "footer_tagline": "Competition computerization in Israel"
+    "footer_tagline": "Competition computerization in Israel",
+    "footer_eula": "Software License (EULA)",
+    "sw_eula_pre": "Downloading and using the apps means you accept the",
+    "sw_eula_link": "License Agreement"
   },
   "he": {
     "nav_home": "בית",
@@ -263,7 +266,10 @@
     "wa_text": "שלום! אשמח לקבל הצעת מחיר לתחרות.",
     "service_includes": "מה אנחנו עושים",
     "service_faq": "שאלות",
-    "footer_tagline": "מחשוב תחרויות בישראל"
+    "footer_tagline": "מחשוב תחרויות בישראל",
+    "footer_eula": "רישיון תוכנה (EULA)",
+    "sw_eula_pre": "בהורדת היישומים ובשימוש בהם את/ה מקבל/ת את",
+    "sw_eula_link": "הסכם הרישיון"
   },
   "ru": {
     "nav_home": "Главная",
@@ -396,6 +402,9 @@
     "wa_text": "Здравствуйте! Хочу узнать стоимость проведения конкурса.",
     "service_includes": "Что мы делаем",
     "service_faq": "Вопросы",
-    "footer_tagline": "Компьютеризация конкурсов в Израиле"
+    "footer_tagline": "Компьютеризация конкурсов в Израиле",
+    "footer_eula": "Лицензия на программу",
+    "sw_eula_pre": "Скачивая и используя программы, вы принимаете",
+    "sw_eula_link": "лицензионное соглашение"
   }
 }
