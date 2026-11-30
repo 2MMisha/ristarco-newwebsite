@@ -11,6 +11,10 @@ const { event, tab } = Astro.props as { event: (typeof EVENTS)[number]; tab: Tab
 const t = ui[lang];
 const e = event.translations[lang]!;
 const base = langPath(lang, `events/${event.id}/`);
+const schedule = (e.schedule || '').split('\n').filter((l) => l.trim()).map((l) => {
+  const m = l.match(/^(\s*)(\d{1,2}:\d{2})\s+(.*)$/);
+  return m ? { time: m[2], text: m[3], sub: m[1].length > 0 } : { day: l.trim() };
+});
 const sub = (l: Lang) => `/${l}/events/${event.id}/${tab === 'overview' ? '' : `${tab}/`}`;
 const alternates = Object.fromEntries(LANGS.filter((l) => event.translations[l]).map((l) => [l, sub(l)]));
 const label: Record<Tab, string> = { overview: t.nav_events, registration: t.register, schedule: t.schedule, results: t.results };
@@ -60,7 +64,7 @@ const legacy = fs.existsSync(`public/results/${event.id}/index.html`);
         <p>{t.registration_email_note}: <a href={`mailto:${ORG.registrationEmail}`}>{ORG.registrationEmail}</a></p>
       </>
     )}
-    {tab === 'schedule' && (e.schedule ? <div class="event-page__schedule" set:html={e.schedule} /> : <p class="empty-state">{t.schedule_pending}</p>)}
+    {tab === 'schedule' && (schedule.length ? <div class="schedule" dir="auto">{schedule.map((r) => r.day ? <h3 class="schedule__day">{r.day}</h3> : <div class={r.sub ? 'schedule__row schedule__row--sub' : 'schedule__row'}><time>{r.time}</time><span>{r.text}</span></div>)}</div> : <p class="empty-state">{t.schedule_pending}</p>)}
     {tab === 'results' && (cats.length ? (
       <>
         <div class="results-cats">

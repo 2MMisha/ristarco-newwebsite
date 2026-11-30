@@ -220,6 +220,13 @@ img, svg { max-width: 100%; }
 
 /* Single competition */
 .event-page { padding-block: 40px 80px; }
+.schedule { max-width: 760px; }
+.schedule__day { margin: 28px 0 8px; font-size: 1.15rem; color: var(--blue); }
+.schedule__day:first-child { margin-top: 0; }
+.schedule__row { display: grid; grid-template-columns: 4.2em 1fr; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); font-weight: 600; }
+.schedule__row time { font-variant-numeric: tabular-nums; color: var(--blue); }
+.schedule__row--sub { padding: 5px 0; padding-inline-start: 1.6em; font-weight: 400; font-size: .92rem; color: var(--ink-soft); border-bottom-style: dashed; }
+.schedule__row--sub time { color: var(--ink-soft); }
 .event-page__crumb { font-size: .9rem; }
 .event-page__crumb a { color: var(--ink-soft); }
 .event-page__meta { display: flex; flex-wrap: wrap; gap: 20px; color: var(--ink-soft); margin-bottom: 24px; }
