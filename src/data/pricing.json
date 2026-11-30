@@ -1,0 +1,383 @@
+{
+  "prices": {
+    "compact": 2300,
+    "tournament": 2900,
+    "championship": 3400,
+    "compact_hours": 6,
+    "championship_entries_per_day": 400,
+    "per_entry": 12,
+    "per_category": 75,
+    "usage_min_day": 2000,
+    "usage_min_day_long": 2400,
+    "next_day_discount": 0.15,
+    "extra_screen": 300,
+    "video_panel": 400,
+    "travel": [
+      0,
+      300,
+      600
+    ],
+    "license_event": 1190,
+    "license_annual": 4900
+  },
+  "en": {
+    "title": "Prices for competition computerization in Israel",
+    "description": "Competition computerization from ₪2,300 a day including VAT. Pay a fixed price per day, per entry or per category; the calculator picks the cheapest option. Software licenses from ₪1,190.",
+    "intro": "All prices include VAT. Pick a fixed price per day, pay per entry or per category, and the calculator below shows which one is cheapest for your competition.",
+    "from": "from",
+    "per_day": "a day",
+    "packages_title": "Fixed price per day",
+    "packages": [
+      {
+        "name": "Compact",
+        "for": "Talent, singing and mass sport contests, up to 6 hours",
+        "people": "1–2 people on site",
+        "screens": "1 screen"
+      },
+      {
+        "name": "Tournament",
+        "for": "A full day of dance competition",
+        "people": "2 people on site",
+        "screens": "1 screen"
+      },
+      {
+        "name": "Championship",
+        "for": "Large tournaments and WDSF events",
+        "people": "2–3 people on site",
+        "screens": "2 screens and a video panel"
+      }
+    ],
+    "included_title": "Every option includes",
+    "included": [
+      "Laptop, tablets for the judges, printer, screen and our own WiFi router",
+      "Online registration and an event page on ristar.co",
+      "Check-in with printed number cards",
+      "Judging, scoring and the presenter's screen",
+      "PDF protocols and results online the same day"
+    ],
+    "models_title": "Or pay for what you use",
+    "model_fixed": "Fixed price per day",
+    "model_fixed_body": "The package price for each day. Second and later days are 15% off.",
+    "model_entry": "Per entry",
+    "model_entry_body": "₪12 for each start of a couple, soloist or group. At least ₪2,000 a day, or ₪2,400 for a day over 6 hours.",
+    "model_category": "Per category",
+    "model_category_body": "₪75 for each category. At least ₪2,000 a day, or ₪2,400 for a day over 6 hours.",
+    "extras_title": "Extras",
+    "extras": [
+      "Extra screen: ₪300 a day",
+      "Video panel: ₪400 a day",
+      "Travel from Rishon LeZion: up to 40 km included, 40–100 km ₪300 a day, further ₪600 a day"
+    ],
+    "calc_title": "Find the cheapest option",
+    "calc_intro": "Answer a few questions. The calculator compares all three ways to pay and shows the best one first.",
+    "q_type": "Type of competition",
+    "q_days": "Days",
+    "q_hours": "Longest day",
+    "hours_short": "Up to 6 hours",
+    "hours_long": "More than 6 hours",
+    "q_entries": "Entries in total",
+    "q_entries_hint": "Every start of a couple, soloist or group counts once.",
+    "q_categories": "Categories in total",
+    "q_screens": "Screens",
+    "q_video": "Video panel",
+    "q_distance": "Distance from Rishon LeZion",
+    "distance": [
+      "Up to 40 km",
+      "40–100 km",
+      "More than 100 km"
+    ],
+    "yes": "Yes",
+    "no": "No",
+    "best": "Best option for you",
+    "others": "Other options",
+    "more_by": "more",
+    "estimate_note": "Estimate including VAT. We confirm the final price after a short call.",
+    "send": "Send this to WhatsApp",
+    "wa_intro": "Hello! I'd like a quote. From the calculator on ristar.co:",
+    "licenses_title": "Software licenses",
+    "licenses_intro": "For organizers who run competitions with their own team.",
+    "licenses": [
+      [
+        "Demo",
+        "The whole program, changes turned off",
+        "Free"
+      ],
+      [
+        "One competition",
+        "7 days, 2 computers and RSM Screen",
+        "from ₪1,190"
+      ],
+      [
+        "Annual",
+        "365 days, 2 computers and RSM Screen",
+        "from ₪4,900"
+      ],
+      [
+        "Federation or club",
+        "More computers, no end date",
+        "On request"
+      ],
+      [
+        "RSM Companion",
+        "App for judges and staff",
+        "Free"
+      ]
+    ],
+    "licenses_cta": "Contact the developer",
+    "faq": [
+      [
+        "Is VAT included?",
+        "Yes. Every price on this page includes VAT."
+      ],
+      [
+        "Which way to pay is cheapest?",
+        "For small contests with few entries, paying per entry or per category is usually cheaper. For a full day with many entries, the fixed price wins. The calculator compares them for your numbers."
+      ],
+      [
+        "Is travel included?",
+        "Up to 40 km from Rishon LeZion, yes. Further away, travel is ₪300 or ₪600 a day depending on the distance."
+      ]
+    ],
+    "same": "same price"
+  },
+  "he": {
+    "title": "מחירים למחשוב תחרויות בישראל",
+    "description": "מחשוב תחרויות החל מ-₪2,300 ליום כולל מע\"מ. מחיר קבוע ליום, לפי משתתף או לפי קטגוריה; המחשבון בוחר את האפשרות הזולה ביותר. רישיונות לתוכנה החל מ-₪1,190.",
+    "intro": "כל המחירים כוללים מע\"מ. בחרו מחיר קבוע ליום, תשלום לפי משתתף או לפי קטגוריה, והמחשבון למטה יראה מה הכי משתלם לתחרות שלכם.",
+    "from": "החל מ-",
+    "per_day": "ליום",
+    "packages_title": "מחיר קבוע ליום",
+    "packages": [
+      {
+        "name": "קומפקט",
+        "for": "תחרויות כישרונות, שירה וספורט עממי, עד 6 שעות",
+        "people": "1–2 אנשי צוות במקום",
+        "screens": "מסך אחד"
+      },
+      {
+        "name": "תחרות",
+        "for": "יום מלא של תחרות ריקוד",
+        "people": "2 אנשי צוות במקום",
+        "screens": "מסך אחד"
+      },
+      {
+        "name": "אליפות",
+        "for": "תחרויות גדולות ואירועי WDSF",
+        "people": "2–3 אנשי צוות במקום",
+        "screens": "2 מסכים ופאנל וידאו"
+      }
+    ],
+    "included_title": "כל אפשרות כוללת",
+    "included": [
+      "מחשב נייד, טאבלטים לשופטים, מדפסת, מסך ונתב WiFi משלנו",
+      "הרשמה אונליין ועמוד אירוע ב-ristar.co",
+      "צ'ק-אין עם מספרים מודפסים",
+      "שיפוט, חישוב ומסך למנחה",
+      "פרוטוקולים ב-PDF ותוצאות אונליין באותו יום"
+    ],
+    "models_title": "או שלמו לפי שימוש",
+    "model_fixed": "מחיר קבוע ליום",
+    "model_fixed_body": "מחיר החבילה לכל יום. מהיום השני ואילך 15% הנחה.",
+    "model_entry": "לפי משתתף",
+    "model_entry_body": "₪12 לכל עלייה של זוג, סולן או קבוצה. לפחות ₪2,000 ליום, או ₪2,400 ליום של יותר מ-6 שעות.",
+    "model_category": "לפי קטגוריה",
+    "model_category_body": "₪75 לכל קטגוריה. לפחות ₪2,000 ליום, או ₪2,400 ליום של יותר מ-6 שעות.",
+    "extras_title": "תוספות",
+    "extras": [
+      "מסך נוסף: ₪300 ליום",
+      "פאנל וידאו: ₪400 ליום",
+      "נסיעה מראשון לציון: עד 40 ק\"מ כלול, 40–100 ק\"מ ₪300 ליום, מעבר לזה ₪600 ליום"
+    ],
+    "calc_title": "מצאו את האפשרות המשתלמת",
+    "calc_intro": "ענו על כמה שאלות. המחשבון משווה את שלוש דרכי התשלום ומציג קודם את המשתלמת ביותר.",
+    "q_type": "סוג התחרות",
+    "q_days": "ימים",
+    "q_hours": "היום הארוך ביותר",
+    "hours_short": "עד 6 שעות",
+    "hours_long": "יותר מ-6 שעות",
+    "q_entries": "סך הכול עליות",
+    "q_entries_hint": "כל עלייה של זוג, סולן או קבוצה נספרת פעם אחת.",
+    "q_categories": "סך הכול קטגוריות",
+    "q_screens": "מסכים",
+    "q_video": "פאנל וידאו",
+    "q_distance": "מרחק מראשון לציון",
+    "distance": [
+      "עד 40 ק\"מ",
+      "40–100 ק\"מ",
+      "יותר מ-100 ק\"מ"
+    ],
+    "yes": "כן",
+    "no": "לא",
+    "best": "האפשרות המשתלמת עבורכם",
+    "others": "אפשרויות נוספות",
+    "more_by": "יותר",
+    "estimate_note": "הערכה כולל מע\"מ. את המחיר הסופי נאשר אחרי שיחה קצרה.",
+    "send": "שלחו את זה בוואטסאפ",
+    "wa_intro": "שלום! אשמח להצעת מחיר. מהמחשבון ב-ristar.co:",
+    "licenses_title": "רישיונות לתוכנה",
+    "licenses_intro": "למארגנים שמנהלים תחרויות עם צוות משלהם.",
+    "licenses": [
+      [
+        "דמו",
+        "התוכנה המלאה, ללא אפשרות לשינויים",
+        "חינם"
+      ],
+      [
+        "תחרות אחת",
+        "7 ימים, 2 מחשבים ו-RSM Screen",
+        "החל מ-₪1,190"
+      ],
+      [
+        "שנתי",
+        "365 ימים, 2 מחשבים ו-RSM Screen",
+        "החל מ-₪4,900"
+      ],
+      [
+        "איגוד או מועדון",
+        "יותר מחשבים, ללא תאריך סיום",
+        "לפי בקשה"
+      ],
+      [
+        "RSM Companion",
+        "אפליקציה לשופטים ולצוות",
+        "חינם"
+      ]
+    ],
+    "licenses_cta": "פנייה למפתח",
+    "faq": [
+      [
+        "המחירים כוללים מע\"מ?",
+        "כן. כל המחירים בעמוד כוללים מע\"מ."
+      ],
+      [
+        "איזו דרך תשלום הכי משתלמת?",
+        "בתחרויות קטנות עם מעט עליות, תשלום לפי משתתף או לפי קטגוריה בדרך כלל זול יותר. ביום מלא עם הרבה עליות, המחיר הקבוע משתלם יותר. המחשבון משווה ביניהם לפי הנתונים שלכם."
+      ],
+      [
+        "הנסיעה כלולה?",
+        "עד 40 ק\"מ מראשון לציון, כן. רחוק יותר, הנסיעה עולה ₪300 או ₪600 ליום, לפי המרחק."
+      ]
+    ],
+    "same": "אותו מחיר"
+  },
+  "ru": {
+    "title": "Цены на компьютеризацию конкурсов в Израиле",
+    "description": "Компьютеризация конкурсов от ₪2,300 в день с НДС. Фиксированная цена за день, оплата за участника или за категорию; калькулятор подберёт самый выгодный вариант. Лицензии на программу от ₪1,190.",
+    "intro": "Все цены указаны с НДС. Выберите фиксированную цену за день, оплату за участника или за категорию, а калькулятор ниже покажет, что выгоднее для вашего конкурса.",
+    "from": "от",
+    "per_day": "в день",
+    "packages_title": "Фиксированная цена за день",
+    "packages": [
+      {
+        "name": "Компактный",
+        "for": "Конкурсы талантов, вокала и массовый спорт, до 6 часов",
+        "people": "1–2 человека на месте",
+        "screens": "1 экран"
+      },
+      {
+        "name": "Турнир",
+        "for": "Полный день танцевального турнира",
+        "people": "2 человека на месте",
+        "screens": "1 экран"
+      },
+      {
+        "name": "Чемпионат",
+        "for": "Крупные турниры и турниры WDSF",
+        "people": "2–3 человека на месте",
+        "screens": "2 экрана и видеопанель"
+      }
+    ],
+    "included_title": "В любой вариант входит",
+    "included": [
+      "Ноутбук, планшеты для судей, принтер, экран и свой WiFi-роутер",
+      "Онлайн-регистрация и страница конкурса на ristar.co",
+      "Чек-ин с распечаткой номеров",
+      "Судейство, подсчёт и экран ведущего",
+      "PDF-протоколы и результаты онлайн в тот же день"
+    ],
+    "models_title": "Или платите за то, что используете",
+    "model_fixed": "Фиксированная цена за день",
+    "model_fixed_body": "Цена пакета за каждый день. Второй и следующие дни на 15% дешевле.",
+    "model_entry": "За участника",
+    "model_entry_body": "₪12 за каждый выход пары, солиста или группы. Не меньше ₪2,000 в день, или ₪2,400 за день дольше 6 часов.",
+    "model_category": "За категорию",
+    "model_category_body": "₪75 за каждую категорию. Не меньше ₪2,000 в день, или ₪2,400 за день дольше 6 часов.",
+    "extras_title": "Дополнительно",
+    "extras": [
+      "Ещё один экран: ₪300 в день",
+      "Видеопанель: ₪400 в день",
+      "Дорога из Ришон-ле-Циона: до 40 км бесплатно, 40–100 км ₪300 в день, дальше ₪600 в день"
+    ],
+    "calc_title": "Найдите самый выгодный вариант",
+    "calc_intro": "Ответьте на несколько вопросов. Калькулятор сравнит все три способа оплаты и покажет самый выгодный первым.",
+    "q_type": "Вид конкурса",
+    "q_days": "Дней",
+    "q_hours": "Самый длинный день",
+    "hours_short": "До 6 часов",
+    "hours_long": "Больше 6 часов",
+    "q_entries": "Всего выходов",
+    "q_entries_hint": "Каждый выход пары, солиста или группы считается один раз.",
+    "q_categories": "Всего категорий",
+    "q_screens": "Экраны",
+    "q_video": "Видеопанель",
+    "q_distance": "Расстояние от Ришон-ле-Циона",
+    "distance": [
+      "До 40 км",
+      "40–100 км",
+      "Больше 100 км"
+    ],
+    "yes": "Да",
+    "no": "Нет",
+    "best": "Самый выгодный вариант для вас",
+    "others": "Другие варианты",
+    "more_by": "дороже",
+    "estimate_note": "Оценка с НДС. Окончательную цену подтвердим после короткого разговора.",
+    "send": "Отправить в WhatsApp",
+    "wa_intro": "Здравствуйте! Хочу узнать стоимость. Из калькулятора на ristar.co:",
+    "licenses_title": "Лицензии на программу",
+    "licenses_intro": "Для организаторов, которые проводят конкурсы своей командой.",
+    "licenses": [
+      [
+        "Демо",
+        "Вся программа, изменения отключены",
+        "Бесплатно"
+      ],
+      [
+        "Один турнир",
+        "7 дней, 2 компьютера и RSM Screen",
+        "от ₪1,190"
+      ],
+      [
+        "Годовая",
+        "365 дней, 2 компьютера и RSM Screen",
+        "от ₪4,900"
+      ],
+      [
+        "Федерация или клуб",
+        "Больше компьютеров, без срока",
+        "По запросу"
+      ],
+      [
+        "RSM Companion",
+        "Приложение для судей и персонала",
+        "Бесплатно"
+      ]
+    ],
+    "licenses_cta": "Связаться с разработчиком",
+    "faq": [
+      [
+        "Цены указаны с НДС?",
+        "Да. Все цены на этой странице с НДС."
+      ],
+      [
+        "Какой способ оплаты выгоднее?",
+        "Для небольших конкурсов с малым числом выходов обычно выгоднее платить за участника или за категорию. Для полного дня с большим числом выходов выгоднее фиксированная цена. Калькулятор сравнит их по вашим цифрам."
+      ],
+      [
+        "Дорога входит в цену?",
+        "До 40 км от Ришон-ле-Циона — да. Дальше дорога стоит ₪300 или ₪600 в день, в зависимости от расстояния."
+      ]
+    ],
+    "same": "та же цена"
+  }
+}

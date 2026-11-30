@@ -102,7 +102,7 @@ const jsonLd = [
     <div class="wrap">
       <div class="section__head"><h2>{t.faq_title}</h2></div>
       <div class="faq">
-        {faq.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
+        {faq.map(([q, a], i) => <details><summary>{q}</summary><p>{a}{i === 5 && <> <a href={langPath(lang, 'pricing/#calculator')}>{t.nav_pricing}</a></>}</p></details>)}
       </div>
     </div>
   </section>

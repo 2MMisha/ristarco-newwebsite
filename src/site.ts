@@ -57,7 +57,7 @@ export const homes = Object.fromEntries(LANGS.map((l) => [l, `/${l}/`])) as Reco
 
 export function pagesFor(lang: Lang) {
   const all = (rest: string) => ({ path: `/${lang}/${rest}`, alternates: Object.fromEntries(LANGS.map((l) => [l, `/${l}/${rest}`])), xDefault: rest ? `/${DEFAULT_LANG}/${rest}` : '/' });
-  const pages = ['', 'software/', 'about/', 'contact/', 'events/', ...SERVICES.map((x) => `services/${x.slug}/`)].map(all);
+  const pages = ['', 'pricing/', 'software/', 'about/', 'contact/', 'events/', ...SERVICES.map((x) => `services/${x.slug}/`)].map(all);
   for (const e of EVENTS.filter((x) => x.translations[lang])) {
     const has = LANGS.filter((l) => e.translations[l]);
     const add = (rest: string) => pages.push({ path: `/${lang}/${rest}`, alternates: Object.fromEntries(has.map((l) => [l, `/${l}/${rest}`])), xDefault: `/${has.includes(DEFAULT_LANG) ? DEFAULT_LANG : has[0]}/${rest}` });

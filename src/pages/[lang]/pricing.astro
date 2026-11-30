@@ -1,0 +1,170 @@
+---
+import Base from '../../layouts/Base.astro';
+import QuoteCta from '../../components/QuoteCta.astro';
+import pricing from '../../data/pricing.json';
+import { LANGS, ORG, SERVICES, ui, url, langPath, type Lang } from '../../site';
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
+const lang = Astro.params.lang as Lang;
+const t = ui[lang];
+const p = pricing[lang];
+const P = pricing.prices;
+const ils = (n: number) => `₪${n.toLocaleString('en-US')}`;
+const from = (n: number) => `${p.from}${lang === 'he' ? '' : ' '}${ils(n)}`;
+const packages = (['compact', 'tournament', 'championship'] as const).map((id, i) => ({ id, price: P[id], ...p.packages[i] }));
+const path = langPath(lang, 'pricing/');
+const offer = (name: string, price: number, unit: string) => ({
+  '@type': 'Offer', name, priceCurrency: 'ILS',
+  priceSpecification: { '@type': 'UnitPriceSpecification', minPrice: price, priceCurrency: 'ILS', unitText: unit, valueAddedTaxIncluded: true },
+});
+const jsonLd = [
+  {
+    '@context': 'https://schema.org', '@type': 'Service', name: p.title, description: p.description, url: url(path), inLanguage: lang,
+    areaServed: { '@type': 'Country', name: 'Israel' }, provider: { '@id': url('/#org'), '@type': 'ProfessionalService', name: ORG.name },
+    offers: [...packages.map((x) => offer(x.name, x.price, 'DAY')), offer(p.model_entry, P.per_entry, 'ENTRY'), offer(p.model_category, P.per_category, 'CATEGORY')],
+  },
+  {
+    '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: ORG.name, applicationCategory: 'BusinessApplication', operatingSystem: 'macOS, Windows',
+    offers: [{ '@type': 'Offer', price: 0, priceCurrency: 'ILS', name: p.licenses[0][0] }, offer(p.licenses[1][0], P.license_event, 'EVENT'), offer(p.licenses[2][0], P.license_annual, 'ANN')],
+  },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: lang, mainEntity: p.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+];
+// Everything the calculator script needs, in this page's language
+const calc = {
+  P, lang, phone: ORG.phone.replace('+', ''),
+  names: { fixed: p.model_fixed, entry: p.model_entry, category: p.model_category },
+  pkgNames: Object.fromEntries(packages.map((x) => [x.id, x.name])),
+  t: { best: p.best, others: p.others, more_by: p.more_by, same: p.same, wa_intro: p.wa_intro, yes: p.yes, no: p.no },
+  labels: { type: p.q_type, days: p.q_days, hours: p.q_hours, entries: p.q_entries, categories: p.q_categories, screens: p.q_screens, video: p.q_video, distance: p.q_distance },
+};
+---
+<Base lang={lang} title={`${p.title} | ${ORG.name}`} description={p.description} path={path} jsonLd={jsonLd}>
+  <section class="service-hero">
+    <div class="wrap">
+      <h1>{p.title}</h1>
+      <p class="lead">{p.intro}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section__head"><h2>{p.packages_title}</h2></div>
+      <div class="types">
+        {packages.map((x) => (
+          <div class="type price">
+            <h3>{x.name}</h3>
+            <p>{x.for}</p>
+            <p class="price__amount">{from(x.price)} <span>{p.per_day}</span></p>
+            <ul class="price__facts"><li>{x.people}</li><li>{x.screens}</li></ul>
+          </div>
+        ))}
+      </div>
+      <h3 class="price__included">{p.included_title}</h3>
+      <ul class="checks">{p.included.map((x) => <li>{x}</li>)}</ul>
+    </div>
+  </section>
+
+  <section class="section section--floor">
+    <div class="wrap">
+      <div class="section__head"><h2>{p.models_title}</h2></div>
+      <div class="types">
+        {[[p.model_fixed, p.model_fixed_body], [p.model_entry, p.model_entry_body], [p.model_category, p.model_category_body]].map(([h, b]) => (
+          <div class="type"><h3>{h}</h3><p>{b}</p></div>
+        ))}
+      </div>
+      <h3 class="price__included">{p.extras_title}</h3>
+      <ul class="price__extras">{p.extras.map((x) => <li>{x}</li>)}</ul>
+    </div>
+  </section>
+
+  <section class="section" id="calculator">
+    <div class="wrap">
+      <div class="section__head"><h2>{p.calc_title}</h2><p>{p.calc_intro}</p></div>
+      <div class="calc">
+        <form class="calc__form" id="calc-form">
+          <label class="calc__wide">{p.q_type}
+            <select name="type">{SERVICES.map((s) => <option value={s[lang].name}>{s[lang].name}</option>)}</select>
+          </label>
+          <label>{p.q_days}<input name="days" type="number" min="1" max="7" value="1" inputmode="numeric" required></label>
+          <label>{p.q_hours}
+            <select name="long"><option value="0">{p.hours_short}</option><option value="1" selected>{p.hours_long}</option></select>
+          </label>
+          <label>{p.q_entries}<input name="entries" type="number" min="1" max="5000" value="250" inputmode="numeric" required aria-describedby="entries-hint"></label>
+          <label>{p.q_categories}<input name="categories" type="number" min="1" max="500" value="40" inputmode="numeric" required></label>
+          <p class="calc__hint calc__wide" id="entries-hint">{p.q_entries_hint}</p>
+          <label>{p.q_screens}
+            <select name="screens"><option>0</option><option selected>1</option><option>2</option></select>
+          </label>
+          <label>{p.q_video}
+            <select name="video"><option value="0">{p.no}</option><option value="1">{p.yes}</option></select>
+          </label>
+          <label class="calc__wide">{p.q_distance}
+            <select name="zone">{p.distance.map((d, i) => <option value={i}>{d}</option>)}</select>
+          </label>
+        </form>
+        <div class="calc__result" aria-live="polite">
+          <p class="calc__label">{p.best}</p>
+          <p class="calc__best" id="calc-best"></p>
+          <p class="calc__total" id="calc-total"></p>
+          <p class="calc__label">{p.others}</p>
+          <ul class="calc__others" id="calc-others"></ul>
+          <p class="calc__note">{p.estimate_note}</p>
+          <a class="btn btn--accent" id="calc-send" href="#" target="_blank" rel="noopener">{p.send}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--floor" id="licenses">
+    <div class="wrap">
+      <div class="section__head"><h2>{p.licenses_title}</h2><p>{p.licenses_intro}</p></div>
+      <div class="table-scroll">
+        <table class="price-table">
+          <tbody>{p.licenses.map(([name, what, price]) => <tr><th scope="row">{name}</th><td>{what}</td><td>{price}</td></tr>)}</tbody>
+        </table>
+      </div>
+      <p class="hero__ctas licenses-cta"><a class="btn" href={langPath(lang, 'contact/')}>{p.licenses_cta}</a><a class="link-arrow" href={langPath(lang, 'software/')}>{t.nav_software}</a></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="faq">{p.faq.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div>
+    </div>
+  </section>
+
+  <QuoteCta lang={lang} />
+
+  <script type="application/json" id="calc-data" set:html={JSON.stringify(calc)} />
+  <script type="module" is:inline>
+    import { quote } from '/assets/js/pricing-calc.mjs';
+    const D = JSON.parse(document.getElementById('calc-data').textContent);
+    const form = document.getElementById('calc-form');
+    const ils = (n) => '₪' + n.toLocaleString('en-US');
+    const name = (o) => D.names[o.id] + (o.pkg ? ` (${D.pkgNames[o.pkg]})` : '');
+    function update() {
+      const f = new FormData(form);
+      const num = (k, lo, hi) => Math.min(hi, Math.max(lo, Math.round(Number(f.get(k)) || lo)));
+      const input = {
+        days: num('days', 1, 7), long: f.get('long') === '1', entries: num('entries', 1, 5000), categories: num('categories', 1, 500),
+        screens: num('screens', 0, 2), video: f.get('video') === '1', zone: num('zone', 0, 2),
+      };
+      const [best, ...rest] = quote(D.P, input);
+      document.getElementById('calc-best').textContent = name(best);
+      document.getElementById('calc-total').textContent = ils(best.total);
+      document.getElementById('calc-others').replaceChildren(...rest.map((o) => {
+        const li = document.createElement('li');
+        const diff = o.total - best.total;
+        li.textContent = `${name(o)}: ${ils(o.total)} (${diff ? `${ils(diff)} ${D.t.more_by}` : D.t.same})`;
+        return li;
+      }));
+      const opt = (k) => form.elements[k].selectedOptions?.[0]?.text ?? f.get(k);
+      const lines = [D.t.wa_intro, ...['type', 'days', 'hours', 'entries', 'categories', 'screens', 'video', 'distance'].map((k) => {
+        const field = { hours: 'long', distance: 'zone' }[k] || k;
+        return `${D.labels[k]}: ${opt(field)}`;
+      }), `${D.t.best}: ${name(best)} — ${ils(best.total)}`];
+      document.getElementById('calc-send').href = `https://wa.me/${D.phone}?text=${encodeURIComponent(lines.join('\n'))}`;
+    }
+    form.addEventListener('input', update);
+    update();
+  </script>
+</Base>

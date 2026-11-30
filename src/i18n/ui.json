@@ -121,7 +121,7 @@
     "faq_5_q": "Where do you work?",
     "faq_5_a": "All over Israel. We speak Hebrew, Russian and English.",
     "faq_6_q": "How much does it cost?",
-    "faq_6_a": "It depends on the number of entries, days and screens. Send us the date, city, type of competition and approximate number of entries, and we'll reply with a quote.",
+    "faq_6_a": "From ₪2,300 a day including VAT. You can also pay per entry (₪12) or per category (₪75), whichever is cheaper for your competition. The calculator on the prices page compares all options for your numbers.",
     "faq_7_q": "Can we run the software ourselves?",
     "faq_7_a": "Yes. Rising Star Manager is sold as software for organizers with their own team. There's a free demo for Mac and Windows.",
     "cta_title": "Tell us about your competition",
@@ -133,7 +133,9 @@
     "footer_tagline": "Competition computerization in Israel",
     "footer_eula": "Software License (EULA)",
     "sw_eula_pre": "Downloading and using the apps means you accept the",
-    "sw_eula_link": "License Agreement"
+    "sw_eula_link": "License Agreement",
+    "nav_pricing": "Prices",
+    "sw_prices": "License prices"
   },
   "he": {
     "nav_home": "בית",
@@ -257,7 +259,7 @@
     "faq_5_q": "איפה אתם עובדים?",
     "faq_5_a": "בכל הארץ. מדברים עברית, רוסית ואנגלית.",
     "faq_6_q": "כמה זה עולה?",
-    "faq_6_a": "תלוי במספר המשתתפים, בימים ובמסכים. שלחו לנו תאריך, עיר, סוג תחרות ומספר משוער של משתתפים, ונחזור עם הצעת מחיר.",
+    "faq_6_a": "החל מ-₪2,300 ליום כולל מע\"מ. אפשר גם לשלם לפי משתתף (₪12) או לפי קטגוריה (₪75), מה שמשתלם יותר לתחרות שלכם. המחשבון בעמוד המחירים משווה את כל האפשרויות לפי הנתונים שלכם.",
     "faq_7_q": "אפשר להפעיל את התוכנה בעצמנו?",
     "faq_7_a": "כן. Rising Star Manager נמכרת כתוכנה למארגנים עם צוות משלהם. יש דמו חינמי ל-Mac ול-Windows.",
     "cta_title": "ספרו לנו על התחרות שלכם",
@@ -269,7 +271,9 @@
     "footer_tagline": "מחשוב תחרויות בישראל",
     "footer_eula": "רישיון תוכנה (EULA)",
     "sw_eula_pre": "בהורדת היישומים ובשימוש בהם את/ה מקבל/ת את",
-    "sw_eula_link": "הסכם הרישיון"
+    "sw_eula_link": "הסכם הרישיון",
+    "nav_pricing": "מחירים",
+    "sw_prices": "מחירי רישיונות"
   },
   "ru": {
     "nav_home": "Главная",
@@ -393,7 +397,7 @@
     "faq_5_q": "Где вы работаете?",
     "faq_5_a": "По всему Израилю. Говорим на иврите, русском и английском.",
     "faq_6_q": "Сколько это стоит?",
-    "faq_6_a": "Зависит от количества участников, дней и экранов. Пришлите дату, город, вид конкурса и примерное число участников, и мы ответим с расчётом стоимости.",
+    "faq_6_a": "От ₪2,300 в день с НДС. Можно также платить за участника (₪12) или за категорию (₪75), смотря что выгоднее для вашего конкурса. Калькулятор на странице цен сравнит все варианты по вашим цифрам.",
     "faq_7_q": "Можно ли работать с программой самим?",
     "faq_7_a": "Да. Rising Star Manager продаётся как программа для организаторов со своей командой. Есть бесплатное демо для Mac и Windows.",
     "cta_title": "Расскажите о вашем конкурсе",
@@ -405,6 +409,8 @@
     "footer_tagline": "Компьютеризация конкурсов в Израиле",
     "footer_eula": "Лицензия на программу",
     "sw_eula_pre": "Скачивая и используя программы, вы принимаете",
-    "sw_eula_link": "лицензионное соглашение"
+    "sw_eula_link": "лицензионное соглашение",
+    "nav_pricing": "Цены",
+    "sw_prices": "Цены лицензий"
   }
 }
