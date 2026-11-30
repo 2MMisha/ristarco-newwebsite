@@ -22,7 +22,7 @@ export const ORG = {
 };
 
 export interface EventT { name: string; location: string; description?: string; sponsors?: string[]; regulations?: string; schedule?: string }
-export interface Event { id: string; date: string; date_end?: string; google_form_url?: string; registration_deadline?: string; categories?: string[]; translations: Partial<Record<Lang, EventT>> }
+export interface Event { id: string; organizer?: string; date: string; date_end?: string; google_form_url?: string; registration_deadline?: string; categories?: string[]; translations: Partial<Record<Lang, EventT>> }
 export interface Placing { rank: number | null; place: string; no: number | string; name: string; club: string; recalled?: boolean; note?: string }
 export interface ResultCategory { slug: string; name: string; rounds: { name: string; placings: Placing[]; detail: string }[] }
 export interface Results { competition: string; updated: string; categories: ResultCategory[] }
@@ -43,6 +43,12 @@ export const resultCategories = (id: string) => (RESULTS[id] ? RESULTS[id].categ
 
 export const TABS = ['overview', 'registration', 'schedule', 'results'] as const;
 export type Tab = (typeof TABS)[number];
+// Only tabs with real content get a page: no "registration closed" or "schedule soon" pages after the event.
+export const isPast = (e: Event) => (e.date_end || e.date) < new Date().toISOString().slice(0, 10);
+export const tabsFor = (e: Event): Tab[] => TABS.filter((tab) =>
+  tab === 'overview' || tab === 'results' ||
+  (tab === 'registration' && !isPast(e)) ||
+  (tab === 'schedule' && (!isPast(e) || Object.values(e.translations).some((x) => x?.schedule))));
 
 export const url = (path: string) => new URL(path, SITE).href;
 export const langPath = (lang: Lang, rest = '') => `/${lang}/${rest}`;
@@ -55,7 +61,7 @@ export function pagesFor(lang: Lang) {
   for (const e of EVENTS.filter((x) => x.translations[lang])) {
     const has = LANGS.filter((l) => e.translations[l]);
     const add = (rest: string) => pages.push({ path: `/${lang}/${rest}`, alternates: Object.fromEntries(has.map((l) => [l, `/${l}/${rest}`])), xDefault: `/${has.includes(DEFAULT_LANG) ? DEFAULT_LANG : has[0]}/${rest}` });
-    TABS.forEach((tab) => add(`events/${e.id}/${tab === 'overview' ? '' : `${tab}/`}`));
+    tabsFor(e).forEach((tab) => add(`events/${e.id}/${tab === 'overview' ? '' : `${tab}/`}`));
     resultCategories(e.id).forEach((c) => add(`events/${e.id}/results/${c.slug}/`));
   }
   return pages;

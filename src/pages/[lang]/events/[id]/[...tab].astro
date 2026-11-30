@@ -3,9 +3,9 @@ import fs from 'node:fs';
 import Base from '../../../../layouts/Base.astro';
 import EventHeader from '../../../../components/EventHeader.astro';
 import Place from '../../../../components/Place.astro';
-import { LANGS, EVENTS, TABS, ORG, RESULTS, resultCategories, ui, url, langPath, type Lang, type Tab } from '../../../../site';
+import { LANGS, EVENTS, tabsFor, isPast, ORG, RESULTS, resultCategories, ui, url, langPath, type Lang, type Tab } from '../../../../site';
 export const getStaticPaths = () => EVENTS.flatMap((event) => LANGS.filter((lang) => event.translations[lang]).flatMap((lang) =>
-  TABS.map((tab) => ({ params: { lang, id: event.id, tab: tab === 'overview' ? undefined : tab }, props: { event, tab } }))));
+  tabsFor(event).map((tab) => ({ params: { lang, id: event.id, tab: tab === 'overview' ? undefined : tab }, props: { event, tab } }))));
 const lang = Astro.params.lang as Lang;
 const { event, tab } = Astro.props as { event: (typeof EVENTS)[number]; tab: Tab };
 const t = ui[lang];
@@ -23,8 +23,11 @@ if (tab === 'overview') jsonLd.push({
   '@context': 'https://schema.org', '@type': 'Event', name: e.name, description: e.description, url: url(base), inLanguage: lang,
   startDate: event.date, endDate: event.date_end || event.date,
   eventStatus: 'https://schema.org/EventScheduled', eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
-  location: { '@type': 'Place', name: e.location, address: e.location },
-  organizer: { '@type': 'Organization', name: ORG.name, url: url('/') },
+  location: { '@type': 'Place', name: e.location, address: { '@type': 'PostalAddress', addressLocality: e.location.split(',')[0].trim(), addressCountry: 'IL' } },
+  image: url(ORG.logo),
+  // RSM runs the scoring; the organizer is whoever the event data names (RSM if nobody).
+  organizer: event.organizer ? { '@type': 'Organization', name: event.organizer } : { '@id': url('/#org'), '@type': 'Organization', name: ORG.name, url: url('/') },
+  contributor: { '@id': url('/#org'), '@type': 'Organization', name: ORG.name, url: url('/') },
   ...(e.sponsors && e.sponsors.length ? { sponsor: e.sponsors.map((name) => ({ '@type': 'Organization', name })) } : {}),
 });
 const form = event.google_form_url;
@@ -41,7 +44,7 @@ const legacy = fs.existsSync(`public/results/${event.id}/index.html`);
         <p class="event-page__description">{e.description}</p>
         {e.sponsors && e.sponsors.length > 0 && (<><h2>{t.sponsors}</h2><ul class="event-page__sponsors">{e.sponsors.map((s) => <li>{s}</li>)}</ul></>)}
         {e.regulations && (<><h2>{t.regulations}</h2><p>{e.regulations}</p></>)}
-        <a class="btn btn--accent" href={`${base}registration/`}>{t.register_cta}</a>
+        {!isPast(event) && <a class="btn btn--accent" href={`${base}registration/`}>{t.register_cta}</a>}
       </>
     )}
     {tab === 'registration' && (

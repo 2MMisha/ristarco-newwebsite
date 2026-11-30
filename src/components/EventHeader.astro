@@ -1,5 +1,5 @@
 ---
-import { TABS, ui, langPath, type Lang, type Tab, type Event } from '../site';
+import { tabsFor, ui, langPath, type Lang, type Tab, type Event } from '../site';
 interface Props { lang: Lang; event: Event; tab: Tab }
 const { lang, event, tab } = Astro.props;
 const t = ui[lang];
@@ -15,5 +15,5 @@ const dates = `${event.date}${event.date_end && event.date_end !== event.date ? 
   <span><strong>{t.location}:</strong> {e.location}</span>
 </div>
 <nav class="event-page__tabs">
-  {TABS.map((x) => <a href={x === 'overview' ? base : `${base}${x}/`} class={x === tab ? 'is-active' : undefined} aria-current={x === tab ? 'page' : undefined}>{label[x]}</a>)}
+  {tabsFor(event).map((x) => <a href={x === 'overview' ? base : `${base}${x}/`} class={x === tab ? 'is-active' : undefined} aria-current={x === tab ? 'page' : undefined}>{label[x]}</a>)}
 </nav>
