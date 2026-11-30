@@ -59,6 +59,7 @@
     <label style="margin-top:10px">Пароль</label><input id="password" type="password" autocomplete="current-password">
     <p id="loginError" style="color:var(--bad);min-height:1.2em"></p>
     <button class="primary" id="signIn" style="width:100%">Войти</button>
+    <button id="forgot" style="width:100%;margin-top:8px">Забыли пароль?</button>
   </div>
 
   <div id="app" hidden>
@@ -302,6 +303,21 @@
     const { data, error } = await sb.auth.signInWithPassword({ email: $('email').value.trim(), password: $('password').value });
     if (error) { $('loginError').textContent = 'Неверный email или пароль'; return; }
     enter(data.session);
+  });
+  $('forgot').addEventListener('click', async () => {
+    const email = $('email').value.trim();
+    if (!email) { $('loginError').textContent = 'Введите email'; return; }
+    const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname });
+    $('loginError').textContent = error ? error.message : 'Письмо со ссылкой отправлено на ' + email;
+  });
+  sb.auth.onAuthStateChange(async (event, session) => {
+    if (event !== 'PASSWORD_RECOVERY') return;
+    const password = prompt('Новый пароль (не меньше 8 символов)');
+    if (!password) return;
+    const { error } = await sb.auth.updateUser({ password });
+    if (error) { alert(error.message); return; }
+    history.replaceState(null, '', location.pathname);
+    enter(session);
   });
   $('password').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('signIn').click(); });
   $('signOut').addEventListener('click', async () => { await sb.auth.signOut(); location.reload(); });
