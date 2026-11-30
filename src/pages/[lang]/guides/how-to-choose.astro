@@ -1,0 +1,68 @@
+---
+import Base from '../../../layouts/Base.astro';
+import QuoteCta from '../../../components/QuoteCta.astro';
+import guide from '../../../data/guide.json';
+import { LANGS, ORG, ui, url, langPath, type Lang } from '../../../site';
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
+const lang = Astro.params.lang as Lang;
+const t = ui[lang];
+const g = guide[lang];
+const path = langPath(lang, 'guides/how-to-choose/');
+const [qo, qc] = lang === 'ru' ? ['«', '»'] : lang === 'he' ? ['"', '"'] : ['“', '”'];
+const jsonLd = [
+  {
+    '@context': 'https://schema.org', '@type': 'Article', headline: g.title, description: g.description, inLanguage: lang, url: url(path),
+    datePublished: guide.updated, dateModified: guide.updated, author: { '@id': url('/#org'), '@type': 'Organization', name: ORG.name }, publisher: { '@id': url('/#org'), '@type': 'Organization', name: ORG.name, logo: url(ORG.logo) },
+  },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: lang, mainEntity: g.items.map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: `${x.why} ${x.ours}` } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [[t.nav_home, langPath(lang)], [g.title, path]].map(([name, p], i) => ({ '@type': 'ListItem', position: i + 1, name, item: url(p) })) },
+];
+---
+<Base lang={lang} title={`${g.title} | ${ORG.name}`} description={g.description} path={path} jsonLd={jsonLd}>
+  <article>
+    <section class="service-hero">
+      <div class="wrap">
+        <h1>{g.title}</h1>
+        <p class="lead">{g.lead}</p>
+        <p class="callout">{g.stakes}</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <ol class="criteria">
+          {g.items.map((x) => (
+            <li>
+              <div>
+                <h2>{x.q}</h2>
+                <p><strong>{g.why}:</strong> {x.why}</p>
+                <p class="criteria__ask"><strong>{g.ask}:</strong> {qo}{x.ask}{qc}</p>
+              </div>
+              <div class="criteria__ours"><p class="criteria__label">{g.ours}</p><p>{x.ours}</p></div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <section class="section section--floor">
+      <div class="wrap">
+        <div class="section__head"><h2>{g.checklist_title}</h2><p>{g.checklist_intro}</p></div>
+        <ol class="checklist" id="checklist">{g.items.map((x) => <li>{x.ask}</li>)}</ol>
+        <p class="hero__ctas">
+          <button class="btn" type="button" id="copy-questions" data-done={t.copied}>{t.copy_questions}</button>
+          <a class="btn btn--accent" href={langPath(lang, 'pricing/#calculator')}>{g.cta_prices}</a>
+        </p>
+      </div>
+    </section>
+  </article>
+
+  <QuoteCta lang={lang} />
+
+  <script is:inline>
+    document.getElementById('copy-questions').addEventListener('click', function () {
+      var btn = this, text = [].map.call(document.querySelectorAll('#checklist li'), function (li, i) { return (i + 1) + '. ' + li.textContent; }).join('\n');
+      navigator.clipboard.writeText(text).then(function () { btn.textContent = btn.dataset.done; });
+    });
+  </script>
+</Base>

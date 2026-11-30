@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 import { ORG, SERVICES, url } from '../site';
 import pricing from '../data/pricing.json';
+import guides from '../data/guides.json';
 
 const P = pricing.prices;
 
@@ -19,6 +20,11 @@ Key facts:
 ## Services
 
 ${SERVICES.map((s) => `- [${s.en.title}](${url(`/en/services/${s.slug}/`)}): ${s.en.short}`).join('\n')}
+
+## Guides
+
+- [How to choose scrutineering for a dance competition or talent show](${url('/en/guides/how-to-choose/')}): eight things to check, questions to ask providers, and RSM's answers
+${guides.map((g) => `- [${g.en.title}](${url(`/en/guides/${g.slug}/`)}): ${g.en.description}`).join('\n')}
 
 ## Software
 

@@ -1,0 +1,226 @@
+[
+  {
+    "slug": "skating-system",
+    "updated": "2026-11-30",
+    "widget": "skating",
+    "en": {
+      "title": "Skating System in dancesport: how places are calculated",
+      "nav": "Skating System explained, with a calculator",
+      "description": "How the Skating System turns judges' marks into places in a ballroom final: majority, rules 5–8 for one dance, rules 9–11 for several dances. With a free online calculator.",
+      "lead": "The Skating System places couples by the majority of judges, not by the average. Each judge ranks every couple in the final; a couple takes 1st place if more than half of the judges put it 1st. If nobody has that majority, the system looks at \"2nd and higher\", then \"3rd and higher\", and so on.",
+      "sections": [
+        { "h": "What a majority is", "p": ["A majority is more than half of the judges: 3 of 5, 4 of 7, 5 of 9. That's why panels have an odd number of judges."], "table": { "head": ["Judges", "Majority"], "rows": [["3", "2"], ["5", "3"], ["7", "4"], ["9", "5"], ["11", "6"]] } },
+        { "h": "Rules 5 to 8: one dance", "list": [
+          "Rule 5. A couple with a majority of 1st places is 1st. Then the same test for 2nd place with \"2nd and higher\", and so on.",
+          "Rule 6. If several couples have a majority in the same column, the bigger majority takes the higher place.",
+          "Rule 7. If the majorities are equal, the lower sum of those marks wins. If the sums are equal too, look at the next column.",
+          "Rule 8. If nobody has a majority for a place, include the next lower places until someone does."
+        ] },
+        { "h": "An example", "p": ["Five judges, six couples. Couple 23 got four 1st places out of five: that's a majority, so it is 1st (rule 5). Couple 41 has four marks of \"2nd and higher\" and takes 2nd. The calculator below starts with exactly this final; change the marks to see how the places move."] },
+        { "h": "Try it: Skating System calculator", "widget": true },
+        { "h": "Rules 9 to 11: several dances", "p": ["In a final with several dances (for example Standard: waltz, tango, Viennese waltz, slow foxtrot, quickstep), each dance is placed by rules 5–8 first. Then the places are added up: the lowest total wins (rule 9). Ties are broken by who has more places of that rank or better (rule 10), and if that's still equal, all the judges' marks from all dances are counted together as if it were one dance (rule 11)."] }
+      ],
+      "faq": [
+        ["Why not just take the average of the marks?", "One judge with an unusual opinion can move an average a lot. A majority can't be pulled by a single judge, which keeps the result fair."],
+        ["Who uses the Skating System?", "WDSF and most national dancesport federations use it for finals. Earlier rounds use crosses (recalls): each judge marks the couples they want in the next round."],
+        ["What about AJS 3.0?", "AJS 3.0 is a different WDSF system where judges give scores for technical and artistic components. Rising Star Manager supports both the Skating System and AJS 3.0."]
+      ],
+      "cta_title": "Need the Skating System at your competition?",
+      "cta_body": "Our team runs scrutineering at dancesport competitions in Israel: judges mark on tablets, rules 5–11 are applied automatically, results go on the screen in seconds."
+    },
+    "he": {
+      "title": "סקייטינג סיסטם (Skating System) בריקודים סלוניים: איך מחושבים המקומות",
+      "nav": "איך עובד Skating System, עם מחשבון",
+      "description": "איך Skating System הופך את סימוני השופטים למקומות בגמר ריקודים סלוניים: רוב, חוקים 5–8 לריקוד אחד, חוקים 9–11 לכמה ריקודים. עם מחשבון אונליין חינמי.",
+      "lead": "Skating System מדרג זוגות לפי רוב השופטים, לא לפי ממוצע. כל שופט מדרג את כל הזוגות בגמר; זוג מקבל מקום ראשון אם יותר ממחצית השופטים שמו אותו ראשון. אם לאף זוג אין רוב כזה, המערכת בודקת \"מקום 2 ומעלה\", אחר כך \"מקום 3 ומעלה\", וכן הלאה.",
+      "sections": [
+        { "h": "מה זה רוב", "p": ["רוב הוא יותר ממחצית השופטים: 3 מתוך 5, 4 מתוך 7, 5 מתוך 9. לכן בפאנל יש מספר אי-זוגי של שופטים."], "table": { "head": ["שופטים", "רוב"], "rows": [["3", "2"], ["5", "3"], ["7", "4"], ["9", "5"], ["11", "6"]] } },
+        { "h": "חוקים 5 עד 8: ריקוד אחד", "list": [
+          "חוק 5. זוג עם רוב של מקומות ראשונים הוא ראשון. אחר כך אותה בדיקה למקום השני עם \"מקום 2 ומעלה\", וכן הלאה.",
+          "חוק 6. אם לכמה זוגות יש רוב באותה עמודה, הרוב הגדול יותר מקבל את המקום הגבוה יותר.",
+          "חוק 7. אם הרוב שווה, מנצח הזוג עם סכום נמוך יותר של הסימונים האלה. אם גם הסכום שווה, בודקים את העמודה הבאה.",
+          "חוק 8. אם לאף זוג אין רוב למקום מסוים, מצרפים את המקומות הנמוכים הבאים עד שלמישהו יש רוב."
+        ] },
+        { "h": "דוגמה", "p": ["חמישה שופטים, שישה זוגות. זוג 23 קיבל ארבעה מקומות ראשונים מתוך חמישה: זה רוב, ולכן הוא ראשון (חוק 5). לזוג 41 יש ארבעה סימונים של \"מקום 2 ומעלה\", והוא שני. המחשבון למטה מתחיל בדיוק עם הגמר הזה; שנו את הסימונים ותראו איך המקומות זזים."] },
+        { "h": "נסו בעצמכם: מחשבון Skating System", "widget": true },
+        { "h": "חוקים 9 עד 11: כמה ריקודים", "p": ["בגמר עם כמה ריקודים (למשל סטנדרט: ואלס, טנגו, ואלס וינאי, סלואו פוקסטרוט, קוויקסטפ), כל ריקוד מדורג קודם לפי חוקים 5–8. אחר כך מחברים את המקומות: הסכום הנמוך ביותר מנצח (חוק 9). שוויון נשבר לפי מי שיש לו יותר מקומות בדרגה הזו או גבוהה ממנה (חוק 10), ואם עדיין יש שוויון, סופרים את כל סימוני השופטים מכל הריקודים יחד כאילו היו ריקוד אחד (חוק 11)."] }
+      ],
+      "faq": [
+        ["למה לא פשוט לחשב ממוצע?", "שופט אחד עם דעה חריגה יכול להזיז ממוצע הרבה. רוב לא זז בגלל שופט אחד, וזה שומר על תוצאה הוגנת."],
+        ["מי משתמש ב-Skating System?", "WDSF ורוב איגודי הריקוד הלאומיים משתמשים בו בגמרים. בסבבים המוקדמים משתמשים בסימוני העפלה (קרוסים): כל שופט מסמן את הזוגות שהוא רוצה בסבב הבא."],
+        ["ומה עם AJS 3.0?", "AJS 3.0 היא שיטה אחרת של WDSF, שבה השופטים נותנים ציונים לרכיבים טכניים ואומנותיים. Rising Star Manager תומכת גם ב-Skating System וגם ב-AJS 3.0."]
+      ],
+      "cta_title": "צריכים Skating System בתחרות שלכם?",
+      "cta_body": "הצוות שלנו מנהל שיפוט ממוחשב בתחרויות ריקוד בישראל: השופטים מסמנים בטאבלטים, חוקים 5–11 מחושבים אוטומטית, והתוצאות על המסך תוך שניות."
+    },
+    "ru": {
+      "title": "Скейтинг-система в бальных танцах: как считаются места",
+      "nav": "Скейтинг-система простыми словами, с калькулятором",
+      "description": "Как скейтинг-система (Skating System) превращает оценки судей в места в финале по бальным танцам: большинство, правила 5–8 для одного танца, правила 9–11 для нескольких. С бесплатным онлайн-калькулятором.",
+      "lead": "Скейтинг-система расставляет пары по большинству судей, а не по среднему баллу. Каждый судья ставит всем парам финала места; пара получает 1-е место, если её поставили первой больше половины судей. Если такого большинства нет ни у кого, система смотрит «2-е и выше», потом «3-е и выше» и так далее.",
+      "sections": [
+        { "h": "Что такое большинство", "p": ["Большинство — это больше половины судей: 3 из 5, 4 из 7, 5 из 9. Поэтому в бригаде нечётное число судей."], "table": { "head": ["Судей", "Большинство"], "rows": [["3", "2"], ["5", "3"], ["7", "4"], ["9", "5"], ["11", "6"]] } },
+        { "h": "Правила 5–8: один танец", "list": [
+          "Правило 5. Пара с большинством первых мест — первая. Затем та же проверка для 2-го места по «2-е и выше», и так далее.",
+          "Правило 6. Если большинство в одной колонке у нескольких пар, выше та, у которой большинство больше.",
+          "Правило 7. Если большинство равное, выигрывает меньшая сумма этих мест. Если и суммы равны, смотрят следующую колонку.",
+          "Правило 8. Если ни у кого нет большинства на место, добавляют следующие места, пока большинство не появится."
+        ] },
+        { "h": "Пример", "p": ["Пять судей, шесть пар. Пара 23 получила четыре первых места из пяти: это большинство, значит она первая (правило 5). У пары 41 четыре оценки «2-е и выше», она вторая. Калькулятор ниже открывается именно с этим финалом; меняйте места и смотрите, как меняется результат."] },
+        { "h": "Попробуйте: калькулятор скейтинг-системы", "widget": true },
+        { "h": "Правила 9–11: несколько танцев", "p": ["В финале из нескольких танцев (например, стандарт: медленный вальс, танго, венский вальс, медленный фокстрот, квикстеп) каждый танец сначала считается по правилам 5–8. Затем места складываются: выигрывает меньшая сумма (правило 9). При равенстве выше пара, у которой больше мест этого уровня и выше (правило 10), а если и это равно, все оценки судей по всем танцам считают вместе, как один танец (правило 11)."] }
+      ],
+      "faq": [
+        ["Почему не считать просто средний балл?", "Один судья с необычным мнением может сильно сдвинуть средний балл. Большинство одним судьёй не сдвинешь, и результат остаётся честным."],
+        ["Кто использует скейтинг-систему?", "WDSF и большинство национальных федераций спортивного танца используют её в финалах. В отборочных турах судьи ставят кресты: отмечают пары, которых хотят видеть в следующем туре."],
+        ["А что такое AJS 3.0?", "AJS 3.0 — другая система WDSF, где судьи ставят баллы за технические и артистические компоненты. Rising Star Manager поддерживает и скейтинг-систему, и AJS 3.0."]
+      ],
+      "cta_title": "Нужна счётная комиссия со скейтинг-системой на вашем турнире?",
+      "cta_body": "Наша команда работает счётной комиссией на турнирах по бальным танцам в Израиле: судьи ставят оценки на планшетах, правила 5–11 считаются автоматически, результаты на экране через секунды."
+    }
+  },
+  {
+    "slug": "judging-criteria",
+    "updated": "2026-11-30",
+    "widget": "sheet",
+    "en": {
+      "title": "Judging criteria for singing and talent contests, with a judging sheet",
+      "nav": "Judging criteria and a sheet for the jury",
+      "description": "Which criteria judges use for singing, dance and talent contests, which scale to choose, how to add up the scores and break ties. With a free printable judging sheet.",
+      "lead": "Use three to five criteria, one scale for all of them, and an odd number of judges. For singing, the usual criteria are pitch, vocal technique, stage presence, song choice and overall impression. For dance and other acts: technique, choreography, artistry, image and overall impression.",
+      "sections": [
+        { "h": "Criteria for singing contests", "list": ["Pitch and intonation", "Vocal technique: breathing, range, control", "Stage presence and connection with the audience", "Song choice for the singer's age and voice", "Overall impression"] },
+        { "h": "Criteria for dance and talent acts", "list": ["Technique", "Choreography or idea of the act", "Artistry and emotion", "Image: costume, music, props", "Overall impression"] },
+        { "h": "Which scale to use", "p": ["Use the same scale for every criterion. 1–10 is the most common: easy for judges and gives enough spread. For young children, 1–5 is simpler. Write down what each score means (for example, 9–10: ready for a professional stage) so all judges read the scale the same way."] },
+        { "h": "How to add up the scores", "list": ["Sum or average of all criteria per judge, then the sum or average of all judges. With the same number of judges for everyone, both give the same order.", "If one criterion matters more, give it a weight, for example ×2 for pitch in a singing contest. Announce the weights before the contest.", "Decide the tie-break in advance: for example, the higher score in the main criterion wins.", "With five or more judges, you can drop the highest and lowest score of each act to soften a single unusual opinion."] },
+        { "h": "Judging sheet to print", "p": ["Edit the criteria in the table header, then print a copy for each judge."], "widget": true }
+      ],
+      "faq": [
+        ["How many judges do we need?", "Three is the minimum, five is better. An odd number avoids even splits."],
+        ["Should judges see each other's scores?", "No. Each judge scores alone, and the totals are shown only after all scores are in."],
+        ["Can the scores be counted automatically?", "Yes. In our system judges score each act on a tablet or phone, the totals and rankings are counted at once and can go on the screen right away."]
+      ],
+      "cta_title": "Want the scoring done for you?",
+      "cta_body": "We set up your criteria, the judges score on tablets, and rankings per category are ready the moment the last score is in."
+    },
+    "he": {
+      "title": "קריטריונים לשיפוט בתחרויות שירה וכישרונות, עם טופס לשופטים",
+      "nav": "קריטריונים לשיפוט וטופס לשופטים",
+      "description": "באילו קריטריונים שופטים משתמשים בתחרויות שירה, ריקוד וכישרונות, איזה סולם לבחור, איך מחברים ציונים ושוברים שוויון. עם טופס שיפוט חינמי להדפסה.",
+      "lead": "השתמשו בשלושה עד חמישה קריטריונים, סולם אחד לכולם ומספר אי-זוגי של שופטים. בשירה הקריטריונים המקובלים הם דיוק בצליל, טכניקה קולית, נוכחות בימתית, בחירת שיר ורושם כללי. בריקוד ובהופעות אחרות: טכניקה, כוריאוגרפיה, אומנותיות, תדמית ורושם כללי.",
+      "sections": [
+        { "h": "קריטריונים לתחרויות שירה", "list": ["דיוק בצליל ואינטונציה", "טכניקה קולית: נשימה, מנעד, שליטה", "נוכחות בימתית וקשר עם הקהל", "בחירת שיר שמתאים לגיל ולקול", "רושם כללי"] },
+        { "h": "קריטריונים לריקוד ולהופעות כישרונות", "list": ["טכניקה", "כוריאוגרפיה או הרעיון של ההופעה", "אומנותיות ורגש", "תדמית: תלבושת, מוזיקה, אביזרים", "רושם כללי"] },
+        { "h": "איזה סולם לבחור", "p": ["השתמשו באותו סולם לכל הקריטריונים. 1–10 הוא הנפוץ ביותר: נוח לשופטים ונותן מספיק פיזור. לילדים קטנים 1–5 פשוט יותר. כתבו מה כל ציון אומר (למשל 9–10: מוכן לבמה מקצועית), כדי שכל השופטים יקראו את הסולם אותו דבר."] },
+        { "h": "איך מחברים את הציונים", "list": ["סכום או ממוצע של כל הקריטריונים לכל שופט, ואחר כך סכום או ממוצע של כל השופטים. כשמספר השופטים זהה לכולם, שתי הדרכים נותנות אותו דירוג.", "אם קריטריון אחד חשוב יותר, תנו לו משקל, למשל ×2 לדיוק בצליל בתחרות שירה. פרסמו את המשקלים לפני התחרות.", "קבעו מראש איך שוברים שוויון: למשל, מנצח מי שקיבל ציון גבוה יותר בקריטריון המרכזי.", "עם חמישה שופטים או יותר אפשר להוריד את הציון הגבוה והנמוך של כל הופעה, כדי לרכך דעה חריגה אחת."] },
+        { "h": "טופס שיפוט להדפסה", "p": ["ערכו את הקריטריונים בכותרת הטבלה, והדפיסו עותק לכל שופט."], "widget": true }
+      ],
+      "faq": [
+        ["כמה שופטים צריך?", "שלושה זה המינימום, חמישה עדיף. מספר אי-זוגי מונע תיקו בין השופטים."],
+        ["השופטים צריכים לראות את הציונים של האחרים?", "לא. כל שופט מנקד לבד, והסיכומים מוצגים רק אחרי שכל הציונים נכנסו."],
+        ["אפשר לחשב את הציונים אוטומטית?", "כן. במערכת שלנו השופטים מנקדים כל הופעה בטאבלט או בטלפון, הסיכומים והדירוג מחושבים מיד ואפשר להציג אותם על המסך."]
+      ],
+      "cta_title": "רוצים שנחשב בשבילכם?",
+      "cta_body": "אנחנו מגדירים את הקריטריונים שלכם, השופטים מנקדים בטאבלטים, והדירוג לכל קטגוריה מוכן ברגע שהציון האחרון נכנס."
+    },
+    "ru": {
+      "title": "Критерии оценивания вокального конкурса и конкурса талантов: бланк для жюри",
+      "nav": "Критерии оценивания и бланк для жюри",
+      "description": "Какие критерии оценки использует жюри на вокальных, танцевальных конкурсах и конкурсах талантов, какую шкалу выбрать, как сложить баллы и разрешить равенство. С бесплатным бланком для печати.",
+      "lead": "Возьмите от трёх до пяти критериев, одну шкалу для всех и нечётное число судей. Для вокала обычно оценивают чистоту интонации, вокальную технику, сценическое поведение, подбор репертуара и общее впечатление. Для танца и других номеров — технику, хореографию, артистизм, образ и общее впечатление.",
+      "sections": [
+        { "h": "Критерии для вокального конкурса", "list": ["Чистота интонации", "Вокальная техника: дыхание, диапазон, контроль", "Сценическое поведение и контакт с залом", "Подбор репертуара по возрасту и голосу", "Общее впечатление"] },
+        { "h": "Критерии для танцевальных номеров и конкурса талантов", "list": ["Техника исполнения", "Хореография или идея номера", "Артистизм и эмоциональность", "Образ: костюм, музыка, реквизит", "Общее впечатление"] },
+        { "h": "Какую шкалу выбрать", "p": ["Используйте одну шкалу для всех критериев. Чаще всего берут 1–10: судьям удобно, и разброс достаточный. Для маленьких детей проще 1–5. Пропишите, что значит каждый балл (например, 9–10: готов к профессиональной сцене), чтобы все судьи понимали шкалу одинаково."] },
+        { "h": "Как сложить баллы", "list": ["Сумма или среднее по всем критериям у каждого судьи, затем сумма или среднее по всем судьям. Если судей у всех одинаково, оба способа дают одинаковый порядок.", "Если один критерий важнее, дайте ему вес, например ×2 за интонацию на вокальном конкурсе. Объявите веса до конкурса.", "Заранее решите, как разрешать равенство: например, выше тот, у кого больше балл по главному критерию.", "При пяти и более судьях можно отбрасывать самую высокую и самую низкую оценку номера, чтобы смягчить одно необычное мнение."] },
+        { "h": "Бланк для жюри для печати", "p": ["Впишите свои критерии в шапку таблицы и распечатайте экземпляр для каждого судьи."], "widget": true }
+      ],
+      "faq": [
+        ["Сколько нужно судей?", "Минимум три, лучше пять. Нечётное число не даёт судьям разделиться поровну."],
+        ["Должны ли судьи видеть оценки друг друга?", "Нет. Каждый судья оценивает сам, а итоги показывают, только когда пришли все оценки."],
+        ["Можно ли считать баллы автоматически?", "Да. В нашей системе судьи оценивают номер на планшете или телефоне, суммы и рейтинг считаются сразу, и их можно сразу вывести на экран."]
+      ],
+      "cta_title": "Хотите, чтобы подсчёт сделали за вас?",
+      "cta_body": "Мы настроим ваши критерии, судьи будут оценивать на планшетах, а рейтинг по каждой категории будет готов, как только придёт последняя оценка."
+    }
+  },
+  {
+    "slug": "organize-dance-competition",
+    "updated": "2026-11-30",
+    "en": {
+      "title": "How to organize a dance competition: checklist and timeline",
+      "nav": "How to organize a dance competition",
+      "description": "A step-by-step checklist for organizing a dance competition: what to do 3–6 months before, a month before, on the day and after. Plus the main budget items.",
+      "lead": "Start 3–6 months ahead: book the venue, write the rules and categories, invite judges and arrange the scoring. Open registration about two months before, close it 1–2 weeks before, then publish the schedule and start lists. On the day you need check-in, a judging panel, scoring, sound and awards; after it, publish the results.",
+      "sections": [
+        { "h": "The timeline", "steps": [
+          ["3–6 months before", "Date and venue (floor size, seats, changing rooms, parking). Rules and categories: styles, age groups, classes. Judges and a chairman. Who does the scoring. A budget."],
+          ["2 months before", "Open registration with fees and a deadline. Sponsors and prizes. Promote the event to clubs and studios."],
+          ["2–4 weeks before", "Close registration. Build the schedule and start lists. Order medals and trophies. Confirm sound, light and the presenter."],
+          ["The week before", "Publish the final schedule. Brief the staff and judges. Prepare number cards and the check-in desk."],
+          ["On the day", "Check-in, judges' briefing, rounds and finals, results on the screen, awards."],
+          ["After", "Publish results and protocols, thank the participants and sponsors, collect feedback."]
+        ] },
+        { "h": "Main budget items", "table": { "head": ["Item", "Notes"], "rows": [["Venue", "Usually the biggest cost; check the floor and the time you get for setup"], ["Judges", "Fees, travel and meals for the panel and the chairman"], ["Scoring and results", "Computerized judging, check-in, screens; our prices start at ₪2,300 a day"], ["Medals and trophies", "Per category and place"], ["Sound, light, presenter", "Often from the venue or one supplier"], ["Staff and insurance", "Volunteers, security, first aid, event insurance"]] } },
+        { "h": "What to ask yourself before you start", "list": ["How many entries do you expect, and how many categories?", "One day or two?", "Which scoring fits: Skating System for dancesport, points for mass sport, criteria for talent shows?", "Do you need registration online and results published online?"] }
+      ],
+      "faq": [
+        ["How much does it cost to run a dance competition?", "It depends on the venue, the number of entries and judges. Of the main items, computerized scoring with check-in and a screen starts at ₪2,300 a day including VAT."],
+        ["When should registration open?", "About two months before, with a deadline 1–2 weeks before the event so there's time to build the schedule."],
+        ["How many judges do we need?", "An odd number: three at the least, five or seven for larger events."]
+      ],
+      "cta_title": "Let us take the technical side",
+      "cta_body": "Registration, check-in, judging, scoring, screens and results: tell us about your competition and we'll send a plan and a price."
+    },
+    "he": {
+      "title": "איך לארגן תחרות ריקוד: צ'ק-ליסט ולוח זמנים",
+      "nav": "איך לארגן תחרות ריקוד",
+      "description": "צ'ק-ליסט שלב אחר שלב לארגון תחרות ריקוד: מה לעשות 3–6 חודשים לפני, חודש לפני, ביום התחרות ואחריה. וגם סעיפי התקציב העיקריים.",
+      "lead": "התחילו 3–6 חודשים מראש: הזמינו אולם, כתבו תקנון וקטגוריות, הזמינו שופטים וסגרו מי מחשב את התוצאות. פתחו הרשמה בערך חודשיים לפני, סגרו אותה שבוע-שבועיים לפני, ופרסמו לוח זמנים ורשימות עלייה. ביום התחרות צריך צ'ק-אין, פאנל שופטים, חישוב תוצאות, הגברה וטקס; אחריה מפרסמים את התוצאות.",
+      "sections": [
+        { "h": "לוח הזמנים", "steps": [
+          ["3–6 חודשים לפני", "תאריך ואולם (גודל רחבה, מושבים, חדרי הלבשה, חניה). תקנון וקטגוריות: סגנונות, קבוצות גיל, דרגות. שופטים ויו\"ר. מי מחשב את התוצאות. תקציב."],
+          ["חודשיים לפני", "פתיחת הרשמה עם דמי השתתפות ותאריך אחרון. נותני חסות ופרסים. פרסום התחרות למועדונים ולסטודיו."],
+          ["2–4 שבועות לפני", "סגירת ההרשמה. בניית לוח זמנים ורשימות עלייה. הזמנת מדליות וגביעים. אישור הגברה, תאורה ומנחה."],
+          ["שבוע לפני", "פרסום לוח הזמנים הסופי. תדריך לצוות ולשופטים. הכנת מספרים ועמדת צ'ק-אין."],
+          ["ביום התחרות", "צ'ק-אין, תדריך שופטים, סבבים וגמרים, תוצאות על המסך, טקס."],
+          ["אחרי", "פרסום תוצאות ופרוטוקולים, תודה למשתתפים ולנותני החסות, איסוף משוב."]
+        ] },
+        { "h": "סעיפי התקציב העיקריים", "table": { "head": ["סעיף", "הערות"], "rows": [["אולם", "בדרך כלל ההוצאה הגדולה ביותר; בדקו את הרחבה ואת זמן ההקמה"], ["שופטים", "שכר, נסיעות וארוחות לפאנל וליו\"ר"], ["חישוב ותוצאות", "שיפוט ממוחשב, צ'ק-אין, מסכים; המחירים שלנו החל מ-₪2,300 ליום"], ["מדליות וגביעים", "לפי קטגוריה ומקום"], ["הגברה, תאורה, מנחה", "לרוב מהאולם או מספק אחד"], ["צוות וביטוח", "מתנדבים, אבטחה, עזרה ראשונה, ביטוח אירוע"]] } },
+        { "h": "מה לשאול את עצמכם לפני שמתחילים", "list": ["כמה עליות אתם מצפים, וכמה קטגוריות?", "יום אחד או יומיים?", "איזה ניקוד מתאים: Skating System לריקודים ספורטיביים, נקודות לספורט עממי, קריטריונים לתחרויות כישרונות?", "צריך הרשמה אונליין ופרסום תוצאות אונליין?"] }
+      ],
+      "faq": [
+        ["כמה עולה לארגן תחרות ריקוד?", "תלוי באולם, במספר העליות ובשופטים. מבין הסעיפים העיקריים, שיפוט ממוחשב עם צ'ק-אין ומסך מתחיל ב-₪2,300 ליום כולל מע\"מ."],
+        ["מתי לפתוח הרשמה?", "בערך חודשיים לפני, עם תאריך אחרון שבוע-שבועיים לפני האירוע, כדי שיהיה זמן לבנות לוח זמנים."],
+        ["כמה שופטים צריך?", "מספר אי-זוגי: לפחות שלושה, חמישה או שבעה לאירועים גדולים."]
+      ],
+      "cta_title": "תנו לנו את הצד הטכני",
+      "cta_body": "הרשמה, צ'ק-אין, שיפוט, חישוב, מסכים ותוצאות: ספרו לנו על התחרות ונשלח תוכנית ומחיר."
+    },
+    "ru": {
+      "title": "Как организовать танцевальный конкурс: чек-лист и сроки",
+      "nav": "Как организовать танцевальный конкурс",
+      "description": "Пошаговый чек-лист организации танцевального конкурса: что сделать за 3–6 месяцев, за месяц, в день конкурса и после. И основные статьи бюджета.",
+      "lead": "Начинайте за 3–6 месяцев: забронируйте зал, напишите положение и категории, пригласите судей и договоритесь о счётной комиссии. Откройте регистрацию примерно за два месяца, закройте за 1–2 недели, затем опубликуйте расписание и списки участников. В день конкурса нужны чек-ин, судейская бригада, подсчёт, звук и награждение; после — публикация результатов.",
+      "sections": [
+        { "h": "Сроки", "steps": [
+          ["За 3–6 месяцев", "Дата и зал (размер паркета, места для зрителей, раздевалки, парковка). Положение и категории: программы, возрастные группы, классы. Судьи и главный судья. Кто будет счётной комиссией. Бюджет."],
+          ["За 2 месяца", "Открыть регистрацию со взносами и крайним сроком. Спонсоры и призы. Рассказать о конкурсе клубам и студиям."],
+          ["За 2–4 недели", "Закрыть регистрацию. Составить расписание и списки заходов. Заказать медали и кубки. Подтвердить звук, свет и ведущего."],
+          ["За неделю", "Опубликовать окончательное расписание. Провести инструктаж для персонала и судей. Подготовить номера и стойку чек-ина."],
+          ["В день конкурса", "Чек-ин, брифинг судей, туры и финалы, результаты на экране, награждение."],
+          ["После", "Опубликовать результаты и протоколы, поблагодарить участников и спонсоров, собрать отзывы."]
+        ] },
+        { "h": "Основные статьи бюджета", "table": { "head": ["Статья", "Комментарий"], "rows": [["Зал", "Обычно самая большая статья; проверьте паркет и время на монтаж"], ["Судьи", "Гонорары, дорога и питание для бригады и главного судьи"], ["Счётная комиссия и результаты", "Электронное судейство, чек-ин, экраны; наши цены от ₪2,300 в день"], ["Медали и кубки", "По категориям и местам"], ["Звук, свет, ведущий", "Часто от зала или одного подрядчика"], ["Персонал и страховка", "Волонтёры, охрана, медпомощь, страховка мероприятия"]] } },
+        { "h": "Что решить до начала", "list": ["Сколько выходов и категорий вы ожидаете?", "Один день или два?", "Какой подсчёт нужен: скейтинг-система для спортивных танцев, баллы для массового спорта, критерии для конкурса талантов?", "Нужна ли онлайн-регистрация и публикация результатов онлайн?"] }
+      ],
+      "faq": [
+        ["Сколько стоит провести танцевальный конкурс?", "Зависит от зала, числа участников и судей. Из основных статей: электронное судейство с чек-ином и экраном стоит от ₪2,300 в день с НДС."],
+        ["Когда открывать регистрацию?", "Примерно за два месяца, с крайним сроком за 1–2 недели до конкурса, чтобы успеть составить расписание."],
+        ["Сколько нужно судей?", "Нечётное число: минимум три, на крупных турнирах пять или семь."]
+      ],
+      "cta_title": "Отдайте техническую часть нам",
+      "cta_body": "Регистрация, чек-ин, судейство, подсчёт, экраны и результаты: расскажите о конкурсе, и мы пришлём план и цену."
+    }
+  }
+]

@@ -2,6 +2,8 @@
 import Base from '../../layouts/Base.astro';
 import QuoteCta from '../../components/QuoteCta.astro';
 import { LANGS, ORG, EVENTS, SERVICES, ui, url, langPath, whatsapp, type Lang } from '../../site';
+import guides from '../../data/guides.json';
+import guide from '../../data/guide.json';
 export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
 const lang = Astro.params.lang as Lang;
 const t = ui[lang];
@@ -49,7 +51,7 @@ const jsonLd = [
 
   <section class="section" id="services">
     <div class="wrap">
-      <div class="section__head"><h2>{t.types_title}</h2><p>{t.types_intro}</p></div>
+      <div class="section__head"><h2>{t.types_title}</h2><p>{t.types_intro} <a href={langPath(lang, 'guides/how-to-choose/')}>{t.guide_link}</a></p></div>
       <div class="types">
         {SERVICES.map((s) => (
           <div class="type">
@@ -99,6 +101,17 @@ const jsonLd = [
   </section>
 
   <section class="section">
+    <div class="wrap">
+      <div class="section__head"><h2>{t.guides_title}</h2></div>
+      <ul class="track">
+        {[{ slug: 'how-to-choose', title: guide[lang].title, text: guide[lang].description }, ...guides.map((g) => ({ slug: g.slug, title: g[lang].nav, text: g[lang].description }))].map((x) => (
+          <li><a href={langPath(lang, `guides/${x.slug}/`)}><strong>{x.title}</strong><span>{x.text}</span></a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--floor">
     <div class="wrap">
       <div class="section__head"><h2>{t.faq_title}</h2></div>
       <div class="faq">

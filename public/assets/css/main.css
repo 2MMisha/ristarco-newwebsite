@@ -323,3 +323,61 @@ img, svg { max-width: 100%; }
 .calc__result .btn { width: 100%; justify-content: center; }
 @media (max-width: 880px) { .calc { grid-template-columns: 1fr; } .calc__result { position: static; } }
 @media (max-width: 480px) { .calc__form { grid-template-columns: 1fr; } }
+
+/* How-to-choose guide */
+.criteria { list-style: none; margin: 0; padding: 0; counter-reset: c; }
+.criteria > li { counter-increment: c; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 20px 48px; padding-block: 36px; border-top: 1px solid var(--line); }
+.criteria > li:first-child { border-top: 0; padding-top: 0; }
+.criteria h2 { font-size: 1.45rem; }
+.criteria h2::before { content: counter(c) ". "; color: var(--blue); }
+.criteria p { color: var(--ink-soft); max-width: 62ch; }
+.criteria strong { color: var(--ink); }
+.criteria__ours { background: var(--floor); border-inline-start: 4px solid var(--gold); border-radius: var(--r); padding: 18px 20px; align-self: start; }
+.criteria__ours p { color: var(--ink); margin: 0; }
+.criteria__ours .criteria__label { font-weight: 700; color: var(--blue); margin-bottom: 6px; }
+.checklist { margin: 0; padding-inline-start: 22px; display: grid; gap: 10px; font-size: 1.05rem; max-width: 70ch; }
+.service-hero .callout { margin-top: 24px; }
+@media (max-width: 820px) { .criteria > li { grid-template-columns: minmax(0, 1fr); } }
+
+/* Guides */
+.guide { padding-bottom: 72px; }
+.guide__section { padding-top: 40px; max-width: 860px; }
+.guide__section > p, .guide__section > ul { max-width: 70ch; color: var(--ink-soft); }
+.guide__section > ul { padding-inline-start: 22px; display: grid; gap: 8px; }
+.guide__table { margin-top: 8px; max-width: 720px; }
+.guide__table th { background: var(--floor); }
+.guide__more ul { list-style: none; padding: 0; display: grid; gap: 10px; }
+.guide__more a { font-weight: 600; }
+
+/* Skating System calculator */
+.skcalc { background: var(--floor); border-radius: 14px; padding: 20px; margin-top: 12px; }
+.skcalc__controls { display: flex; gap: 16px; flex-wrap: wrap; }
+.skcalc__controls label { display: grid; gap: 6px; font-weight: 600; font-size: .95rem; }
+.skcalc input { font: 400 1rem var(--font); border: 1px solid #b9c5d4; border-radius: 8px; padding: 8px; background: var(--white); color: var(--ink); }
+.skcalc__controls input { width: 6em; min-height: 44px; }
+.skcalc__hint { color: var(--ink-soft); font-size: .9rem; margin: 14px 0 10px; }
+.skcalc__table { border-collapse: collapse; font-variant-numeric: tabular-nums; background: var(--white); border-radius: var(--r); }
+.skcalc__table th, .skcalc__table td { padding: 6px; border-bottom: 1px solid var(--line); text-align: center; }
+.skcalc__table th { font-size: .85rem; color: var(--ink-soft); }
+.skcalc__table input { width: 3.2em; text-align: center; min-height: 40px; }
+.skcalc__table .sk-no { width: 3.6em; font-weight: 700; }
+.sk-place { font-weight: 700; font-size: 1.1rem; min-width: 3em; }
+.sk-how { color: var(--ink-soft); font-size: .85rem; white-space: nowrap; text-align: start; }
+.skcalc__table tr.is-first .sk-place { color: var(--gold-ink); background: var(--gold); }
+.skcalc__warn { color: #9a3412; font-weight: 600; margin: 12px 0 0; }
+
+/* Printable judging sheet */
+.print-sheet { background: var(--white); border: 1px solid var(--line); border-radius: var(--r); padding: 20px; margin-top: 12px; overflow-x: auto; }
+.print-sheet__fields { display: flex; flex-wrap: wrap; gap: 8px 32px; }
+.print-sheet__fields p, .print-sheet__sign { margin: 0 0 8px; color: var(--ink); }
+.print-sheet__fields span, .print-sheet__sign span { display: inline-block; min-width: 12em; border-bottom: 1px solid var(--ink); }
+.print-sheet__scale { color: var(--ink-soft); font-size: .9rem; }
+.print-sheet table { width: 100%; border-collapse: collapse; margin: 10px 0 16px; }
+.print-sheet th, .print-sheet td { border: 1px solid #9aa9bd; padding: 8px 6px; height: 2.2em; font-size: .85rem; text-align: center; }
+.print-sheet th[contenteditable] { background: var(--blue-pale); }
+@media print {
+  body * { visibility: hidden; }
+  .print-sheet, .print-sheet * { visibility: visible; }
+  .print-sheet { position: absolute; inset: 0; border: 0; padding: 0; }
+  .print-sheet th[contenteditable] { background: none; }
+}

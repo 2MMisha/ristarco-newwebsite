@@ -1,0 +1,26 @@
+---
+// Printable judging sheet; the criteria in the header can be edited before printing.
+import type { Lang } from '../site';
+const { lang, criteria } = Astro.props as { lang: Lang; criteria: string[] };
+const T = {
+  en: { contest: 'Contest', category: 'Category', judge: 'Judge', signature: 'Signature', no: 'No.', name: 'Participant', total: 'Total', scale: 'Scale: 1–10 for each criterion', print: 'Print the sheet' },
+  he: { contest: 'תחרות', category: 'קטגוריה', judge: 'שופט/ת', signature: 'חתימה', no: "מס'", name: 'משתתף/ת', total: 'סה"כ', scale: 'סולם: 1–10 לכל קריטריון', print: 'הדפסת הטופס' },
+  ru: { contest: 'Конкурс', category: 'Категория', judge: 'Судья', signature: 'Подпись', no: '№', name: 'Участник', total: 'Итого', scale: 'Шкала: 1–10 по каждому критерию', print: 'Распечатать бланк' },
+}[lang];
+// Short headers: the part before ":" of each criterion
+const heads = criteria.map((c) => c.split(':')[0]);
+---
+<div class="judging-sheet">
+  <div class="print-sheet">
+    <div class="print-sheet__fields">
+      {[T.contest, T.category, T.judge].map((f) => <p>{f}: <span></span></p>)}
+    </div>
+    <p class="print-sheet__scale" contenteditable="true">{T.scale}</p>
+    <table>
+      <thead><tr><th>{T.no}</th><th>{T.name}</th>{heads.map((h) => <th contenteditable="true">{h}</th>)}<th>{T.total}</th></tr></thead>
+      <tbody>{Array.from({ length: 12 }, () => <tr><td></td><td></td>{heads.map(() => <td></td>)}<td></td></tr>)}</tbody>
+    </table>
+    <p class="print-sheet__sign">{T.signature}: <span></span></p>
+  </div>
+  <p><button class="btn btn--accent" type="button" onclick="window.print()">{T.print}</button></p>
+</div>

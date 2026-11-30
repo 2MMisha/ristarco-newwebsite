@@ -1,0 +1,61 @@
+---
+import Base from '../../../layouts/Base.astro';
+import QuoteCta from '../../../components/QuoteCta.astro';
+import SkatingCalc from '../../../components/SkatingCalc.astro';
+import JudgingSheet from '../../../components/JudgingSheet.astro';
+import guides from '../../../data/guides.json';
+import guide from '../../../data/guide.json';
+import { LANGS, ORG, ui, url, langPath, type Lang } from '../../../site';
+export const getStaticPaths = () => LANGS.flatMap((lang) => guides.map((g) => ({ params: { lang, slug: g.slug }, props: { g } })));
+const lang = Astro.params.lang as Lang;
+const { g } = Astro.props as { g: (typeof guides)[number] };
+const t = ui[lang];
+const d = g[lang];
+const path = langPath(lang, `guides/${g.slug}/`);
+const org = { '@id': url('/#org'), '@type': 'Organization', name: ORG.name, url: url('/') };
+const jsonLd: object[] = [
+  { '@context': 'https://schema.org', '@type': 'Article', headline: d.title, description: d.description, inLanguage: lang, url: url(path), datePublished: g.updated, dateModified: g.updated, author: org, publisher: { ...org, logo: url(ORG.logo) } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: lang, mainEntity: d.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [[t.nav_home, langPath(lang)], [d.title, path]].map(([name, p], i) => ({ '@type': 'ListItem', position: i + 1, name, item: url(p) })) },
+];
+if (g.widget === 'skating') jsonLd.push({ '@context': 'https://schema.org', '@type': 'WebApplication', name: d.sections.find((s) => s.widget)!.h, url: `${url(path)}#calculator`, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any', inLanguage: lang, offers: { '@type': 'Offer', price: 0, priceCurrency: 'ILS' }, publisher: org });
+// Other guides, including the "how to choose" page that has its own layout
+const others = [...guides.filter((x) => x.slug !== g.slug).map((x) => ({ href: langPath(lang, `guides/${x.slug}/`), title: x[lang].nav })), { href: langPath(lang, 'guides/how-to-choose/'), title: guide[lang].title }];
+const criteria = guides.find((x) => x.slug === 'judging-criteria')![lang].sections[0].list!;
+---
+<Base lang={lang} title={`${d.title} | ${ORG.name}`} description={d.description} path={path} jsonLd={jsonLd}>
+  <article>
+    <section class="service-hero">
+      <div class="wrap">
+        <h1>{d.title}</h1>
+        <p class="lead">{d.lead}</p>
+      </div>
+    </section>
+    <div class="wrap guide">
+      {d.sections.map((s: any) => (
+        <section class="guide__section" id={s.widget ? 'calculator' : undefined}>
+          <h2>{s.h}</h2>
+          {s.p?.map((x: string) => <p>{x}</p>)}
+          {s.list && <ul>{s.list.map((x: string) => <li>{x}</li>)}</ul>}
+          {s.steps && <ol class="day">{s.steps.map(([when, what]: string[]) => <li><span class="day__when">{when}</span><div><p>{what}</p></div></li>)}</ol>}
+          {s.table && (
+            <div class="table-scroll"><table class="price-table guide__table">
+              <thead><tr>{s.table.head.map((h: string) => <th>{h}</th>)}</tr></thead>
+              <tbody>{s.table.rows.map((r: string[]) => <tr>{r.map((c) => <td>{c}</td>)}</tr>)}</tbody>
+            </table></div>
+          )}
+          {s.widget && g.widget === 'skating' && <SkatingCalc lang={lang} />}
+          {s.widget && g.widget === 'sheet' && <JudgingSheet lang={lang} criteria={criteria} />}
+        </section>
+      ))}
+      <section class="guide__section">
+        <div class="faq">{d.faq.map(([q, a]) => <details open><summary>{q}</summary><p>{a}</p></details>)}</div>
+      </section>
+      <nav class="guide__section guide__more" aria-label={t.guides_title}>
+        <h2>{t.guides_title}</h2>
+        <ul>{others.map((o) => <li><a href={o.href}>{o.title}</a></li>)}</ul>
+      </nav>
+    </div>
+  </article>
+  <QuoteCta lang={lang} title={d.cta_title} body={d.cta_body} />
+</Base>

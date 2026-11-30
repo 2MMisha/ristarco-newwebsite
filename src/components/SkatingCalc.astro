@@ -1,0 +1,54 @@
+---
+// Interactive final for one dance, placed by Skating System rules 5–8 (public/assets/js/skating.mjs).
+import type { Lang } from '../site';
+const { lang } = Astro.props as { lang: Lang };
+const T = {
+  en: { couples: 'Couples', judges: 'Judges', no: 'No.', place: 'Place', how: 'Decided at', of: 'of', sum: 'sum', hint: "Type each judge's place for every couple (1 = first).", dup: 'Judge {j} gave the same place twice. Each judge ranks every couple once.' },
+  he: { couples: 'זוגות', judges: 'שופטים', no: "מס'", place: 'מקום', how: 'הוכרע ב', of: 'מתוך', sum: 'סכום', hint: 'הקלידו את המקום שכל שופט נתן לכל זוג (1 = ראשון).', dup: 'שופט {j} נתן אותו מקום פעמיים. כל שופט מדרג כל זוג פעם אחת.' },
+  ru: { couples: 'Пар', judges: 'Судей', no: '№', place: 'Место', how: 'Решено на', of: 'из', sum: 'сумма', hint: 'Впишите место, которое каждый судья поставил каждой паре (1 = первое).', dup: 'Судья {j} поставил одно место дважды. Каждый судья ставит каждой паре своё место.' },
+}[lang];
+---
+<div class="skcalc" dir="ltr">
+  <div class="skcalc__controls" dir="auto">
+    <label>{T.couples} <input type="number" id="sk-couples" min="2" max="8" value="6" inputmode="numeric"></label>
+    <label>{T.judges} <input type="number" id="sk-judges" min="3" max="9" value="5" inputmode="numeric"></label>
+  </div>
+  <p class="skcalc__hint" dir="auto">{T.hint}</p>
+  <div class="table-scroll"><table class="skcalc__table" id="sk-table"></table></div>
+  <p class="skcalc__warn" id="sk-warn" dir="auto" hidden></p>
+</div>
+<script type="application/json" id="sk-text" set:html={JSON.stringify(T)} />
+<script type="module" is:inline>
+  import { skating } from '/assets/js/skating.mjs';
+  const T = JSON.parse(document.getElementById('sk-text').textContent);
+  const table = document.getElementById('sk-table'), warn = document.getElementById('sk-warn');
+  const nC = document.getElementById('sk-couples'), nJ = document.getElementById('sk-judges');
+  const start = [[23, 1, 1, 2, 1, 1], [41, 2, 2, 1, 2, 3], [17, 3, 3, 3, 4, 2], [8, 4, 5, 4, 3, 4], [35, 5, 4, 6, 5, 5], [12, 6, 6, 5, 6, 6]];
+  const letters = 'ABCDEFGHI';
+  const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, Math.round(Number(v)) || lo));
+  function build() {
+    const c = clamp(nC.value, 2, 8), j = clamp(nJ.value, 3, 9);
+    // The example final for 6 couples and 5 judges, otherwise a valid starting grid (each judge ranks 1..c once)
+    const mark = (r, k) => (c === 6 && j === 5 ? start[r][k + 1] : ((r + k) % c) + 1);
+    const head = `<thead><tr><th>${T.no}</th>${[...letters.slice(0, j)].map((l) => `<th>${l}</th>`).join('')}<th>${T.place}</th><th>${T.how}</th></tr></thead>`;
+    const rows = Array.from({ length: c }, (_, r) => `<tr><td><input class="sk-no" value="${start[r]?.[0] ?? r + 1}" aria-label="${T.no}"></td>${Array.from({ length: j }, (_, k) =>
+      `<td><input class="sk-m" type="number" min="1" max="${c}" inputmode="numeric" value="${mark(r, k)}" aria-label="${letters[k]}"></td>`).join('')}<td class="sk-place"></td><td class="sk-how"></td></tr>`).join('');
+    table.innerHTML = head + `<tbody>${rows}</tbody>`;
+    calc();
+  }
+  function calc() {
+    const rows = [...table.tBodies[0].rows];
+    const marks = rows.map((tr) => [...tr.querySelectorAll('.sk-m')].map((i) => clamp(i.value, 1, rows.length)));
+    const dup = marks[0].findIndex((_, k) => new Set(marks.map((m) => m[k])).size !== marks.length);
+    warn.hidden = dup < 0;
+    if (dup >= 0) warn.textContent = T.dup.replace('{j}', letters[dup]);
+    skating(marks).forEach((r, i) => {
+      rows[i].querySelector('.sk-place').textContent = r.shared ? `${r.from}–${r.to}` : r.place;
+      rows[i].querySelector('.sk-how').textContent = `${r.column === 1 ? '1' : '1–' + r.column}: ${r.count} ${T.of} ${marks[0].length}, ${T.sum} ${r.sum}`;
+      rows[i].classList.toggle('is-first', r.from === 1);
+    });
+  }
+  nC.addEventListener('change', build); nJ.addEventListener('change', build);
+  table.addEventListener('input', calc);
+  build();
+</script>

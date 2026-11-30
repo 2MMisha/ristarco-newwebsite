@@ -1,0 +1,195 @@
+{
+  "updated": "2026-11-30",
+  "en": {
+    "title": "How to choose scrutineering for a dance competition or talent show",
+    "description": "Eight things to check before you hire a team to computerize your competition: offline work, speed of results, judging devices, published prices, ways to pay, scoring systems, the team on site and who owns the software.",
+    "lead": "Check eight things: whether the system works without internet, how fast results come out, how judges score, whether prices are published, how you can pay, which scoring systems are supported, who comes on the day, and who owns the software. Below is what to ask every provider, and our own answers.",
+    "stakes": "On competition day there is no time to fix a weak choice. A dropped connection or a slow result holds up the whole schedule, and the dancers, parents and judges all see it.",
+    "why": "Why it matters",
+    "ask": "Ask",
+    "ours": "Our answer",
+    "items": [
+      {
+        "q": "Does the system work without internet?",
+        "why": "Venue WiFi often fails when the hall fills up. If scoring depends on the internet, the competition stops with it.",
+        "ask": "What happens if the internet goes down in the middle of a round?",
+        "ours": "Nothing stops. We bring our own router and run everything on a local network from our laptop. Judges' marks stay on their devices if the WiFi drops and are sent when it's back."
+      },
+      {
+        "q": "How fast do results come out?",
+        "why": "Every minute of waiting pushes back the next heat, the awards and the end of the day.",
+        "ask": "How long from the last judge's mark to results on the screen?",
+        "ours": "Each round is computed as soon as the last mark is in. Results can go on the screen right away, place by place, and online on ristar.co the same day."
+      },
+      {
+        "q": "How do the judges score?",
+        "why": "Paper sheets have to be typed in by hand. That costs time and opens the door to mistakes.",
+        "ask": "Do judges use paper or devices? What if a device loses connection?",
+        "ours": "Judges mark on tablets we bring, or on their phones. Marks are kept on the device through WiFi drops, and our operator sees each judge's progress live."
+      },
+      {
+        "q": "Are the prices published?",
+        "why": "You set the budget before you choose. If every quote is \"on request\", comparing takes days.",
+        "ask": "What is the full price for my event, with VAT and travel?",
+        "ours": "Our prices are on the site, VAT included: from ₪2,300 a day. The calculator gives an estimate for your numbers in a minute; the final price is agreed before the event."
+      },
+      {
+        "q": "Can you pay in a way that fits your event?",
+        "why": "A small talent show shouldn't pay like a two-day championship.",
+        "ask": "Can I pay per entry or per category instead of per day?",
+        "ours": "Yes. Pay a fixed price per day, ₪12 per entry or ₪75 per category, and the calculator shows which is cheapest for you."
+      },
+      {
+        "q": "Does the scoring fit your competition?",
+        "why": "Dancesport is placed by the Skating System, talent shows by criteria, mass sport by points. One method doesn't fit all.",
+        "ask": "Which scoring systems do you support, and can you set up our own criteria?",
+        "ours": "Skating System with rules 5–11, AJS 3.0 and JS 2.1, criteria judging with your own criteria, and 1–3 or 1–5 point scales for mass sport."
+      },
+      {
+        "q": "Who comes on the day, and with what?",
+        "why": "Problems on the day are solved by people, not by software. You need to know who is responsible and what they bring.",
+        "ask": "How many people come, what equipment do they bring, and which languages do they speak?",
+        "ours": "One to three people, depending on the event. We bring the laptop, tablets, printer, screen and router. We speak Hebrew, Russian and English."
+      },
+      {
+        "q": "Does the team own its software?",
+        "why": "A team that wrote its own system can adapt it to your rules and fix things on the spot, without waiting for a vendor.",
+        "ask": "Whose software do you use, and can you change it for our rules?",
+        "ours": "We wrote Rising Star Manager ourselves, and we adapt it to each competition. Organizers with their own team can also buy it."
+      }
+    ],
+    "checklist_title": "Questions to send every provider",
+    "checklist_intro": "Copy these and send them to each team you're considering. Compare the answers side by side.",
+    "cta_title": "Want our answers for your competition?",
+    "cta_body": "Send us the date, city, type of competition and roughly how many entries. We'll reply with a plan and a price.",
+    "cta_prices": "See prices and the calculator"
+  },
+  "he": {
+    "title": "איך לבחור שיפוט ממוחשב לתחרות ריקוד או כישרונות",
+    "description": "שמונה דברים לבדוק לפני שבוחרים צוות שימחשב את התחרות: עבודה בלי אינטרנט, מהירות התוצאות, מכשירי השופטים, מחירים גלויים, דרכי תשלום, שיטות ניקוד, הצוות במקום ומי בעל התוכנה.",
+    "lead": "בדקו שמונה דברים: האם המערכת עובדת בלי אינטרנט, כמה מהר יוצאות התוצאות, איך השופטים מנקדים, האם המחירים מפורסמים, איך אפשר לשלם, אילו שיטות ניקוד נתמכות, מי מגיע ביום התחרות, ולמי שייכת התוכנה. למטה: מה לשאול כל ספק, והתשובות שלנו.",
+    "stakes": "ביום התחרות אין זמן לתקן בחירה חלשה. חיבור שנפל או תוצאה שמתעכבת עוצרים את כל לוח הזמנים, והרקדנים, ההורים והשופטים רואים את זה.",
+    "why": "למה זה חשוב",
+    "ask": "שאלו",
+    "ours": "התשובה שלנו",
+    "items": [
+      {
+        "q": "המערכת עובדת בלי אינטרנט?",
+        "why": "ה-WiFi באולם נופל הרבה פעמים כשהאולם מתמלא. אם החישוב תלוי באינטרנט, התחרות נעצרת יחד איתו.",
+        "ask": "מה קורה אם האינטרנט נופל באמצע סבב?",
+        "ours": "שום דבר לא נעצר. אנחנו מביאים נתב משלנו ומריצים הכול ברשת מקומית מהמחשב שלנו. הציונים נשמרים במכשירי השופטים אם ה-WiFi נופל, ונשלחים כשהוא חוזר."
+      },
+      {
+        "q": "כמה מהר יוצאות התוצאות?",
+        "why": "כל דקת המתנה דוחה את המקצה הבא, את הטקס ואת סוף היום.",
+        "ask": "כמה זמן עובר מהציון האחרון של השופט ועד התוצאות על המסך?",
+        "ours": "כל סבב מחושב ברגע שהציון האחרון נכנס. אפשר להציג את התוצאות על המסך מיד, מקום אחרי מקום, ולפרסם אותן ב-ristar.co באותו יום."
+      },
+      {
+        "q": "איך השופטים מנקדים?",
+        "why": "דפי ניקוד צריך להקליד ידנית. זה לוקח זמן ופותח פתח לטעויות.",
+        "ask": "השופטים עובדים על נייר או על מכשירים? מה קורה אם מכשיר מתנתק?",
+        "ours": "השופטים מסמנים בטאבלטים שאנחנו מביאים או בטלפונים שלהם. הציונים נשמרים במכשיר גם כשה-WiFi נופל, והמפעיל שלנו רואה את ההתקדמות של כל שופט בזמן אמת."
+      },
+      {
+        "q": "המחירים מפורסמים?",
+        "why": "את התקציב קובעים לפני שבוחרים. אם כל הצעה היא \"לפי בקשה\", ההשוואה לוקחת ימים.",
+        "ask": "מה המחיר המלא לאירוע שלי, כולל מע\"מ ונסיעות?",
+        "ours": "המחירים שלנו באתר, כולל מע\"מ: החל מ-₪2,300 ליום. המחשבון נותן הערכה לפי הנתונים שלכם תוך דקה; המחיר הסופי נקבע לפני האירוע."
+      },
+      {
+        "q": "אפשר לשלם בדרך שמתאימה לאירוע?",
+        "why": "תחרות כישרונות קטנה לא צריכה לשלם כמו אליפות של יומיים.",
+        "ask": "אפשר לשלם לפי משתתף או לפי קטגוריה במקום לפי יום?",
+        "ours": "כן. מחיר קבוע ליום, ₪12 לכל עלייה או ₪75 לכל קטגוריה, והמחשבון מראה מה הכי משתלם לכם."
+      },
+      {
+        "q": "שיטת הניקוד מתאימה לתחרות שלכם?",
+        "why": "ריקודים ספורטיביים מדורגים לפי Skating System, תחרויות כישרונות לפי קריטריונים, ספורט עממי לפי נקודות. שיטה אחת לא מתאימה לכולם.",
+        "ask": "אילו שיטות ניקוד אתם תומכים, ואפשר להגדיר קריטריונים משלנו?",
+        "ours": "Skating System עם חוקים 5–11, AJS 3.0 ו-JS 2.1, שיפוט לפי קריטריונים שאתם קובעים, וסולמות 1–3 או 1–5 לספורט עממי."
+      },
+      {
+        "q": "מי מגיע ביום התחרות, ועם מה?",
+        "why": "בעיות ביום התחרות פותרים אנשים, לא תוכנה. חשוב לדעת מי אחראי ומה הוא מביא.",
+        "ask": "כמה אנשים מגיעים, איזה ציוד הם מביאים ובאילו שפות הם מדברים?",
+        "ours": "אחד עד שלושה אנשים, לפי האירוע. אנחנו מביאים מחשב, טאבלטים, מדפסת, מסך ונתב. מדברים עברית, רוסית ואנגלית."
+      },
+      {
+        "q": "התוכנה שייכת לצוות?",
+        "why": "צוות שכתב את המערכת בעצמו יכול להתאים אותה לחוקים שלכם ולתקן בעיות במקום, בלי לחכות לספק.",
+        "ask": "של מי התוכנה שאתם עובדים איתה, ואפשר לשנות אותה לפי החוקים שלנו?",
+        "ours": "את Rising Star Manager כתבנו בעצמנו, ואנחנו מתאימים אותה לכל תחרות. מארגנים עם צוות משלהם יכולים גם לקנות אותה."
+      }
+    ],
+    "checklist_title": "שאלות לשלוח לכל ספק",
+    "checklist_intro": "העתיקו ושלחו לכל צוות שאתם שוקלים. השוו את התשובות זו לצד זו.",
+    "cta_title": "רוצים את התשובות שלנו לתחרות שלכם?",
+    "cta_body": "שלחו לנו תאריך, עיר, סוג התחרות ובערך כמה משתתפים. נחזור עם תוכנית ומחיר.",
+    "cta_prices": "למחירים ולמחשבון"
+  },
+  "ru": {
+    "title": "Как выбрать счётную комиссию для танцевального конкурса или конкурса талантов",
+    "description": "Восемь вещей, которые стоит проверить, прежде чем нанять команду для компьютеризации конкурса: работа без интернета, скорость результатов, устройства судей, открытые цены, способы оплаты, системы подсчёта, команда на месте и чья программа.",
+    "lead": "Проверьте восемь вещей: работает ли система без интернета, как быстро выходят результаты, как судьи ставят оценки, опубликованы ли цены, как можно платить, какие системы подсчёта поддерживаются, кто приезжает в день конкурса и кому принадлежит программа. Ниже: что спросить у каждой команды и наши ответы.",
+    "stakes": "В день конкурса нет времени исправлять неудачный выбор. Пропавшая связь или задержка результатов сдвигают всё расписание, и это видят танцоры, родители и судьи.",
+    "why": "Почему это важно",
+    "ask": "Спросите",
+    "ours": "Наш ответ",
+    "items": [
+      {
+        "q": "Работает ли система без интернета?",
+        "why": "WiFi в зале часто пропадает, когда зал заполняется. Если подсчёт зависит от интернета, конкурс останавливается вместе с ним.",
+        "ask": "Что будет, если интернет пропадёт посреди тура?",
+        "ours": "Ничего не остановится. Мы привозим свой роутер, и всё работает в локальной сети с нашего ноутбука. Если WiFi пропадёт, оценки судей сохранятся на их устройствах и отправятся, когда связь вернётся."
+      },
+      {
+        "q": "Как быстро выходят результаты?",
+        "why": "Каждая минута ожидания сдвигает следующий заход, награждение и конец дня.",
+        "ask": "Сколько времени проходит от последней оценки судьи до результатов на экране?",
+        "ours": "Каждый тур считается, как только пришла последняя оценка. Результаты можно сразу вывести на экран, место за местом, и в тот же день опубликовать на ristar.co."
+      },
+      {
+        "q": "Как судьи ставят оценки?",
+        "why": "Бумажные листы приходится перебивать вручную. Это время и риск ошибок.",
+        "ask": "Судьи работают на бумаге или на устройствах? Что будет, если устройство отключится?",
+        "ours": "Судьи ставят оценки на наших планшетах или на своих телефонах. Оценки сохраняются на устройстве при обрыве WiFi, а наш оператор видит прогресс каждого судьи в реальном времени."
+      },
+      {
+        "q": "Опубликованы ли цены?",
+        "why": "Бюджет вы планируете до выбора. Если везде «цена по запросу», сравнение занимает дни.",
+        "ask": "Сколько стоит мой конкурс полностью, с НДС и дорогой?",
+        "ours": "Наши цены есть на сайте, с НДС: от ₪2,300 в день. Калькулятор за минуту даст оценку по вашим цифрам; окончательную цену согласуем до мероприятия."
+      },
+      {
+        "q": "Можно ли платить так, как удобно вам?",
+        "why": "Небольшой конкурс талантов не должен стоить как двухдневный чемпионат.",
+        "ask": "Можно ли платить за участника или за категорию, а не за день?",
+        "ours": "Да. Фиксированная цена за день, ₪12 за выход или ₪75 за категорию, и калькулятор покажет, что выгоднее для вас."
+      },
+      {
+        "q": "Подходит ли система подсчёта вашему конкурсу?",
+        "why": "Спортивные танцы считают по Skating System, конкурсы талантов по критериям, массовый спорт по баллам. Один способ не подходит всем.",
+        "ask": "Какие системы подсчёта вы поддерживаете, и можно ли задать наши критерии?",
+        "ours": "Skating System с правилами 5–11, AJS 3.0 и JS 2.1, судейство по вашим критериям и шкалы 1–3 или 1–5 для массового спорта."
+      },
+      {
+        "q": "Кто приезжает в день конкурса и с чем?",
+        "why": "Проблемы в день конкурса решают люди, а не программа. Важно знать, кто отвечает и что привозит.",
+        "ask": "Сколько человек приедет, какую технику привезут и на каких языках говорят?",
+        "ours": "От одного до трёх человек, в зависимости от конкурса. Привозим ноутбук, планшеты, принтер, экран и роутер. Говорим на иврите, русском и английском."
+      },
+      {
+        "q": "Своя ли у команды программа?",
+        "why": "Команда, которая сама написала систему, может подстроить её под ваши правила и исправить проблему на месте, не дожидаясь поставщика.",
+        "ask": "Чья программа у вас, и можно ли изменить её под наши правила?",
+        "ours": "Rising Star Manager мы написали сами и подстраиваем под каждый конкурс. Организаторы со своей командой могут её купить."
+      }
+    ],
+    "checklist_title": "Вопросы, которые стоит отправить каждой команде",
+    "checklist_intro": "Скопируйте и отправьте каждой команде, которую рассматриваете. Сравните ответы рядом.",
+    "cta_title": "Хотите наши ответы для вашего конкурса?",
+    "cta_body": "Пришлите дату, город, вид конкурса и примерно сколько участников. Мы ответим с планом и ценой.",
+    "cta_prices": "Цены и калькулятор"
+  }
+}
