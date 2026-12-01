@@ -1,6 +1,7 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import QuoteCta from '../../../components/QuoteCta.astro';
+import Shot from '../../../components/Shot.astro';
 import { LANGS, ORG, SERVICES, ui, url, langPath, whatsapp, type Lang, type Service } from '../../../site';
 export const getStaticPaths = () => LANGS.flatMap((lang) => SERVICES.map((service) => ({ params: { lang, slug: service.slug }, props: { service } })));
 const lang = Astro.params.lang as Lang;
@@ -8,6 +9,7 @@ const { service } = Astro.props as { service: Service };
 const t = ui[lang];
 const s = service[lang];
 const path = langPath(lang, `services/${service.slug}/`);
+const shots = ({ dancesport: ['judge-recall', 'big-screen-final'], 'mass-sport': ['judge-points', 'checkin'], 'talent-and-vocal': ['presenter', 'admin-live'] } as const)[service.slug as 'dancesport'] ?? [];
 const jsonLd = [
   {
     '@context': 'https://schema.org', '@type': 'Service', name: s.title, description: s.description, url: url(path), inLanguage: lang,
@@ -33,6 +35,7 @@ const jsonLd = [
       <div class="section__head"><h2>{t.service_includes}</h2></div>
       <ul class="checks">{s.items.map((x) => <li>{x}</li>)}</ul>
       <p class="callout">{t.day_offline}</p>
+      <div class="shots-pair">{shots.map((id) => <Shot id={id} lang={lang} />)}</div>
     </div>
   </section>
   <section class="section section--floor">

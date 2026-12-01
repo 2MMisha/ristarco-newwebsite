@@ -1,0 +1,11 @@
+{
+  "judge-final": { "w": 560, "h": 1212, "en": "A judge places the final on a phone", "he": "שופט מדרג את הגמר בטלפון", "ru": "Судья расставляет места в финале на телефоне" },
+  "judge-recall": { "w": 560, "h": 1212, "en": "Recall crosses in a semi-final", "he": "סימוני העפלה בחצי גמר", "ru": "Кресты в полуфинале" },
+  "judge-points": { "w": 560, "h": 1212, "en": "Mass sport: 1–3 points for each couple", "he": "ספורט עממי: 1–3 נקודות לכל זוג", "ru": "Массовый спорт: 1–3 балла каждой паре" },
+  "big-screen-final": { "w": 1600, "h": 900, "en": "The final result on the big screen", "he": "תוצאות הגמר על המסך הגדול", "ru": "Результат финала на большом экране" },
+  "admin-live": { "w": 1600, "h": 1000, "en": "Live control: every judge's progress and readiness checks", "he": "שליטה חיה: ההתקדמות של כל שופט ובדיקות מוכנות", "ru": "Живой контроль: прогресс каждого судьи и проверка готовности" },
+  "checkin": { "w": 1400, "h": 973, "en": "Check-in: find a couple, confirm, reprint the number", "he": "צ'ק-אין: מוצאים זוג, מאשרים, מדפיסים מספר", "ru": "Чек-ин: найти пару, подтвердить, перепечатать номер" },
+  "presenter": { "w": 1400, "h": 973, "en": "Presenter cards, in step with the big screen", "he": "כרטיסי מנחה, מסונכרנים עם המסך הגדול", "ru": "Карточки ведущего, синхронно с большим экраном" },
+  "rsm-screen": { "w": 1400, "h": 875, "en": "RSM Screen: live preview and controls for the hall screen", "he": "RSM Screen: תצוגה מקדימה ושליטה במסך האולם", "ru": "RSM Screen: превью и управление экраном в зале" },
+  "rsm-companion": { "w": 1400, "h": 875, "en": "RSM Companion: placing a final on a laptop", "he": "RSM Companion: דירוג גמר במחשב נייד", "ru": "RSM Companion: расстановка мест в финале на ноутбуке" }
+}

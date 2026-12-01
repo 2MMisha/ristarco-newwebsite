@@ -140,7 +140,10 @@
     "copy_questions": "Copy the questions",
     "copied": "Copied",
     "guides_title": "Guides for organizers",
-    "wdsf_note": "Rising Star Manager is in the process of WDSF accreditation."
+    "wdsf_note": "Rising Star Manager is in the process of WDSF accreditation.",
+    "screens_title": "What it looks like on the day",
+    "screens_intro": "Real screens from our system, shown on a demo competition with made-up names.",
+    "sw_video": "A judge places the Jive on a phone and signs; the result appears on the big screen place by place."
   },
   "he": {
     "nav_home": "בית",
@@ -283,7 +286,10 @@
     "copy_questions": "העתקת השאלות",
     "copied": "הועתק",
     "guides_title": "מדריכים למארגנים",
-    "wdsf_note": "Rising Star Manager נמצאת בתהליך קבלת הסמכה של WDSF."
+    "wdsf_note": "Rising Star Manager נמצאת בתהליך קבלת הסמכה של WDSF.",
+    "screens_title": "איך זה נראה ביום התחרות",
+    "screens_intro": "מסכים אמיתיים מהמערכת שלנו, בתחרות הדגמה עם שמות בדויים.",
+    "sw_video": "שופט מדרג את הג'ייב בטלפון וחותם; התוצאה מופיעה על המסך הגדול מקום אחרי מקום."
   },
   "ru": {
     "nav_home": "Главная",
@@ -426,6 +432,9 @@
     "copy_questions": "Скопировать вопросы",
     "copied": "Скопировано",
     "guides_title": "Полезное для организаторов",
-    "wdsf_note": "Rising Star Manager находится в процессе получения аккредитации WDSF."
+    "wdsf_note": "Rising Star Manager находится в процессе получения аккредитации WDSF.",
+    "screens_title": "Как это выглядит в день конкурса",
+    "screens_intro": "Настоящие экраны нашей системы на демонстрационном конкурсе с вымышленными именами.",
+    "sw_video": "Судья расставляет места в джайве на телефоне и подписывает; результат появляется на большом экране место за местом."
   }
 }

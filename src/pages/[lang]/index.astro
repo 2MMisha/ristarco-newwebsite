@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import QuoteCta from '../../components/QuoteCta.astro';
+import Shot from '../../components/Shot.astro';
 import { LANGS, ORG, EVENTS, SERVICES, ui, url, langPath, whatsapp, type Lang } from '../../site';
 import guides from '../../data/guides.json';
 import guide from '../../data/guide.json';
@@ -77,6 +78,19 @@ const jsonLd = [
         ))}
       </ol>
       <p class="callout">{t.day_offline}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section__head"><h2>{t.screens_title}</h2><p>{t.screens_intro}</p></div>
+      <div class="shots-mosaic">
+        <Shot id="admin-live" lang={lang} class="shots-mosaic__main" />
+        <Shot id="judge-final" lang={lang} class="shots-mosaic__phone" />
+        <Shot id="big-screen-final" lang={lang} />
+        <Shot id="checkin" lang={lang} />
+        <Shot id="presenter" lang={lang} />
+      </div>
     </div>
   </section>
 

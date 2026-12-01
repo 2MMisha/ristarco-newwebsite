@@ -1,0 +1,11 @@
+---
+// A screenshot of the program with its caption (src/data/shots.json, files in public/assets/img/shots/).
+import shots from '../data/shots.json';
+import type { Lang } from '../site';
+const { id, lang, class: cls } = Astro.props as { id: keyof typeof shots; lang: Lang; class?: string };
+const s = shots[id];
+---
+<figure class={`shot shot--${s.h > s.w ? 'phone' : 'wide'}${cls ? ` ${cls}` : ''}`}>
+  <img src={`/assets/img/shots/${id}.webp`} width={s.w} height={s.h} alt={s[lang]} loading="lazy" decoding="async">
+  <figcaption>{s[lang]}</figcaption>
+</figure>

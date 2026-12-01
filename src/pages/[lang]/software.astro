@@ -1,14 +1,15 @@
 ---
 import Base from '../../layouts/Base.astro';
 import QuoteCta from '../../components/QuoteCta.astro';
+import Shot from '../../components/Shot.astro';
 import { LANGS, ORG, ui, url, langPath, DOWNLOADS_URL, type Lang } from '../../site';
 export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
 const lang = Astro.params.lang as Lang;
 const t = ui[lang];
 const features = [1, 2, 3, 4, 5, 6].map((i) => [t[`sw_f${i}_title`], t[`sw_f${i}_body`]]);
 const apps = [
-  { name: 'RSM Companion', os: 'Android · Windows · Mac', body: t.sw_comp_body, free: true },
-  { name: 'RSM Screen', os: 'Windows · Mac', body: t.sw_screen_body, free: false },
+  { name: 'RSM Companion', os: 'Android · Windows · Mac', body: t.sw_comp_body, free: true, shot: 'rsm-companion' as const },
+  { name: 'RSM Screen', os: 'Windows · Mac', body: t.sw_screen_body, free: false, shot: 'rsm-screen' as const },
 ];
 const jsonLd = [{
   '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: ORG.name, applicationCategory: 'BusinessApplication',
@@ -31,6 +32,15 @@ const jsonLd = [{
       <p class="hero__note" dir="auto">{t.sw_platforms}</p>
       <p class="hero__note">{t.wdsf_note}</p>
       <p class="hero__note">{t.sw_eula_pre} <a href={`https://law.ristar.co/${lang}/#eula`} target="_blank" rel="noopener">{t.sw_eula_link}</a>.</p>
+    </div>
+  </section>
+  <section class="section section--floor">
+    <div class="wrap">
+      <figure class="shot shot--video">
+        <video src="/assets/img/shots/judge-to-screen.mp4" poster="/assets/img/shots/big-screen-final.webp" width="1920" height="1080" controls muted playsinline preload="none"></video>
+        <figcaption>{t.sw_video}</figcaption>
+      </figure>
+      <div class="shots-pair"><Shot id="admin-live" lang={lang} /><Shot id="judge-final" lang={lang} /></div>
     </div>
   </section>
   <section class="teaser">
@@ -56,6 +66,7 @@ const jsonLd = [{
             <h3>{x.name}{x.free && <span class="app-card__badge">{t.sw_free}</span>}</h3>
             <p class="app-card__os">{x.os}</p>
             <p>{x.body}</p>
+            <Shot id={x.shot} lang={lang} />
             <a class="link-arrow" href={DOWNLOADS_URL} rel="noopener">{t.sw_get} →</a>
           </div>
         ))}
