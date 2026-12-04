@@ -14,8 +14,8 @@ export const ui = uiJson as Record<Lang, Record<string, string>>;
 export const ORG = {
   name: 'Rising Star Manager',
   short: 'RSM',
-  email: '2mmedia.il@gmail.com',
-  registrationEmail: 'reg.ristar.co@gmail.com',
+  email: 'info@ristar.co',
+  registrationEmail: 'reg@ristar.co',
   phone: '+972547798676',
   phoneDisplay: '+972 54 779 8676',
   instagram: '2mmedia.il',
